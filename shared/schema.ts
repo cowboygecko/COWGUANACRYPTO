@@ -14,6 +14,7 @@ export const users = pgTable("users", {
 export const tokens = pgTable("tokens", {
   id: serial("id").primaryKey(),
   address: text("address").notNull().unique(),
+  name: text("name").notNull(),
   currentPrice: real("current_price").notNull(),
   priceChange24h: real("price_change_24h").notNull(),
   volume24h: real("volume_24h").notNull(),
@@ -64,6 +65,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export const insertTokenSchema = createInsertSchema(tokens).pick({
   address: true,
+  name: true,
   currentPrice: true,
   priceChange24h: true,
   volume24h: true,
