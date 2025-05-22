@@ -3,7 +3,7 @@ import { Server } from "http";
 import { storage } from "./storage";
 import { insertChatMessageSchema, type ChatMessage } from "@shared/schema";
 import { log } from "./vite";
-import { fetchAllTokenPrices, getMappedTokenName } from "./pumpfun";
+import { simulateRealPriceMovement, generateMarketActivity } from "./pumpfun";
 
 interface WebSocketClient extends WebSocket {
   userId?: number;
@@ -141,74 +141,70 @@ function broadcastMessage(wss: WebSocketServer, message: any) {
 }
 
 async function setupRealPriceUpdates(wss: WebSocketServer) {
-  // Update prices with realistic movements based on real market data
+  // Update prices with realistic movements every 2 seconds for more exciting trading
   setInterval(async () => {
     try {
+      // Get all current tokens
       const tokens = await storage.getAllTokens();
+      let activityCreated = false;
       
-      // Significant price change threshold (1%)
-      const significantChangePct = 0.01;
-      
+      // Process each token independently for price updates
       for (const token of tokens) {
-        // Simulate realistic price movements that mimic the actual cryptocurrency
-        // Volatility is based on the typical movement patterns of the real crypto
-        let volatilityFactor = 0.01; // Default 1% max movement
+        // Use our advanced price simulation for realistic movements
+        const { newPrice, newPriceChange } = simulateRealPriceMovement(
+          token.address,
+          token.currentPrice,
+          token.priceChange24h
+        );
         
-        // Different tokens have different volatility patterns
-        if (token.name === "Wild Stallion") volatilityFactor = 0.025; // More volatile like Doge
-        if (token.name === "Sheriff's Badge") volatilityFactor = 0.008; // Less volatile like BTC
-        if (token.name === "Golden Lasso") volatilityFactor = 0.03; // More volatile like SOL
+        // Calculate actual price change amount for activity generation
+        const priceChange = newPrice - token.currentPrice;
         
-        // Random price movement based on volatility
-        const priceMove = (Math.random() * 2 - 1) * volatilityFactor; // -volatility to +volatility
-        const priceChange = token.currentPrice * priceMove;
-        const newPrice = token.currentPrice + priceChange;
+        // Update token price in storage - this makes it persistent
+        await storage.updateTokenPrice(token.id, newPrice, newPriceChange);
         
-        // Update 24h change (gradually shifts with each update)
-        const changeImpact = priceMove * 100 * 0.2; // 20% impact on 24h change
-        const newChange = token.priceChange24h * 0.98 + changeImpact; // Decay old change + new impact
+        // Generate market activity based on the price movement
+        const activity = generateMarketActivity(token.id, newPrice, priceChange);
         
-        // Update token price in storage
-        await storage.updateTokenPrice(token.id, newPrice, newChange);
-        
-        // Create market activities for significant price changes to show trading activity
-        const changePct = Math.abs(priceMove);
-        if (changePct > significantChangePct / 2) { // Lower threshold for more activity
-          // Direction based on price movement
-          const type = priceChange > 0 ? "LONG" : "SHORT";
-          
-          // Size scales with token price - higher priced tokens have bigger trades
-          const baseSize = token.currentPrice < 1 ? 100 : 
-                         token.currentPrice < 10 ? 10 :
-                         token.currentPrice < 100 ? 1 : 0.1;
-          const size = baseSize * (0.5 + Math.random());
-          
+        // Only create activities for significant price movements to avoid spam
+        if (activity) {
           await storage.createMarketActivity({
             tokenId: token.id,
-            type,
+            type: activity.type,
             price: newPrice,
-            size,
-            value: size * newPrice
+            size: activity.size,
+            value: activity.value
           });
+          activityCreated = true;
         }
       }
       
-      // Send updated token data to all clients
+      // Only fetch updated tokens once after all updates are processed
       const updatedTokens = await storage.getAllTokens();
+      
+      // Always broadcast token updates so users see live prices
       broadcastMessage(wss, {
         type: "token_update",
         payload: updatedTokens
       });
       
-      // Send recent market activities
-      const activities = await storage.getRecentMarketActivities(20);
-      broadcastMessage(wss, {
-        type: "market_activity_update",
-        payload: activities
-      });
+      // Only fetch and broadcast activities if something changed
+      // This reduces unnecessary database queries
+      if (activityCreated) {
+        const activities = await storage.getRecentMarketActivities(20);
+        broadcastMessage(wss, {
+          type: "market_activity_update",
+          payload: activities
+        });
+      }
+      
+      // Log successful price update (once every 10 updates to reduce spam)
+      if (Math.random() < 0.1) {
+        log(`Successfully updated prices for ${tokens.length} tokens`, "websocket");
+      }
       
     } catch (error) {
       log(`Error updating prices: ${error}`, "websocket");
     }
-  }, 5000); // Every 5 seconds for more interactive price movements
+  }, 2000); // Every 2 seconds for more dynamic and exciting trading experience
 }
