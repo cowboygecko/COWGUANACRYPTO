@@ -1,0 +1,100 @@
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu';
+import { useWallet } from '@/contexts/WalletContext';
+import { formatTokenAddress } from '@/lib/utils';
+
+interface HeaderProps {
+  toggleSidebar: () => void;
+}
+
+const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
+  const { isConnected, walletAddress, balance, connect, disconnect } = useWallet();
+
+  return (
+    <header className="bg-primary shadow-lg">
+      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div className="flex items-center">
+          {/* Logo */}
+          <div className="h-12 w-12 bg-secondary rounded-full flex items-center justify-center">
+            <i className="fas fa-hat-cowboy text-primary text-2xl"></i>
+          </div>
+          <h1 className="ml-3 text-3xl font-western text-secondary">Cowguana</h1>
+        </div>
+        
+        <div className="hidden md:flex items-center space-x-4">
+          {/* Wallet connection button */}
+          <Button 
+            variant="default" 
+            className="bg-secondary text-primary hover:bg-secondary/80"
+            onClick={() => isConnected ? disconnect() : connect()}
+          >
+            <i className="fas fa-wallet mr-2"></i>
+            <span>
+              {isConnected ? formatTokenAddress(walletAddress || '') : 'Connect Wallet'}
+            </span>
+          </Button>
+          
+          {/* User menu */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="bg-neutral/20 text-neutral hover:bg-neutral/30">
+                <i className="fas fa-user-circle text-xl"></i>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              {isConnected && (
+                <>
+                  <DropdownMenuItem>
+                    <i className="fas fa-coins mr-2"></i>
+                    Balance: {balance.toFixed(2)} SOL
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                </>
+              )}
+              <DropdownMenuItem>
+                <i className="fas fa-chart-line mr-2"></i>
+                My Positions
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <i className="fas fa-history mr-2"></i>
+                Transaction History
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <i className="fas fa-cog mr-2"></i>
+                Settings
+              </DropdownMenuItem>
+              {isConnected && (
+                <DropdownMenuItem onClick={disconnect}>
+                  <i className="fas fa-sign-out-alt mr-2"></i>
+                  Disconnect Wallet
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+        
+        {/* Mobile menu button */}
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="md:hidden text-secondary text-2xl" 
+          onClick={toggleSidebar}
+        >
+          <i className="fas fa-bars"></i>
+        </Button>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

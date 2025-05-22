@@ -1,0 +1,48 @@
+import { Switch, Route } from "wouter";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import NotFound from "@/pages/not-found";
+import CowguanaLayout from "@/components/CowguanaLayout";
+import Trading from "@/pages/Trading";
+import Chat from "@/pages/Chat";
+import { useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
+
+function Router() {
+  return (
+    <Switch>
+      {/* Main trading page */}
+      <Route path="/" component={Trading} />
+      
+      {/* Chat page - for mobile view */}
+      <Route path="/chat" component={Chat} />
+      
+      {/* Fallback to 404 */}
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  const { toast } = useToast();
+
+  useEffect(() => {
+    // Welcome message when the app first loads
+    toast({
+      title: "Welcome to Cowguana!",
+      description: "The wild west of crypto trading. Trade fee-free with shorting capabilities.",
+      duration: 5000,
+    });
+  }, []);
+
+  return (
+    <TooltipProvider>
+      <Toaster />
+      <CowguanaLayout>
+        <Router />
+      </CowguanaLayout>
+    </TooltipProvider>
+  );
+}
+
+export default App;

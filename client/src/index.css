@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 10%; /* #1a1a1a */
+  --foreground: 60 33% 93%; /* #F5F5DC */
+  --muted: 0 0% 20%; /* #333333 */
+  --muted-foreground: 60 33% 83%; /* #e5e5c0 */
+  --popover: 0 0% 15%; /* #262626 */
+  --popover-foreground: 60 33% 93%; /* #F5F5DC */
+  --card: 0 0% 16%; /* #2a2a2a */
+  --card-foreground: 60 33% 93%; /* #F5F5DC */
+  --border: 24 32% 38%; /* #8B4513 */
+  --input: 24 32% 38%; /* #8B4513 */
+  --primary: 24 32% 38%; /* #8B4513 */
+  --primary-foreground: 51 100% 50%; /* #FFD700 */
+  --secondary: 51 100% 50%; /* #FFD700 */
+  --secondary-foreground: 24 32% 38%; /* #8B4513 */
+  --accent: 120 60% 34%; /* #228B22 */
+  --accent-foreground: 60 33% 93%; /* #F5F5DC */
+  --destructive: 16 100% 50%; /* #FF4500 */
+  --destructive-foreground: 0 0% 100%; /* #FFFFFF */
+  --success: 120 60% 50%; /* #32CD32 */
+  --success-foreground: 0 0% 100%; /* #FFFFFF */
+  --ring: 24 32% 38%; /* #8B4513 */
+  --sidebar-background: 0 0% 10%; /* #1a1a1a */
+  --sidebar-foreground: 60 33% 93%; /* #F5F5DC */
+  --sidebar-primary: 24 32% 38%; /* #8B4513 */
+  --sidebar-primary-foreground: 51 100% 50%; /* #FFD700 */
+  --sidebar-accent: 24 32% 38%; /* #8B4513 */
+  --sidebar-accent-foreground: 51 100% 50%; /* #FFD700 */
+  --sidebar-border: 24 32% 38%; /* #8B4513 */
+  --sidebar-ring: 51 100% 50%; /* #FFD700 */
+  --chart-1: 51 100% 50%; /* #FFD700 */
+  --chart-2: 120 60% 34%; /* #228B22 */
+  --chart-3: 16 100% 50%; /* #FF4500 */
+  --chart-4: 210 100% 56%; /* #4169E1 */
+  --chart-5: 300 76% 72%; /* #DA70D6 */
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rye', cursive;
+  }
+
+  .font-western {
+    font-family: 'Rye', cursive;
+  }
+
+  .font-mono {
+    font-family: 'Roboto Mono', monospace;
+  }
+
+  .chart-container {
+    min-height: 300px;
+    background-color: hsl(var(--card));
+    position: relative;
+  }
+
+  .chat-message {
+    max-width: 80%;
+  }
+}
+
+@layer components {
+  .cowguana-border {
+    @apply border-2 border-primary rounded-lg;
+  }
+  
+  .token-item {
+    @apply bg-card cowguana-border p-2 hover:bg-primary/10 cursor-pointer transition duration-200;
+  }
+  
+  .nav-item {
+    @apply flex items-center text-foreground hover:text-secondary p-2 rounded hover:bg-primary/30 transition duration-200;
+  }
+  
+  .nav-item-active {
+    @apply flex items-center text-secondary bg-primary/30 p-2 rounded transition duration-200;
+  }
+}
