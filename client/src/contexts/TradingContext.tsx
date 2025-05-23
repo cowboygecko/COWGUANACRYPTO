@@ -58,18 +58,18 @@ export function TradingProvider({ children }: TradingProviderProps) {
 
   // Fetch tokens
   const { 
-    data: tokens = [], 
+    data: tokens = [] as Token[], 
     isLoading: isLoadingTokens 
-  } = useQuery({
+  } = useQuery<Token[]>({
     queryKey: ['/api/tokens'],
     staleTime: 10000,
   });
 
   // Fetch open positions (only if wallet is connected)
   const {
-    data: openPositions = [],
+    data: openPositions = [] as Position[],
     isLoading: isLoadingPositions
-  } = useQuery({
+  } = useQuery<Position[]>({
     queryKey: ['/api/positions/open'],
     enabled: isConnected,
     staleTime: 10000,
@@ -77,9 +77,9 @@ export function TradingProvider({ children }: TradingProviderProps) {
 
   // Fetch market activities
   const {
-    data: marketActivities = [],
+    data: marketActivities = [] as MarketActivity[],
     isLoading: isLoadingActivities
-  } = useQuery({
+  } = useQuery<MarketActivity[]>({
     queryKey: ['/api/market-activities'],
     staleTime: 10000,
   });

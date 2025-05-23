@@ -41,9 +41,9 @@ const TradingView: React.FC = () => {
         ) : (
           <div className="flex items-center">
             <div className="h-8 w-8 bg-secondary rounded-full flex items-center justify-center text-primary mr-2">
-              <i className={`fas fa-${selectedToken?.icon}`}></i>
+              <i className={`fas fa-${selectedToken?.icon || 'coins'}`}></i>
             </div>
-            <h2 className="font-western text-secondary">{formatTokenAddress(selectedToken?.address || '')}</h2>
+            <h2 className="font-western text-secondary">{selectedToken?.name || 'Token'} ({formatTokenAddress(selectedToken?.address || '')})</h2>
           </div>
         )}
         
