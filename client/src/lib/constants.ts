@@ -39,7 +39,7 @@ export const MARKET_ACTIVITY_TYPES = {
 
 export const NAV_ITEMS = [
   { name: "Trading", icon: "chart-line", path: "/" },
-  { name: "Wallet", icon: "wallet", path: "/wallet" },
+  { name: "NFT Mint", icon: "wallet", path: "/mint" },
   { name: "History", icon: "history", path: "/history" },
   { name: "Saloon Chat", icon: "comments", path: "/chat" },
   { name: "Settings", icon: "cog", path: "/settings" }

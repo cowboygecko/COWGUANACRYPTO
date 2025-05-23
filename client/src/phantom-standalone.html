@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cowguana</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #0d0d0d;
+      color: #ffffff;
+      text-align: center;
+      padding: 3rem;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #bbbbbb;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background-color: #00ffa3;
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #00cc88;
+    }
+
+    #walletAddress {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #ccc;
+      word-break: break-word;
+    }
+
+    .nft {
+      margin-top: 2rem;
+    }
+
+    .nft img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐮 Cowguana</h1>
+  <p>Connect your Phantom wallet to get started.</p>
+  <button id="connectButton">Connect Wallet</button>
+  <p id="walletAddress"></p>
+  <div id="nftContainer" class="nft"></div>
+
+  <!-- Load Solana + Metaplex libraries -->
+  <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+  <script>
+    const connectButton = document.getElementById('connectButton');
+    const walletAddress = document.getElementById('walletAddress');
+    const nftContainer = document.getElementById('nftContainer');
+
+    // Check if Phantom wallet is installed
+    const isPhantomInstalled = window.phantom?.solana?.isPhantom;
+
+    // Update button text based on wallet installation
+    if (!isPhantomInstalled) {
+      connectButton.textContent = 'Install Phantom Wallet';
+      connectButton.addEventListener('click', () => {
+        window.open('https://phantom.app/', '_blank');
+      });
+    } else {
+      // Handle wallet connection
+      connectButton.addEventListener('click', async () => {
+        try {
+          if (connectButton.textContent === 'Disconnect Wallet') {
+            // Disconnect wallet
+            await window.phantom.solana.disconnect();
+            connectButton.textContent = 'Connect Wallet';
+            walletAddress.textContent = '';
+            nftContainer.innerHTML = '';
+            localStorage.removeItem('phantomWallet');
+            return;
+          }
+
+          // Connect to wallet
+          const resp = await window.phantom.solana.connect();
+          const address = resp.publicKey.toString();
+          
+          // Display wallet address
+          walletAddress.textContent = `Connected: ${address}`;
+          connectButton.textContent = 'Disconnect Wallet';
+          
+          // Save wallet address to localStorage
+          localStorage.setItem('phantomWallet', address);
+          
+          // Mock display of NFTs (in a real app, you would fetch from Solana)
+          nftContainer.innerHTML = `
+            <div>
+              <img src="https://via.placeholder.com/200x200?text=Cowguana+NFT+1" alt="Cowguana NFT">
+              <h3>Cowguana NFT #1</h3>
+            </div>
+          `;
+          
+        } catch (err) {
+          console.error('Connection failed:', err);
+        }
+      });
+      
+      // Check if wallet was previously connected
+      const savedWallet = localStorage.getItem('phantomWallet');
+      if (savedWallet) {
+        walletAddress.textContent = `Connected: ${savedWallet}`;
+        connectButton.textContent = 'Disconnect Wallet';
+        
+        // Mock display of NFTs
+        nftContainer.innerHTML = `
+          <div>
+            <img src="https://via.placeholder.com/200x200?text=Cowguana+NFT+1" alt="Cowguana NFT">
+            <h3>Cowguana NFT #1</h3>
+          </div>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
