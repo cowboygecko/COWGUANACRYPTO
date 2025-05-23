@@ -33,7 +33,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           {/* Wallet connection button */}
           <Button 
             variant="default" 
-            className="bg-secondary text-primary hover:bg-secondary/80 font-bold"
+            className="bg-secondary text-primary hover:bg-secondary/80 font-bold py-3 px-6 rounded-lg"
             onClick={() => {
               if (isConnected) {
                 disconnect();
