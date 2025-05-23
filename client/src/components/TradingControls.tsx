@@ -100,18 +100,18 @@ const TradingControls: React.FC = () => {
         <CardContent className="p-4">
           <form onSubmit={handleLongSubmit} className="space-y-3">
             <div>
-              <label className="text-neutral text-sm block mb-1">Amount (SOL)</label>
+              <label className="text-white text-sm font-bold block mb-1">Amount (SOL)</label>
               <Input 
                 type="text" 
                 value={longAmount} 
                 onChange={(e) => setLongAmount(e.target.value)} 
-                className="w-full bg-dark border border-primary text-neutral rounded px-3 py-2 focus:border-secondary focus:outline-none" 
+                className="w-full bg-dark border border-primary text-white rounded px-3 py-2 focus:border-secondary focus:outline-none" 
               />
             </div>
             <div>
-              <label className="text-neutral text-sm block mb-1">Leverage</label>
+              <label className="text-white text-sm font-bold block mb-1">Leverage</label>
               <Select value={longLeverage} onValueChange={setLongLeverage}>
-                <SelectTrigger className="w-full bg-dark border border-primary text-neutral rounded px-3 py-2 focus:border-secondary focus:outline-none">
+                <SelectTrigger className="w-full bg-dark border border-primary text-white rounded px-3 py-2 focus:border-secondary focus:outline-none">
                   <SelectValue placeholder="Select leverage" />
                 </SelectTrigger>
                 <SelectContent>
@@ -140,12 +140,12 @@ const TradingControls: React.FC = () => {
         <CardContent className="p-4">
           <form onSubmit={handleShortSubmit} className="space-y-3">
             <div>
-              <label className="text-neutral text-sm block mb-1">Amount (SOL)</label>
+              <label className="text-white text-sm font-bold block mb-1">Amount (SOL)</label>
               <Input 
                 type="text" 
                 value={shortAmount} 
                 onChange={(e) => setShortAmount(e.target.value)} 
-                className="w-full bg-dark border border-primary text-neutral rounded px-3 py-2 focus:border-secondary focus:outline-none" 
+                className="w-full bg-dark border border-primary text-white rounded px-3 py-2 focus:border-secondary focus:outline-none" 
               />
             </div>
             <div>
