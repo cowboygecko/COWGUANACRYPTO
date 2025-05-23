@@ -149,9 +149,9 @@ const TradingControls: React.FC = () => {
               />
             </div>
             <div>
-              <label className="text-neutral text-sm block mb-1">Leverage</label>
+              <label className="text-white text-sm font-bold block mb-1">Leverage</label>
               <Select value={shortLeverage} onValueChange={setShortLeverage}>
-                <SelectTrigger className="w-full bg-dark border border-primary text-neutral rounded px-3 py-2 focus:border-secondary focus:outline-none">
+                <SelectTrigger className="w-full bg-dark border border-primary text-white rounded px-3 py-2 focus:border-secondary focus:outline-none">
                   <SelectValue placeholder="Select leverage" />
                 </SelectTrigger>
                 <SelectContent>
