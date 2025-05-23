@@ -125,7 +125,7 @@ const TradingControls: React.FC = () => {
             </div>
             <Button 
               type="submit"
-              className="w-full bg-success text-success-foreground font-bold py-3 rounded-lg hover:bg-opacity-90 transition duration-200 text-lg"
+              className="w-full bg-success text-success-foreground font-bold py-3 rounded-xl hover:bg-[#00cc88] transition duration-300 text-lg"
             >
               BUY / LONG
             </Button>
@@ -165,7 +165,7 @@ const TradingControls: React.FC = () => {
             </div>
             <Button 
               type="submit"
-              className="w-full bg-destructive text-destructive-foreground font-bold py-3 rounded-lg hover:bg-opacity-90 transition duration-200 text-lg"
+              className="w-full bg-destructive text-destructive-foreground font-bold py-3 rounded-xl hover:bg-opacity-90 transition duration-300 text-lg"
             >
               SELL / SHORT
             </Button>
