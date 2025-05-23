@@ -3,7 +3,7 @@ import { Server } from "http";
 import { storage } from "./storage";
 import { insertChatMessageSchema, type ChatMessage } from "@shared/schema";
 import { log } from "./vite";
-import { simulateRealPriceMovement, generateMarketActivity } from "./pumpfun";
+import { fetchAllTokenPrices, fetchRealTokenPrice, generateMarketActivity } from "./pumpfun";
 
 interface WebSocketClient extends WebSocket {
   userId?: number;
@@ -141,55 +141,100 @@ function broadcastMessage(wss: WebSocketServer, message: any) {
 }
 
 async function setupRealPriceUpdates(wss: WebSocketServer) {
-  // Update prices with realistic movements every 2 seconds for more exciting trading
+  // Update with real crypto prices every 30 seconds
   setInterval(async () => {
     try {
       // Get all current tokens
       const tokens = await storage.getAllTokens();
+      if (tokens.length === 0) return;
+      
+      // Get all token addresses
+      const tokenAddresses = tokens.map(token => token.address);
+      
+      // Fetch real prices for all tokens in one batch API call
+      const realPriceData = await fetchAllTokenPrices(tokenAddresses);
       let activityCreated = false;
       
-      // Process each token independently for price updates
+      // Process price updates for each token
       for (const token of tokens) {
-        // Use our advanced price simulation for realistic movements
-        const { newPrice, newPriceChange } = simulateRealPriceMovement(
-          token.address,
-          token.currentPrice,
-          token.priceChange24h
-        );
+        // Get the real price data from our API call
+        const realData = realPriceData.get(token.address);
         
-        // Calculate actual price change amount for activity generation
-        const priceChange = newPrice - token.currentPrice;
-        
-        // Update token price in storage - this makes it persistent
-        await storage.updateTokenPrice(token.id, newPrice, newPriceChange);
-        
-        // Generate market activity based on the price movement
-        const activity = generateMarketActivity(token.id, newPrice, priceChange);
-        
-        // Only create activities for significant price movements to avoid spam
-        if (activity) {
-          await storage.createMarketActivity({
-            tokenId: token.id,
-            type: activity.type,
-            price: newPrice,
-            size: activity.size,
-            value: activity.value
-          });
-          activityCreated = true;
+        // If we got real data for this token, update it
+        if (realData && realData.price > 0) {
+          // Calculate the price change since our last stored price
+          const priceChange = realData.price - token.currentPrice;
+          
+          // Update the token with real market data
+          await storage.updateTokenPrice(
+            token.id, 
+            realData.price, 
+            realData.priceChange24h
+          );
+          
+          // Generate market activity for significant price changes
+          if (Math.abs(priceChange) > 0) {
+            const activity = generateMarketActivity(token.id, realData.price, priceChange);
+            
+            if (activity) {
+              await storage.createMarketActivity({
+                tokenId: token.id,
+                type: activity.type,
+                price: realData.price,
+                size: activity.size,
+                value: activity.value
+              });
+              activityCreated = true;
+            }
+          }
+          
+          // Log successful updates occasionally
+          if (Math.random() < 0.2) {
+            log(`Updated ${token.name} price to $${realData.price.toFixed(2)} (${realData.priceChange24h > 0 ? '+' : ''}${realData.priceChange24h.toFixed(2)}%)`, "crypto");
+          }
+        } else {
+          // If we couldn't get real data, try individual fetch as fallback
+          try {
+            const singleTokenData = await fetchRealTokenPrice(token.address);
+            
+            if (singleTokenData && singleTokenData.price > 0) {
+              const priceChange = singleTokenData.price - token.currentPrice;
+              
+              // Update with individual token data
+              await storage.updateTokenPrice(
+                token.id,
+                singleTokenData.price,
+                singleTokenData.priceChange24h
+              );
+              
+              // Generate activity for significant movement
+              const activity = generateMarketActivity(token.id, singleTokenData.price, priceChange);
+              
+              if (activity) {
+                await storage.createMarketActivity({
+                  tokenId: token.id,
+                  type: activity.type,
+                  price: singleTokenData.price,
+                  size: activity.size,
+                  value: activity.value
+                });
+                activityCreated = true;
+              }
+            }
+          } catch (singleError) {
+            log(`Failed to get price for individual token ${token.name}`, "crypto");
+          }
         }
       }
       
-      // Only fetch updated tokens once after all updates are processed
+      // Get updated tokens and broadcast to all clients
       const updatedTokens = await storage.getAllTokens();
-      
-      // Always broadcast token updates so users see live prices
       broadcastMessage(wss, {
         type: "token_update",
         payload: updatedTokens
       });
       
-      // Only fetch and broadcast activities if something changed
-      // This reduces unnecessary database queries
+      // Broadcast market activities if any were created
       if (activityCreated) {
         const activities = await storage.getRecentMarketActivities(20);
         broadcastMessage(wss, {
@@ -198,13 +243,13 @@ async function setupRealPriceUpdates(wss: WebSocketServer) {
         });
       }
       
-      // Log successful price update (once every 10 updates to reduce spam)
+      // Log successful update (occasionally)
       if (Math.random() < 0.1) {
-        log(`Successfully updated prices for ${tokens.length} tokens`, "websocket");
+        log(`Successfully updated prices for ${tokens.length} tokens with real market data`, "websocket");
       }
       
     } catch (error) {
       log(`Error updating prices: ${error}`, "websocket");
     }
-  }, 2000); // Every 2 seconds for more dynamic and exciting trading experience
+  }, 30000); // Every 30 seconds - respects API rate limits while providing real-time data
 }
