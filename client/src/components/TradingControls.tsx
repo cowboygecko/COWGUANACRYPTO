@@ -92,12 +92,12 @@ const TradingControls: React.FC = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-      <Card className="bg-dark border border-primary rounded-lg">
-        <CardHeader className="p-4 pb-0">
-          <CardTitle className="font-western text-secondary">Long Position</CardTitle>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <Card className="bg-card border border-border rounded-xl">
+        <CardHeader className="p-5 pb-1">
+          <CardTitle className="font-western text-foreground text-2xl">Long Position</CardTitle>
         </CardHeader>
-        <CardContent className="p-4">
+        <CardContent className="p-5">
           <form onSubmit={handleLongSubmit} className="space-y-3">
             <div>
               <label className="text-white text-sm font-bold block mb-1">Amount (SOL)</label>
@@ -105,7 +105,7 @@ const TradingControls: React.FC = () => {
                 type="text" 
                 value={longAmount} 
                 onChange={(e) => setLongAmount(e.target.value)} 
-                className="w-full bg-dark border border-primary text-white rounded px-3 py-2 focus:border-secondary focus:outline-none" 
+                className="w-full bg-background border border-border text-white rounded-xl px-4 py-3 focus:border-secondary focus:outline-none" 
               />
             </div>
             <div>
@@ -133,11 +133,11 @@ const TradingControls: React.FC = () => {
         </CardContent>
       </Card>
       
-      <Card className="bg-dark border border-primary rounded-lg">
-        <CardHeader className="p-4 pb-0">
-          <CardTitle className="font-western text-secondary">Short Position</CardTitle>
+      <Card className="bg-card border border-border rounded-xl">
+        <CardHeader className="p-5 pb-1">
+          <CardTitle className="font-western text-foreground text-2xl">Short Position</CardTitle>
         </CardHeader>
-        <CardContent className="p-4">
+        <CardContent className="p-5">
           <form onSubmit={handleShortSubmit} className="space-y-3">
             <div>
               <label className="text-white text-sm font-bold block mb-1">Amount (SOL)</label>
@@ -145,7 +145,7 @@ const TradingControls: React.FC = () => {
                 type="text" 
                 value={shortAmount} 
                 onChange={(e) => setShortAmount(e.target.value)} 
-                className="w-full bg-dark border border-primary text-white rounded px-3 py-2 focus:border-secondary focus:outline-none" 
+                className="w-full bg-background border border-border text-white rounded-xl px-4 py-3 focus:border-secondary focus:outline-none" 
               />
             </div>
             <div>

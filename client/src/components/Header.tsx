@@ -19,21 +19,21 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
   const { isConnected, walletAddress, balance, connect, disconnect } = useWallet();
 
   return (
-    <header className="bg-primary shadow-lg">
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+    <header className="bg-background shadow-lg border-b border-border">
+      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         <div className="flex items-center">
           {/* Logo */}
           <div className="h-12 w-12 bg-secondary rounded-full flex items-center justify-center">
-            <i className="fas fa-hat-cowboy text-primary text-2xl"></i>
+            <i className="fas fa-hat-cowboy text-secondary-foreground text-2xl"></i>
           </div>
-          <h1 className="ml-3 text-3xl font-western text-secondary">Cowguana</h1>
+          <h1 className="ml-3 text-3xl font-western text-foreground">Cowguana</h1>
         </div>
         
         <div className="hidden md:flex items-center space-x-4">
           {/* Wallet connection button */}
           <Button 
             variant="default" 
-            className="bg-secondary text-primary hover:bg-secondary/80 font-bold py-3 px-6 rounded-lg"
+            className="bg-secondary text-secondary-foreground hover:bg-[#00cc88] font-bold py-3 px-6 rounded-xl text-lg transition duration-300"
             onClick={() => {
               if (isConnected) {
                 disconnect();
