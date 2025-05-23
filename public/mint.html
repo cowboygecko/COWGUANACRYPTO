@@ -241,7 +241,7 @@
       mintButton.textContent = 'Processing...';
       
       try {
-        const connection = new solanaWeb3.Connection("https://api.mainnet-beta.solana.com");
+        const connection = new solanaWeb3.Connection("https://api.devnet.solana.com");
         const fromPubkey = new solanaWeb3.PublicKey(userPublicKey);
         const toPubkey = new solanaWeb3.PublicKey("9wir6zpb3aw8Q8YRVw7sHVubrkbTwWBSQuMMYYRYAzAQ"); // Profit wallet address
 
