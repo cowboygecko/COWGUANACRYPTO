@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Cowguana</title>
+  <title>🦎🤠 Cowguana</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -44,7 +44,7 @@
 </head>
 <body>
   <a href="/" class="nav-link">← Back to Trading</a>
-  <h1>🐮 Cowguana</h1>
+  <h1>🦎🤠 Cowguana</h1>
   <p>Connect your Phantom wallet to mint & view NFTs</p>
   <button id="connectButton">Connect Wallet</button>
   <button id="mintButton">Mint Cowguana NFT</button>
@@ -91,28 +91,9 @@
 
       try {
         const { signature } = await window.solana.signAndSendTransaction(transaction);
-        nftContainer.innerHTML = `
-          <img src="https://via.placeholder.com/200x200?text=Cowguana+NFT" alt="Cowguana NFT">
-          <h3>Cowguana NFT Minted!</h3>
-          <p>This is your brand new Cowguana NFT</p>
-        `;
-        alert("Mint successful! Check your NFT below.");
+        alert("🤠🦎 Mint fee sent! (NFT feature coming next)");
       } catch (err) {
         alert("Mint failed.");
-      }
-    };
-
-    // Check if wallet was previously connected
-    window.onload = async () => {
-      if (window.solana && window.solana.isPhantom) {
-        if (window.solana.isConnected) {
-          try {
-            userPublicKey = window.solana.publicKey.toString();
-            walletAddress.innerText = "Wallet: " + userPublicKey;
-          } catch (err) {
-            console.error("Error retrieving connected wallet:", err);
-          }
-        }
       }
     };
   </script>
