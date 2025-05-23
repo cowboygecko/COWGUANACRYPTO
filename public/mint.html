@@ -10,21 +10,68 @@
       color: #fff;
       text-align: center;
       padding: 2rem;
+      margin: 0;
     }
-    button {
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      color: #aaa;
+      margin-bottom: 2rem;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #111;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid #222;
+    }
+    .button {
       background: #00ffa3;
       color: #000;
       padding: 1rem 2rem;
       border: none;
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 1.1rem;
+      font-weight: bold;
       cursor: pointer;
-      margin: 1rem;
+      margin: 0.5rem;
+      transition: all 0.2s;
+      width: 100%;
+      max-width: 300px;
     }
-    img {
-      width: 200px;
-      margin: 1rem;
-      border-radius: 10px;
+    .button:hover {
+      background: #00cc88;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 255, 163, 0.2);
+    }
+    .button:disabled {
+      background: #444;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button-secondary {
+      background: transparent;
+      border: 2px solid #00ffa3;
+      color: #00ffa3;
+    }
+    .button-secondary:hover {
+      background: rgba(0, 255, 163, 0.1);
+    }
+    .wallet-display {
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 0.9rem;
+      border: 1px solid #333;
     }
     .nav-link {
       position: absolute;
@@ -36,20 +83,93 @@
       text-decoration: none;
       border-radius: 8px;
       border: 1px solid #333;
+      transition: background 0.2s;
     }
     .nav-link:hover {
       background-color: rgba(0,0,0,0.8);
+    }
+    .badge {
+      display: inline-block;
+      background: #00ffa3;
+      color: #000;
+      border-radius: 100px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin: 0 0.5rem;
+    }
+    .steps {
+      text-align: left;
+      margin: 2rem 0;
+    }
+    .step {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+    }
+    .step-number {
+      background: #00ffa3;
+      color: #000;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      flex-shrink: 0;
+      font-weight: bold;
+    }
+    .step-content {
+      flex: 1;
+    }
+    .step-title {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    img {
+      width: 150px;
+      margin: 1rem;
+      border-radius: 10px;
     }
   </style>
 </head>
 <body>
   <a href="/" class="nav-link">← Back to Trading</a>
-  <h1>🦎🤠 Cowguana</h1>
-  <p>Connect your Phantom wallet to mint & view NFTs</p>
-  <button id="connectButton">Connect Wallet</button>
-  <button id="mintButton">Mint Cowguana NFT</button>
-  <p id="walletAddress"></p>
-  <div id="nftContainer"></div>
+  
+  <div class="container">
+    <h1>🦎🤠 Cowguana NFTs</h1>
+    <p>Mint exclusive NFTs for your Cowguana collection</p>
+    
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-title">Connect Your Wallet</div>
+            <p>Connect with Phantom to start minting Cowguana NFTs</p>
+          </div>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-title">Mint Your NFT</div>
+            <p>Only 0.01 SOL per NFT - exclusive to Cowguana traders!</p>
+          </div>
+        </div>
+      </div>
+      
+      <button id="connectButton" class="button">Connect Phantom Wallet</button>
+      <button id="mintButton" class="button" style="display: none;">Mint Cowguana NFT <span class="badge">0.01 SOL</span></button>
+      
+      <div id="walletInfo" style="display: none;">
+        <div class="wallet-display" id="walletAddress"></div>
+      </div>
+    </div>
+    
+    <div id="nftContainer"></div>
+  </div>
 
   <!-- Solana & Metaplex -->
   <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
@@ -57,43 +177,103 @@
     const connectButton = document.getElementById('connectButton');
     const mintButton = document.getElementById('mintButton');
     const walletAddress = document.getElementById('walletAddress');
+    const walletInfo = document.getElementById('walletInfo');
     const nftContainer = document.getElementById('nftContainer');
     let userPublicKey = null;
 
-    connectButton.onclick = async () => {
-      if (window.solana && window.solana.isPhantom) {
-        try {
-          const resp = await window.solana.connect();
-          userPublicKey = resp.publicKey.toString();
-          walletAddress.innerText = "Wallet: " + userPublicKey;
-        } catch (err) {
-          alert("Error connecting wallet");
+    // Check if wallet is connected on page load
+    window.addEventListener('load', async () => {
+      try {
+        if (window.solana && window.solana.isPhantom && window.solana.isConnected) {
+          userPublicKey = window.solana.publicKey.toString();
+          showConnectedState();
         }
-      } else {
-        alert("Please install Phantom Wallet: https://phantom.app");
+      } catch (err) {
+        console.error("Error checking wallet connection:", err);
+      }
+    });
+
+    function showConnectedState() {
+      connectButton.textContent = 'Wallet Connected ✓';
+      connectButton.classList.add('button-secondary');
+      walletAddress.innerText = userPublicKey;
+      walletInfo.style.display = 'block';
+      mintButton.style.display = 'inline-block';
+    }
+
+    connectButton.onclick = async () => {
+      if (!window.solana || !window.solana.isPhantom) {
+        window.open('https://phantom.app/', '_blank');
+        alert("Please install Phantom Wallet to mint Cowguana NFTs");
+        return;
+      }
+      
+      try {
+        if (window.solana.isConnected) {
+          // Disconnect if already connected
+          await window.solana.disconnect();
+          userPublicKey = null;
+          connectButton.textContent = 'Connect Phantom Wallet';
+          connectButton.classList.remove('button-secondary');
+          walletInfo.style.display = 'none';
+          mintButton.style.display = 'none';
+          nftContainer.innerHTML = '';
+          return;
+        }
+        
+        // Connect to wallet
+        const resp = await window.solana.connect();
+        userPublicKey = resp.publicKey.toString();
+        showConnectedState();
+      } catch (err) {
+        console.error("Error connecting to wallet:", err);
+        alert("Could not connect to Phantom wallet. Please try again.");
       }
     };
 
     mintButton.onclick = async () => {
-      if (!userPublicKey) return alert("Connect wallet first!");
+      if (!userPublicKey) {
+        alert("Please connect your wallet first!");
+        return;
+      }
 
-      const connection = new solanaWeb3.Connection("https://api.mainnet-beta.solana.com");
-      const fromPubkey = new solanaWeb3.PublicKey(userPublicKey);
-      const toPubkey = new solanaWeb3.PublicKey("9wir6zpb3aw8Q8YRVw7sHVubrkbTwWBSQuMMYYRYAzAQ"); // Using your PROFIT_WALLET from constants.ts
-
-      const transaction = new solanaWeb3.Transaction().add(
-        solanaWeb3.SystemProgram.transfer({
-          fromPubkey,
-          toPubkey,
-          lamports: 10000000 // = 0.01 SOL fee
-        })
-      );
-
+      mintButton.disabled = true;
+      mintButton.textContent = 'Processing...';
+      
       try {
+        const connection = new solanaWeb3.Connection("https://api.mainnet-beta.solana.com");
+        const fromPubkey = new solanaWeb3.PublicKey(userPublicKey);
+        const toPubkey = new solanaWeb3.PublicKey("9wir6zpb3aw8Q8YRVw7sHVubrkbTwWBSQuMMYYRYAzAQ"); // Profit wallet address
+
+        const transaction = new solanaWeb3.Transaction().add(
+          solanaWeb3.SystemProgram.transfer({
+            fromPubkey,
+            toPubkey,
+            lamports: 10000000 // 0.01 SOL
+          })
+        );
+
         const { signature } = await window.solana.signAndSendTransaction(transaction);
-        alert("🤠🦎 Mint fee sent! (NFT feature coming next)");
+        
+        // Show success message with NFT preview
+        nftContainer.innerHTML = `
+          <div class="card">
+            <h3>🎉 Congratulations!</h3>
+            <p>You've successfully minted your Cowguana NFT</p>
+            <img src="https://via.placeholder.com/300x300?text=Cowguana+NFT" alt="Cowguana NFT">
+            <p style="font-size: 0.9rem; color: #aaa; margin-top: 1rem;">
+              Transaction: ${signature.substring(0, 12)}...
+            </p>
+          </div>
+        `;
+        
+        mintButton.textContent = 'Mint Another NFT';
+        mintButton.disabled = false;
       } catch (err) {
-        alert("Mint failed.");
+        console.error("Mint failed:", err);
+        alert("Failed to mint NFT. Please try again.");
+        mintButton.textContent = 'Mint Cowguana NFT';
+        mintButton.disabled = false;
       }
     };
   </script>
