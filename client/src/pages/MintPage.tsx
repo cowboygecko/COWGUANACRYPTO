@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 const MintPage: React.FC = () => {
   useEffect(() => {
     // Redirect to the mint page
-    window.location.href = '/public/mint.html';
+    window.location.href = '/mint.html';
   }, []);
 
   return (

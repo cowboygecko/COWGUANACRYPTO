@@ -5,7 +5,7 @@ import NotFound from "@/pages/not-found";
 import CowguanaLayout from "@/components/CowguanaLayout";
 import Trading from "@/pages/Trading";
 import Chat from "@/pages/Chat";
-import Wallet from "@/pages/Wallet";
+import MintPage from "@/pages/MintPage";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -19,7 +19,7 @@ function Router() {
       <Route path="/chat" component={Chat} />
       
       {/* Phantom wallet integration */}
-      <Route path="/wallet" component={Wallet} />
+      <Route path="/mint" component={MintPage} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

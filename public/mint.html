@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cowguana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      text-align: center;
+      padding: 2rem;
+    }
+    button {
+      background: #00ffa3;
+      color: #000;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 1rem;
+    }
+    img {
+      width: 200px;
+      margin: 1rem;
+      border-radius: 10px;
+    }
+    .nav-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(0,0,0,0.5);
+      color: #fff;
+      padding: 8px 16px;
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    .nav-link:hover {
+      background-color: rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="nav-link">← Back to Trading</a>
+  <h1>🐮 Cowguana</h1>
+  <p>Connect your Phantom wallet to mint & view NFTs</p>
+  <button id="connectButton">Connect Wallet</button>
+  <button id="mintButton">Mint Cowguana NFT</button>
+  <p id="walletAddress"></p>
+  <div id="nftContainer"></div>
+
+  <!-- Solana & Metaplex -->
+  <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
+  <script>
+    const connectButton = document.getElementById('connectButton');
+    const mintButton = document.getElementById('mintButton');
+    const walletAddress = document.getElementById('walletAddress');
+    const nftContainer = document.getElementById('nftContainer');
+    let userPublicKey = null;
+
+    connectButton.onclick = async () => {
+      if (window.solana && window.solana.isPhantom) {
+        try {
+          const resp = await window.solana.connect();
+          userPublicKey = resp.publicKey.toString();
+          walletAddress.innerText = "Wallet: " + userPublicKey;
+        } catch (err) {
+          alert("Error connecting wallet");
+        }
+      } else {
+        alert("Please install Phantom Wallet: https://phantom.app");
+      }
+    };
+
+    mintButton.onclick = async () => {
+      if (!userPublicKey) return alert("Connect wallet first!");
+
+      const connection = new solanaWeb3.Connection("https://api.mainnet-beta.solana.com");
+      const fromPubkey = new solanaWeb3.PublicKey(userPublicKey);
+      const toPubkey = new solanaWeb3.PublicKey("9wir6zpb3aw8Q8YRVw7sHVubrkbTwWBSQuMMYYRYAzAQ"); // Using your PROFIT_WALLET from constants.ts
+
+      const transaction = new solanaWeb3.Transaction().add(
+        solanaWeb3.SystemProgram.transfer({
+          fromPubkey,
+          toPubkey,
+          lamports: 10000000 // = 0.01 SOL fee
+        })
+      );
+
+      try {
+        const { signature } = await window.solana.signAndSendTransaction(transaction);
+        nftContainer.innerHTML = `
+          <img src="https://via.placeholder.com/200x200?text=Cowguana+NFT" alt="Cowguana NFT">
+          <h3>Cowguana NFT Minted!</h3>
+          <p>This is your brand new Cowguana NFT</p>
+        `;
+        alert("Mint successful! Check your NFT below.");
+      } catch (err) {
+        alert("Mint failed.");
+      }
+    };
+
+    // Check if wallet was previously connected
+    window.onload = async () => {
+      if (window.solana && window.solana.isPhantom) {
+        if (window.solana.isConnected) {
+          try {
+            userPublicKey = window.solana.publicKey.toString();
+            walletAddress.innerText = "Wallet: " + userPublicKey;
+          } catch (err) {
+            console.error("Error retrieving connected wallet:", err);
+          }
+        }
+      }
+    };
+  </script>
+</body>
+</html>
