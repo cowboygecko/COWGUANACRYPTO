@@ -53,25 +53,27 @@ export function WalletProvider({ children }: WalletProviderProps) {
       // For demo purposes, we'll simulate a connection
       const randomAddress = address || `Sol${Math.random().toString(36).substring(2, 10)}...${Math.random().toString(36).substring(2, 6)}`;
       
-      // Store wallet info
+      // Store wallet info locally first so the UI updates immediately
       setWalletAddress(randomAddress);
       setBalance(10); // Demo balance
       setIsConnected(true);
       
-      // Save to localStorage
+      // Save to localStorage for persistence between refreshes
       localStorage.setItem('cowguana-wallet', JSON.stringify({
         address: randomAddress,
         balance: 10
       }));
 
-      // Notify backend about wallet connection
-      await apiRequest('POST', '/api/users/connect-wallet', { walletAddress: randomAddress });
+      // Skip backend notification for now since we're just using local wallet state
+      // This prevents 404 errors when there's no active user session
+      // In a production app, we would register with the user account
 
       toast({
         title: 'Wallet Connected',
         description: `Connected to ${randomAddress}`,
       });
     } catch (error) {
+      console.error('Wallet connection error:', error);
       toast({
         title: 'Connection Failed',
         description: 'Failed to connect wallet. Please try again.',
