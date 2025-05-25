@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { PROFIT_WALLET } from '@/lib/constants';
+import * as web3 from '@solana/web3.js';
 
 declare global {
   interface Window {
@@ -81,7 +82,7 @@ const MintPage: React.FC = () => {
   };
 
   const mintNFT = async () => {
-    if (!userPublicKey) {
+    if (!userPublicKey || !window.solana) {
       toast({
         title: "Wallet Not Connected",
         description: "Please connect your wallet first!",
@@ -93,22 +94,25 @@ const MintPage: React.FC = () => {
     setIsProcessing(true);
     
     try {
-      // Load Solana web3 library dynamically
-      const solanaWeb3 = await import('@solana/web3.js');
+      // Use the imported web3 library directly
+      const connection = new web3.Connection(
+        "https://api.devnet.solana.com",
+        { wsEndpoint: "wss://api.devnet.solana.com/" }
+      );
       
-      const connection = new solanaWeb3.Connection("https://api.devnet.solana.com");
-      const fromPubkey = new solanaWeb3.PublicKey(userPublicKey);
-      const toPubkey = new solanaWeb3.PublicKey(PROFIT_WALLET);
+      const fromPubkey = new web3.PublicKey(userPublicKey);
+      const toPubkey = new web3.PublicKey(PROFIT_WALLET);
 
-      const transaction = new solanaWeb3.Transaction().add(
-        solanaWeb3.SystemProgram.transfer({
+      const transaction = new web3.Transaction().add(
+        web3.SystemProgram.transfer({
           fromPubkey,
           toPubkey,
           lamports: 10000000 // 0.01 SOL
         })
       );
 
-      const { signature } = await window.solana.signAndSendTransaction(transaction);
+      // Safe assertion since we've already checked window.solana exists
+      const { signature } = await window.solana!.signAndSendTransaction(transaction);
       
       setMintedNFT({ signature });
       
