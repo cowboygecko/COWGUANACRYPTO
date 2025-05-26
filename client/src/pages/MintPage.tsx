@@ -205,9 +205,9 @@ const MintPage: React.FC = () => {
           <p className="mb-4">You've successfully minted your Cowguana NFT</p>
           <div className="mb-4">
             <img 
-              src="https://via.placeholder.com/300x300?text=Cowguana+NFT" 
+              src="/attached_assets/IMG_8671.png" 
               alt="Cowguana NFT" 
-              className="w-40 h-40 mx-auto rounded-lg"
+              className="w-40 h-40 mx-auto rounded-lg border-2 border-[#00ffa3]"
             />
           </div>
           <p className="text-sm text-gray-400">
