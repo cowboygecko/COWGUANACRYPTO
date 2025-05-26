@@ -62,7 +62,7 @@ const Rewards: React.FC = () => {
   const totalRewards = challenges.filter(c => c.completed).reduce((sum, c) => sum + c.reward, 0);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-8">
+    <div className="w-full max-w-4xl mx-auto px-4 py-8 bg-[#0d0d0d] min-h-screen">
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold mb-2">🎁 Cowboy Rewards</h1>
         <p className="text-gray-400">Earn rewards through trading, challenges, and referrals</p>
