@@ -40,7 +40,30 @@ export const MARKET_ACTIVITY_TYPES = {
 export const NAV_ITEMS = [
   { name: "Trading", icon: "chart-line", path: "/" },
   { name: "NFT Mint", icon: "wallet", path: "/mint" },
-  { name: "History", icon: "history", path: "/history" },
+  { name: "Leaderboard", icon: "trophy", path: "/leaderboard" },
+  { name: "Rewards", icon: "gift", path: "/rewards" },
   { name: "Saloon Chat", icon: "comments", path: "/chat" },
   { name: "Settings", icon: "cog", path: "/settings" }
+];
+
+export const ACHIEVEMENT_LEVELS = {
+  ROOKIE: { name: "🤠 Ranch Rookie", minProfit: 0, color: "#8B4513" },
+  COWBOY: { name: "🐴 Trail Cowboy", minProfit: 100, color: "#CD853F" },
+  GUNSLINGER: { name: "🔫 Quick Gunslinger", minProfit: 500, color: "#DAA520" },
+  SHERIFF: { name: "⭐ Town Sheriff", minProfit: 1000, color: "#FFD700" },
+  LEGEND: { name: "👑 Wild West Legend", minProfit: 5000, color: "#00ffa3" }
+};
+
+export const REFERRAL_REWARDS = {
+  SIGNUP_BONUS: 10, // $10 for each referral signup
+  TRADING_COMMISSION: 0.05, // 5% of trading fees from referrals
+  MONTHLY_BONUS: 50 // $50 monthly bonus for active referrers
+};
+
+export const DAILY_CHALLENGES = [
+  { id: 1, title: "First Trade", description: "Make your first trade of the day", reward: 5, icon: "🎯" },
+  { id: 2, title: "Profit Hunter", description: "Close a position with 10%+ profit", reward: 15, icon: "💰" },
+  { id: 3, title: "Volume Trader", description: "Trade $1000+ volume today", reward: 25, icon: "📈" },
+  { id: 4, title: "Chat Cowboy", description: "Send 5 messages in Saloon Chat", reward: 10, icon: "💬" },
+  { id: 5, title: "NFT Collector", description: "Mint a Cowguana NFT", reward: 20, icon: "🎨" }
 ];

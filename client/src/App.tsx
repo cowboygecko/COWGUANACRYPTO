@@ -6,6 +6,8 @@ import CowguanaLayout from "@/components/CowguanaLayout";
 import Trading from "@/pages/Trading";
 import Chat from "@/pages/Chat";
 import MintPage from "@/pages/MintPage";
+import Leaderboard from "@/pages/Leaderboard";
+import Rewards from "@/pages/Rewards";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -20,6 +22,10 @@ function Router() {
       
       {/* Phantom wallet integration */}
       <Route path="/mint" component={MintPage} />
+      
+      {/* Leaderboard and rewards */}
+      <Route path="/leaderboard" component={Leaderboard} />
+      <Route path="/rewards" component={Rewards} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

@@ -4,16 +4,28 @@ import TradingControls from '@/components/TradingControls';
 import OpenPositions from '@/components/OpenPositions';
 import MarketActivity from '@/components/MarketActivity';
 import SaloonChat from '@/components/SaloonChat';
+import ProfitTracker from '@/components/ProfitTracker';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
   const isMobile = useMobile();
 
+  // Mock profit data - would come from real trading API in production
+  const profitData = {
+    totalProfit: 2847,
+    todayProfit: 156,
+    winRate: 68,
+    totalTrades: 47
+  };
+
   return (
     <div className="p-4 md:p-6 bg-dark overflow-auto">
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="lg:w-2/3">
-          <TradingView />
+          <ProfitTracker {...profitData} />
+          <div className="mt-6">
+            <TradingView />
+          </div>
           <TradingControls />
           <OpenPositions />
           <MarketActivity />
