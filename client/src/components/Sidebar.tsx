@@ -20,7 +20,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, closeSidebar }) => {
   }
 
   return (
-    <aside className="w-full md:w-64 bg-dark border-r border-primary bg-opacity-90 p-4 md:flex flex-col fixed md:relative z-10 h-screen md:h-auto overflow-auto">
+    <aside className="w-full md:w-64 bg-[#0d0d0d] border-r border-[#222222] p-4 md:flex flex-col fixed md:relative z-50 h-screen md:h-auto overflow-auto">
       {/* Close button for mobile */}
       <div className="flex justify-end md:hidden mb-2">
         <Button variant="ghost" size="icon" onClick={closeSidebar} className="text-neutral">
