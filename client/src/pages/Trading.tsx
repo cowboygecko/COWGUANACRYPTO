@@ -5,6 +5,7 @@ import OpenPositions from '@/components/OpenPositions';
 import MarketActivity from '@/components/MarketActivity';
 import SaloonChat from '@/components/SaloonChat';
 import ProfitTracker from '@/components/ProfitTracker';
+import PriceAlerts from '@/components/PriceAlerts';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
@@ -33,7 +34,8 @@ const Trading: React.FC = () => {
         
         {/* Only show chat on desktop view, on mobile it's in a separate route */}
         {!isMobile && (
-          <div className="lg:w-1/3">
+          <div className="lg:w-1/3 space-y-6">
+            <PriceAlerts />
             <SaloonChat />
           </div>
         )}
