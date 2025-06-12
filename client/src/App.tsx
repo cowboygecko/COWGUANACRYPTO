@@ -8,6 +8,7 @@ import Chat from "@/pages/Chat";
 import MintPage from "@/pages/MintPage";
 import Leaderboard from "@/pages/Leaderboard";
 import Rewards from "@/pages/Rewards";
+import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -48,6 +49,7 @@ function App() {
   return (
     <TooltipProvider>
       <Toaster />
+      <CowboyEasterEggs />
       <CowguanaLayout>
         <Router />
       </CowguanaLayout>
