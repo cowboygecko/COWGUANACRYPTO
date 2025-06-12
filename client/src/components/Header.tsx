@@ -23,12 +23,8 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         <div className="flex items-center">
           {/* Logo */}
-          <div className="h-12 w-12 rounded-full overflow-hidden border-2 border-[#00ffa3]">
-            <img 
-              src="/attached_assets/IMG_8607.png" 
-              alt="Cowguana Logo" 
-              className="w-full h-full object-cover"
-            />
+          <div className="h-12 w-12 bg-secondary rounded-full flex items-center justify-center border-2 border-[#00ffa3]">
+            <i className="fas fa-hat-cowboy text-black text-2xl"></i>
           </div>
           <h1 className="ml-3 text-3xl font-western text-foreground">Cowguana</h1>
         </div>
