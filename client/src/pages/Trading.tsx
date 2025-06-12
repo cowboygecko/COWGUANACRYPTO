@@ -7,6 +7,8 @@ import SaloonChat from '@/components/SaloonChat';
 import ProfitTracker from '@/components/ProfitTracker';
 import PriceAlerts from '@/components/PriceAlerts';
 import CowguanaGallery from '@/components/CowguanaGallery';
+import LiveNotifications from '@/components/LiveNotifications';
+import ParticleEffects from '@/components/ParticleEffects';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
@@ -21,7 +23,10 @@ const Trading: React.FC = () => {
   };
 
   return (
-    <div className="p-4 md:p-6 bg-dark overflow-auto">
+    <div className="p-4 md:p-6 bg-dark overflow-auto relative">
+      <LiveNotifications />
+      <ParticleEffects />
+      
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="lg:w-2/3">
           <ProfitTracker {...profitData} />
