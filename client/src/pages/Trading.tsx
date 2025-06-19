@@ -32,9 +32,6 @@ const Trading: React.FC = () => {
 
   return (
     <div className="p-4 md:p-6 bg-dark overflow-auto relative">
-      <LiveNotifications />
-      <ParticleEffects />
-      <WeatherEffects />
       <ActiveTraderHUD />
       <MarketPulse />
       <FloatingActionButtons />
@@ -55,8 +52,6 @@ const Trading: React.FC = () => {
           <div className="lg:w-1/3 space-y-6">
             <LiveTradingFeed />
             <TradingHeatmap />
-            <RealTimeOrderBook />
-            <TradingAchievements />
             <CowguanaGallery />
             <PriceAlerts />
             <SaloonChat />

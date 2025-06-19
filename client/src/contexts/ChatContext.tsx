@@ -56,12 +56,13 @@ export function ChatProvider({ children }: ChatProviderProps) {
 
   const { isConnected, sendMessage: wsSendMessage } = useWebSocket({
     onOpen: () => {
-      // Authenticate with the server
-      wsSendMessage({
-        type: 'auth',
-        payload: { userId, username }
-      });
-      setError(null);
+      setTimeout(() => {
+        wsSendMessage({
+          type: 'auth',
+          payload: { userId, username }
+        });
+        setError(null);
+      }, 100);
     },
     onMessage: (data) => {
       if (data.type === 'chat_history') {
@@ -70,15 +71,10 @@ export function ChatProvider({ children }: ChatProviderProps) {
         setMessages(prev => [data.payload, ...prev]);
       } else if (data.type === 'error') {
         setError(data.payload);
-        toast({
-          title: 'Chat Error',
-          description: data.payload,
-          variant: 'destructive',
-        });
       }
     },
     onError: () => {
-      setError('Failed to connect to chat server');
+      setError('Connection issues');
     }
   });
 
