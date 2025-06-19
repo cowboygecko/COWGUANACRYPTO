@@ -36,37 +36,23 @@ interface ChatProviderProps {
 export function ChatProvider({ children }: ChatProviderProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const { toast } = useToast();
-
-  // Get username from localStorage or generate one
-  const getUsername = () => {
+  const [username] = useState(() => {
     let username = localStorage.getItem('cowguana-username');
-    
     if (!username) {
-      const randomUsername = `Cowboy${Math.floor(Math.random() * 10000)}`;
-      localStorage.setItem('cowguana-username', randomUsername);
-      username = randomUsername;
+      username = `Cowboy${Math.floor(Math.random() * 10000)}`;
+      localStorage.setItem('cowguana-username', username);
     }
-    
     return username;
-  };
-
-  const username = getUsername();
-  
-  // Get userId from localStorage or generate one
-  const getUserId = () => {
+  });
+  const [userId] = useState(() => {
     let userId = localStorage.getItem('cowguana-userId');
-    
     if (!userId) {
-      const randomUserId = Math.floor(Math.random() * 1000000).toString();
-      localStorage.setItem('cowguana-userId', randomUserId);
-      userId = randomUserId;
+      userId = Math.floor(Math.random() * 1000000).toString();
+      localStorage.setItem('cowguana-userId', userId);
     }
-    
     return parseInt(userId, 10);
-  };
-
-  const userId = getUserId();
+  });
+  const { toast } = useToast();
 
   const { isConnected, sendMessage: wsSendMessage } = useWebSocket({
     onOpen: () => {

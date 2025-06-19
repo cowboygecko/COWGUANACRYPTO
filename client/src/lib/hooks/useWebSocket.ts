@@ -61,7 +61,7 @@ export function useWebSocket(options: WebSocketHookOptions = {}) {
         setIsConnected(false);
         if (onClose) onClose(event);
 
-        if (reconnect && reconnectAttemptsRef.current < maxReconnectAttempts) {
+        if (reconnect && reconnectAttemptsRef.current < maxReconnectAttempts && !event.wasClean) {
           reconnectAttemptsRef.current += 1;
           reconnectTimeoutRef.current = setTimeout(() => {
             connectWebSocket();
@@ -72,7 +72,7 @@ export function useWebSocket(options: WebSocketHookOptions = {}) {
       console.error("Failed to connect to WebSocket:", err);
       setError(err as any);
     }
-  }, [onOpen, onMessage, onError, onClose, reconnect, reconnectInterval, maxReconnectAttempts]);
+  }, [reconnect, reconnectInterval, maxReconnectAttempts]);
 
   const sendMessage = useCallback((data: any) => {
     if (websocketRef.current && websocketRef.current.readyState === WebSocket.OPEN) {
@@ -100,7 +100,7 @@ export function useWebSocket(options: WebSocketHookOptions = {}) {
     return () => {
       disconnect();
     };
-  }, [connectWebSocket, disconnect]);
+  }, []);
 
   return {
     isConnected,

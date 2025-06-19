@@ -94,25 +94,19 @@ export function TradingProvider({ children }: TradingProviderProps) {
   // WebSocket for real-time token updates
   const { sendMessage } = useWebSocket({
     onOpen: () => {
-      console.log('WebSocket connected for trading updates');
-      // Tell the server we want token updates
-      sendMessage({ type: 'token_update_subscribe' });
+      setTimeout(() => {
+        sendMessage({ type: 'token_update_subscribe' });
+      }, 100);
     },
     onMessage: (data) => {
-      console.log('Received websocket data:', data.type);
-      
       if (data.type === 'token_update') {
-        // Received new token prices - update cache
-        console.log('Updating tokens with new price data');
         queryClient.setQueryData(['/api/tokens'], data.payload);
       } else if (data.type === 'market_activity_update') {
-        // Received new market activities - update cache
-        console.log('Updating market activities');
         queryClient.setQueryData(['/api/market-activities'], data.payload);
       }
     },
-    onError: (error) => {
-      console.error('WebSocket error:', error);
+    onError: () => {
+      // Silent error handling to prevent spam
     }
   });
 
