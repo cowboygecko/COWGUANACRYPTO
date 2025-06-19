@@ -9,6 +9,10 @@ import PriceAlerts from '@/components/PriceAlerts';
 import CowguanaGallery from '@/components/CowguanaGallery';
 import LiveNotifications from '@/components/LiveNotifications';
 import ParticleEffects from '@/components/ParticleEffects';
+import LiveTradingFeed from '@/components/LiveTradingFeed';
+import WeatherEffects from '@/components/WeatherEffects';
+import ActiveTraderHUD from '@/components/ActiveTraderHUD';
+import MarketPulse from '@/components/MarketPulse';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
@@ -26,6 +30,9 @@ const Trading: React.FC = () => {
     <div className="p-4 md:p-6 bg-dark overflow-auto relative">
       <LiveNotifications />
       <ParticleEffects />
+      <WeatherEffects />
+      <ActiveTraderHUD />
+      <MarketPulse />
       
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="lg:w-2/3">
@@ -41,6 +48,7 @@ const Trading: React.FC = () => {
         {/* Only show chat on desktop view, on mobile it's in a separate route */}
         {!isMobile && (
           <div className="lg:w-1/3 space-y-6">
+            <LiveTradingFeed />
             <CowguanaGallery />
             <PriceAlerts />
             <SaloonChat />
