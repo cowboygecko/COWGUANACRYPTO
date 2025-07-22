@@ -5,6 +5,11 @@ import { storage } from "./storage";
 import { insertUserSchema, insertPositionSchema, insertTokenSchema } from "@shared/schema";
 import { setupWebSocketServer } from "./websocket";
 
+// Simple type for requests with session
+interface SessionRequest extends Request {
+  session: any;
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
@@ -21,7 +26,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // ===== USER ROUTES =====
   // Get current user
-  apiRouter.get("/users/me", async (req: Request, res: Response) => {
+  apiRouter.get("/users/me", async (req: SessionRequest, res: Response) => {
     if (!req.session?.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }
@@ -37,7 +42,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Register user
-  apiRouter.post("/users/register", async (req: Request, res: Response) => {
+  apiRouter.post("/users/register", async (req: SessionRequest, res: Response) => {
     try {
       const userData = insertUserSchema.parse(req.body);
       
@@ -66,7 +71,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Login
-  apiRouter.post("/users/login", async (req: Request, res: Response) => {
+  apiRouter.post("/users/login", async (req: SessionRequest, res: Response) => {
     try {
       const { username, password } = req.body;
       
@@ -92,8 +97,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Logout
-  apiRouter.post("/users/logout", (req: Request, res: Response) => {
-    req.session.destroy((err) => {
+  apiRouter.post("/users/logout", (req: SessionRequest, res: Response) => {
+    req.session.destroy((err: any) => {
       if (err) {
         return res.status(500).json({ message: "Error logging out" });
       }
@@ -102,7 +107,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Connect wallet
-  apiRouter.post("/users/connect-wallet", async (req: Request, res: Response) => {
+  apiRouter.post("/users/connect-wallet", async (req: SessionRequest, res: Response) => {
     if (!req.session?.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }
@@ -160,7 +165,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // ===== POSITION ROUTES =====
   // Get user positions
-  apiRouter.get("/positions", async (req, res) => {
+  apiRouter.get("/positions", async (req: SessionRequest, res: Response) => {
     if (!req.session?.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }
@@ -174,7 +179,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get open positions
-  apiRouter.get("/positions/open", async (req, res) => {
+  apiRouter.get("/positions/open", async (req: SessionRequest, res: Response) => {
     if (!req.session?.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }
@@ -188,7 +193,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Create position
-  apiRouter.post("/positions", async (req, res) => {
+  apiRouter.post("/positions", async (req: SessionRequest, res: Response) => {
     if (!req.session?.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }
@@ -220,7 +225,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Close position
-  apiRouter.post("/positions/:id/close", async (req, res) => {
+  apiRouter.post("/positions/:id/close", async (req: SessionRequest, res: Response) => {
     if (!req.session?.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }

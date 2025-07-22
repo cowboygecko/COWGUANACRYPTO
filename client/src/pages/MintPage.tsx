@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { PROFIT_WALLET } from '@/lib/constants';
-import * as web3 from '@solana/web3.js';
 
 declare global {
   interface Window {
@@ -94,7 +93,9 @@ const MintPage: React.FC = () => {
     setIsProcessing(true);
     
     try {
-      // Use the imported web3 library directly
+      // Dynamically import web3.js to avoid Buffer issues
+      const web3 = await import('@solana/web3.js');
+      
       const connection = new web3.Connection(
         "https://api.devnet.solana.com",
         { wsEndpoint: "wss://api.devnet.solana.com/" }
