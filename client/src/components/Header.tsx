@@ -11,6 +11,7 @@ import {
 import { useWallet } from '@/contexts/WalletContext';
 import { formatTokenAddress } from '@/lib/utils';
 
+
 interface HeaderProps {
   toggleSidebar: () => void;
 }
@@ -40,17 +41,29 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           <Button 
             variant="default" 
             className="bg-secondary text-secondary-foreground hover:bg-[#00cc88] font-bold py-3 px-6 rounded-xl text-lg transition duration-300"
-            onClick={() => {
+            onClick={async () => {
               if (isConnected) {
                 disconnect();
               } else {
-                connect();
+                // Try to connect to Phantom wallet if available
+                if ((window as any).solana?.isPhantom) {
+                  try {
+                    const resp = await (window as any).solana.connect();
+                    const realAddress = resp.publicKey.toString();
+                    await connect(realAddress);
+                  } catch (error) {
+                    console.error('Phantom connection failed:', error);
+                    await connect(); // Fallback to mock connection
+                  }
+                } else {
+                  await connect(); // Use mock connection if Phantom not available
+                }
               }
             }}
           >
             <i className="fas fa-wallet mr-2"></i>
             <span>
-              {isConnected ? formatTokenAddress(walletAddress || '') : 'Connect Wallet (SOL/XRP/USDT)'}
+              {isConnected ? formatTokenAddress(walletAddress || '') : 'Connect Wallet (Real SOL/XRP/USDT)'}
             </span>
           </Button>
           

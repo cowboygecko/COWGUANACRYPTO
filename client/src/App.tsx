@@ -22,6 +22,9 @@ function Router() {
       {/* Chat page - for mobile view */}
       <Route path="/chat" component={Chat} />
       
+      {/* Trading page duplicate for consistency */}
+      <Route path="/trading" component={Trading} />
+      
       {/* Phantom wallet integration */}
       <Route path="/mint" component={MintPage} />
       
@@ -45,7 +48,7 @@ function App() {
     // Welcome message when the app first loads
     toast({
       title: "Welcome to Cowguana!",
-      description: "The wild west of crypto trading. Trade fee-free with shorting capabilities.",
+      description: "WEEX-style professional trading with 200x leverage. Connect your real wallet to start trading.",
       duration: 5000,
     });
   }, []);

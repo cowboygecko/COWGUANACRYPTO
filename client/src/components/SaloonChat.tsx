@@ -103,7 +103,7 @@ const SaloonChat: React.FC = () => {
             placeholder="Send a message..." 
             value={messageInput}
             onChange={(e) => setMessageInput(e.target.value)}
-            className="flex-grow bg-dark border border-primary text-neutral rounded-l px-3 py-2 focus:border-secondary focus:outline-none" 
+            className="flex-grow bg-background border border-primary text-foreground rounded-l px-3 py-2 focus:border-secondary focus:outline-none placeholder:text-muted-foreground" 
           />
           <Button 
             type="submit"
