@@ -49,27 +49,34 @@ const Trading: React.FC = () => {
       <FloatingActionButtons />
       
       {/* Movie Trailer Timer - Featured at the top */}
-      <div className="mb-6">
-        <MovieTrailerTimer />
-      </div>
-      
-      <div className="flex flex-col lg:flex-row gap-6">
-        <div className="lg:w-2/3">
-          <ProfitTracker {...profitData} />
-          <TradingControls />
-          <OpenPositions />
-          <MarketActivity />
+      <section className="mb-12">
+        <div className="text-center mb-6">
+          <h2 className="text-2xl font-bold text-[#00ffa3] mb-2">Coming Soon</h2>
+          <p className="text-gray-400">Don't miss the biggest crypto western of the year!</p>
         </div>
-        
-        {/* Only show chat on desktop view, on mobile it's in a separate route */}
-        {!isMobile && (
-          <div className="lg:w-1/3 space-y-6">
-            <CowguanaGallery />
-            <PriceAlerts />
-            <SaloonChat />
+        <MovieTrailerTimer />
+      </section>
+      
+      {/* Trading Interface */}
+      <section>
+        <div className="flex flex-col lg:flex-row gap-6">
+          <div className="lg:w-2/3 space-y-6">
+            <ProfitTracker {...profitData} />
+            <TradingControls />
+            <OpenPositions />
+            <MarketActivity />
           </div>
-        )}
-      </div>
+        
+          {/* Only show chat on desktop view, on mobile it's in a separate route */}
+          {!isMobile && (
+            <div className="lg:w-1/3 space-y-6">
+              <CowguanaGallery />
+              <PriceAlerts />
+              <SaloonChat />
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 };
