@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cowguana Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #8B4513, #D2691E);
+      color: white;
+    }
+    h1 {
+      text-align: center;
+      color: #FFD700;
+    }
+    button {
+      display: block;
+      width: 200px;
+      margin: 20px auto;
+      padding: 15px;
+      font-size: 16px;
+      background: #FFD700;
+      color: #8B4513;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #FFA500;
+    }
+    #status {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤠 Cowguana Wallet Login</h1>
+  <button onclick="connectPhantom()">Connect Phantom (SOL)</button>
+  <button onclick="connectMetamask()">Connect MetaMask (ETH/USDT)</button>
+  <button onclick="connectXumm()">Connect XUMM (XRP)</button>
+  
+  <div id="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.8.1/dist/ethers.umd.min.js"></script>
+  <script>
+    function updateStatus(message) {
+      document.getElementById('status').innerHTML = message;
+    }
+
+    async function connectMetamask() {
+      try {
+        if (!window.ethereum) {
+          updateStatus('❌ MetaMask not detected. Please install MetaMask.');
+          return;
+        }
+        
+        updateStatus('🔄 Connecting to MetaMask...');
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        await provider.send("eth_requestAccounts", []);
+        const signer = await provider.getSigner();
+        const wallet = await signer.getAddress();
+        
+        updateStatus('✅ MetaMask connected: ' + wallet.substring(0, 6) + '...' + wallet.substring(wallet.length - 4));
+        sendWallet(wallet, 'evm');
+      } catch (error) {
+        updateStatus('❌ MetaMask connection failed: ' + error.message);
+      }
+    }
+
+    async function connectPhantom() {
+      try {
+        if (window.solana && window.solana.isPhantom) {
+          updateStatus('🔄 Connecting to Phantom...');
+          const resp = await window.solana.connect();
+          const wallet = resp.publicKey.toString();
+          
+          updateStatus('✅ Phantom connected: ' + wallet.substring(0, 6) + '...' + wallet.substring(wallet.length - 4));
+          sendWallet(wallet, 'solana');
+        } else {
+          updateStatus('❌ Phantom wallet not detected. Please install Phantom.');
+        }
+      } catch (error) {
+        updateStatus('❌ Phantom connection failed: ' + error.message);
+      }
+    }
+
+    function connectXumm() {
+      updateStatus('🔄 Redirecting to XUMM...');
+      // For testing, we'll use a mock XRP wallet
+      const mockXrpWallet = 'rN7n7otQDd6FczFgLdSqtcsAUxDkw' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      sendWallet(mockXrpWallet, 'xrp');
+    }
+
+    function generateReferralCode(wallet) {
+      return 'cowg-' + wallet.slice(-6);
+    }
+
+    function sendWallet(wallet, chain) {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = urlParams.get('ref');
+      const refCode = generateReferralCode(wallet);
+
+      updateStatus('🔄 Saving user data...');
+
+      fetch("http://localhost:5000/api/save-user", {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wallet, chain, referredBy: ref, myRefCode: refCode })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          updateStatus(`✅ Login successful!<br>
+            <strong>Wallet:</strong> ${wallet.substring(0, 6)}...${wallet.substring(wallet.length - 4)}<br>
+            <strong>Chain:</strong> ${chain.toUpperCase()}<br>
+            <strong>Referral Code:</strong> ${data.user.refCode}<br>
+            ${data.user.referredBy ? `<strong>Referred by:</strong> ${data.user.referredBy}<br>` : ''}
+            <strong>Share your referral:</strong> ${window.location.origin}${window.location.pathname}?ref=${data.user.refCode}`);
+        } else {
+          updateStatus('❌ Login failed: ' + JSON.stringify(data));
+        }
+      })
+      .catch(error => {
+        updateStatus('❌ Network error: ' + error.message);
+      });
+    }
+
+    // Check for referral code in URL
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = urlParams.get('ref');
+      if (ref) {
+        updateStatus(`🎯 Welcome! You were referred by: <strong>${ref}</strong>`);
+      } else {
+        updateStatus('👋 Welcome to Cowguana! Connect your wallet to get started.');
+      }
+    };
+  </script>
+</body>
+</html>
