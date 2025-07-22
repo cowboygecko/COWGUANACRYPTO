@@ -175,9 +175,42 @@ const MintPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Preview Gallery */}
+      <section className="py-8 mb-8 border-t border-[#333333]">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2 text-center">NFT Collection Preview</h2>
+          <p className="text-gray-400 text-center">Each mint randomly selects from our exclusive Cowguana collection</p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto px-4">
+          <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
+            <img src="/nfts/cowguana-1.svg" alt="Sheriff Cowguana" className="w-full max-w-[200px] mx-auto mb-4 rounded-lg"/>
+            <h3 className="font-bold text-[#00ffa3] mb-2">Western Sheriff</h3>
+            <p className="text-sm text-gray-400">Rare • Golden Spurs</p>
+          </div>
+          
+          <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
+            <img src="/nfts/cowguana-2.svg" alt="Outlaw Cowguana" className="w-full max-w-[200px] mx-auto mb-4 rounded-lg"/>
+            <h3 className="font-bold text-[#FF1744] mb-2">Outlaw Gunslinger</h3>
+            <p className="text-sm text-gray-400">Legendary • Dual Holsters</p>
+          </div>
+          
+          <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
+            <img src="/nfts/cowguana-3.svg" alt="Cowgirl Cowguana" className="w-full max-w-[200px] mx-auto mb-4 rounded-lg"/>
+            <h3 className="font-bold text-[#E91E63] mb-2">Desert Rose Cowgirl</h3>
+            <p className="text-sm text-gray-400">Epic • Golden Jewelry</p>
+          </div>
+        </div>
+      </section>
+
       {/* Mint Section */}
-      <section className="py-8">
+      <section className="py-8 border-t border-[#333333]">
         <div className="w-full max-w-4xl mx-auto px-4">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-white mb-2 text-center">Mint Your Cowguana NFT</h2>
+            <p className="text-gray-400 text-center">Follow these steps to mint your exclusive NFT</p>
+          </div>
+          
           <div className="bg-[#111111] rounded-2xl p-8 mb-8 border border-[#222222]">
             <div className="space-y-6 mb-8">
           <div className="flex items-start">
@@ -254,18 +287,34 @@ const MintPage: React.FC = () => {
           
           {mintedNFT && (
             <div className="bg-[#111111] rounded-2xl p-8 text-center border border-[#222222]">
-              <h3 className="text-2xl font-bold mb-2">🎉 Congratulations!</h3>
-              <p className="mb-4">You've successfully minted your Cowguana NFT</p>
-              <div className="mb-4">
+              <h3 className="text-2xl font-bold mb-4">🎉 Congratulations!</h3>
+              <p className="mb-6 text-gray-300">You've successfully minted your Cowguana NFT</p>
+              
+              <div className="mb-6">
                 <img 
-                  src="/attached_assets/IMG_8671.png" 
+                  src={`/nfts/cowguana-${Math.floor(Math.random() * 3) + 1}.svg`}
                   alt="Cowguana NFT" 
-                  className="w-40 h-40 mx-auto rounded-lg border-2 border-[#00ffa3]"
+                  className="w-48 h-48 mx-auto rounded-lg border-2 border-[#00ffa3] bg-[#0a0a0a]"
                 />
               </div>
-              <p className="text-sm text-gray-400">
-                Transaction: {mintedNFT.signature.substring(0, 12)}...
-              </p>
+              
+              <div className="bg-[#0a0a0a] rounded-lg p-4 mb-4">
+                <p className="text-sm text-gray-400 mb-2">Transaction ID:</p>
+                <p className="text-xs font-mono text-[#00ffa3] break-all">
+                  {mintedNFT.signature}
+                </p>
+              </div>
+              
+              <div className="flex justify-center space-x-4">
+                <a 
+                  href={`https://explorer.solana.com/tx/${mintedNFT.signature}?cluster=devnet`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-[#00ffa3] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#00cc88] transition-colors"
+                >
+                  View on Solana Explorer
+                </a>
+              </div>
             </div>
           )}
         </div>
