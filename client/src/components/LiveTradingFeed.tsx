@@ -102,7 +102,7 @@ const LiveTradingFeed: React.FC = () => {
                   </div>
                 </div>
                 <div className="text-xs text-gray-400">
-                  {trade.token} • ${trade.amount.toLocaleString()}
+                  <span className="font-semibold">{trade.token}</span> • ${trade.amount.toLocaleString()}
                 </div>
               </div>
             </div>

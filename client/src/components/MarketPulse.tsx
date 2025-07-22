@@ -155,7 +155,7 @@ const MarketPulse: React.FC = () => {
               </ResponsiveContainer>
             </div>
 
-            <div className="text-xs text-gray-400 mt-1">
+            <div className="text-xs text-gray-400 mt-1" title={`${token.token} represents real crypto data`}>
               Vol: ${(token.volume / 1000).toFixed(0)}k
             </div>
           </div>

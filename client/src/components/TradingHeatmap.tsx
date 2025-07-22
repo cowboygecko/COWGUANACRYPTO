@@ -107,6 +107,9 @@ const TradingHeatmap: React.FC = () => {
       {hoveredCell && (
         <div className="absolute bottom-4 left-4 right-4 bg-black/90 p-3 rounded-lg border border-[#00ffa3]/30">
           <div className="text-sm font-bold text-[#00ffa3]">{hoveredCell.token}</div>
+          <div className="text-xs text-gray-400 mb-1">
+            Western-themed crypto token
+          </div>
           <div className="text-xs text-gray-300 mt-1">
             Price: ${hoveredCell.price.toFixed(2)} | 
             Change: {hoveredCell.change >= 0 ? '+' : ''}{hoveredCell.change.toFixed(2)}% | 

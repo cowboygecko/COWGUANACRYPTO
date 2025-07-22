@@ -3,6 +3,7 @@ import { useTrading } from '@/contexts/TradingContext';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatTokenAddress, formatPrice, formatPriceChange, formatVolume } from '@/lib/utils';
+import TokenInfoTooltip from '@/components/TokenInfoTooltip';
 
 interface TokenListProps {
   onTokenSelect?: () => void;
@@ -56,7 +57,9 @@ const TokenList: React.FC<TokenListProps> = ({ onTokenSelect }) => {
                     <i className={`fas fa-${token.icon}`}></i>
                   </div>
                   <div className="ml-2">
-                    <div className="text-sm font-mono text-neutral">{formatTokenAddress(token.address)}</div>
+                    <TokenInfoTooltip tokenName={token.name}>
+                      <div className="text-sm font-bold text-neutral cursor-help">{token.name}</div>
+                    </TokenInfoTooltip>
                     <div className={`text-xs ${token.priceChange24h >= 0 ? 'text-success' : 'text-destructive'}`}>
                       {formatPriceChange(token.priceChange24h)}
                     </div>

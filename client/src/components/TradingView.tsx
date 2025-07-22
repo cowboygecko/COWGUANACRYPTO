@@ -5,6 +5,7 @@ import { useTrading } from '@/contexts/TradingContext';
 import { formatTokenAddress, formatPrice, formatPriceChange, formatVolume } from '@/lib/utils';
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { DEFAULT_CHART_DATA } from '@/lib/constants';
+import TokenInfoTooltip from '@/components/TokenInfoTooltip';
 
 const TradingView: React.FC = () => {
   const { selectedToken, isLoadingTokens } = useTrading();
@@ -43,7 +44,9 @@ const TradingView: React.FC = () => {
             <div className="h-8 w-8 bg-secondary rounded-full flex items-center justify-center text-primary mr-2">
               <i className={`fas fa-${selectedToken?.icon || 'coins'}`}></i>
             </div>
-            <h2 className="font-western text-secondary">{selectedToken?.name || 'Token'} ({formatTokenAddress(selectedToken?.address || '')})</h2>
+            <TokenInfoTooltip tokenName={selectedToken?.name || ''}>
+              <h2 className="font-western text-secondary">{selectedToken?.name || 'Token'} ({formatTokenAddress(selectedToken?.address || '')})</h2>
+            </TokenInfoTooltip>
           </div>
         )}
         

@@ -17,6 +17,8 @@ import TradingHeatmap from '@/components/TradingHeatmap';
 import RealTimeOrderBook from '@/components/RealTimeOrderBook';
 import TradingAchievements from '@/components/TradingAchievements';
 import FloatingActionButtons from '@/components/FloatingActionButtons';
+import CryptoEducationPanel from '@/components/CryptoEducationPanel';
+import TokenMappingLegend from '@/components/TokenMappingLegend';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
@@ -34,6 +36,7 @@ const Trading: React.FC = () => {
     <div className="p-4 md:p-6 bg-dark overflow-auto relative">
       <ActiveTraderHUD />
       <MarketPulse />
+      <TokenMappingLegend />
       <FloatingActionButtons />
       
       <div className="flex flex-col lg:flex-row gap-6">
@@ -50,6 +53,7 @@ const Trading: React.FC = () => {
         {/* Only show chat on desktop view, on mobile it's in a separate route */}
         {!isMobile && (
           <div className="lg:w-1/3 space-y-6">
+            <CryptoEducationPanel />
             <LiveTradingFeed />
             <TradingHeatmap />
             <CowguanaGallery />
