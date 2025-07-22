@@ -60,7 +60,9 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
             <>
               <div className="flex items-center space-x-3">
                 <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-300">
-                  {user.walletType === 'phantom' ? '👻 Phantom' : '💰 XRP'} Wallet
+                  {user.walletType === 'phantom' ? '👻 Phantom' : 
+                   user.walletType === 'metamask' ? '🦊 MetaMask' : 
+                   '💰 XRP'} Wallet
                 </Badge>
                 <div className="text-right">
                   <p className="text-sm font-bold text-foreground">{user.displayName || user.username}</p>

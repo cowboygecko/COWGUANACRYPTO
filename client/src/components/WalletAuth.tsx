@@ -4,10 +4,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Wallet, Coins } from "lucide-react";
+import { Wallet, Coins, Shield } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { ethers } from "ethers";
 
 interface WalletAuthProps {
   onAuthSuccess: (user: any) => void;
@@ -15,7 +16,7 @@ interface WalletAuthProps {
 
 export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
   const [walletAddress, setWalletAddress] = useState("");
-  const [walletType, setWalletType] = useState<"phantom" | "xrp">("phantom");
+  const [walletType, setWalletType] = useState<"phantom" | "metamask" | "xumm">("phantom");
   const [displayName, setDisplayName] = useState("");
   const [connecting, setConnecting] = useState(false);
   const { toast } = useToast();
@@ -90,6 +91,50 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
     }
   };
 
+  const connectMetaMaskWallet = async () => {
+    setConnecting(true);
+    try {
+      if (typeof window !== "undefined" && window.ethereum) {
+        const provider = new ethers.BrowserProvider(window.ethereum);
+        await provider.send("eth_requestAccounts", []);
+        const signer = await provider.getSigner();
+        const address = await signer.getAddress();
+        
+        setWalletAddress(address);
+        setWalletType("metamask");
+        
+        // Auto-authenticate with the connected wallet
+        walletAuthMutation.mutate({
+          walletAddress: address,
+          walletType: "metamask",
+          displayName: displayName || undefined,
+        });
+      } else {
+        toast({
+          title: "MetaMask Not Found",
+          description: "Please install MetaMask wallet extension",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Connection Failed",
+        description: "Failed to connect to MetaMask wallet",
+        variant: "destructive",
+      });
+    } finally {
+      setConnecting(false);
+    }
+  };
+
+  const connectXummWallet = () => {
+    toast({
+      title: "XUMM Connection",
+      description: "Enter your XRP wallet address manually below, or use XUMM app to get your address",
+    });
+    setWalletType("xumm");
+  };
+
   const handleManualAuth = () => {
     if (!walletAddress.trim()) {
       toast({
@@ -120,17 +165,37 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Phantom Wallet Quick Connect */}
-          <div className="space-y-2">
+          {/* Quick Connect Buttons */}
+          <div className="space-y-3">
             <Button
               onClick={connectPhantomWallet}
               disabled={connecting || walletAuthMutation.isPending}
               className="w-full bg-purple-600 hover:bg-purple-700 text-white"
             >
-              {connecting ? "Connecting..." : "Connect Phantom Wallet"}
+              <Wallet className="h-4 w-4 mr-2" />
+              {connecting && walletType === "phantom" ? "Connecting..." : "Connect Phantom (SOL)"}
             </Button>
+            
+            <Button
+              onClick={connectMetaMaskWallet}
+              disabled={connecting || walletAuthMutation.isPending}
+              className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+            >
+              <Shield className="h-4 w-4 mr-2" />
+              {connecting && walletType === "metamask" ? "Connecting..." : "Connect MetaMask (USDT)"}
+            </Button>
+            
+            <Button
+              onClick={connectXummWallet}
+              disabled={connecting || walletAuthMutation.isPending}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              <Coins className="h-4 w-4 mr-2" />
+              Connect XUMM (XRP)
+            </Button>
+            
             <p className="text-xs text-amber-600 text-center">
-              Recommended: Auto-connect with Phantom wallet extension
+              Choose your preferred wallet to get started
             </p>
           </div>
 
@@ -158,23 +223,33 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
 
             <div className="space-y-2">
               <Label>Wallet Type</Label>
-              <div className="flex gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <Button
                   type="button"
                   variant={walletType === "phantom" ? "default" : "outline"}
                   onClick={() => setWalletType("phantom")}
-                  className="flex-1"
+                  className="text-xs"
                 >
-                  Phantom (SOL)
+                  <Wallet className="h-3 w-3 mr-1" />
+                  Phantom
                 </Button>
                 <Button
                   type="button"
-                  variant={walletType === "xrp" ? "default" : "outline"}
-                  onClick={() => setWalletType("xrp")}
-                  className="flex-1"
+                  variant={walletType === "metamask" ? "default" : "outline"}
+                  onClick={() => setWalletType("metamask")}
+                  className="text-xs"
                 >
-                  <Coins className="h-4 w-4 mr-1" />
-                  XRP Wallet
+                  <Shield className="h-3 w-3 mr-1" />
+                  MetaMask
+                </Button>
+                <Button
+                  type="button"
+                  variant={walletType === "xumm" ? "default" : "outline"}
+                  onClick={() => setWalletType("xumm")}
+                  className="text-xs"
+                >
+                  <Coins className="h-3 w-3 mr-1" />
+                  XUMM
                 </Button>
               </div>
             </div>
@@ -186,6 +261,8 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
                 placeholder={
                   walletType === "phantom"
                     ? "Enter your Phantom wallet address"
+                    : walletType === "metamask"
+                    ? "Enter your MetaMask wallet address (0x...)"
                     : "Enter your XRP wallet address"
                 }
                 value={walletAddress}
@@ -205,8 +282,11 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
 
           <Alert className="bg-amber-100 border-amber-300">
             <AlertDescription className="text-amber-800">
-              <strong>New to Cowguana?</strong> Your wallet address serves as your account. 
-              If this is your first time, we'll create a new account for you automatically.
+              <strong>Multi-Wallet Support:</strong>
+              <br />• Phantom: SOL trading with derivatives
+              <br />• MetaMask: USDT trading & liquidity
+              <br />• XUMM: XRP trading & NFT minting
+              <br />New accounts created automatically on first login.
             </AlertDescription>
           </Alert>
         </CardContent>

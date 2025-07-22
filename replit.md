@@ -186,10 +186,11 @@ The application is configured for deployment on Replit:
   - Secure logout functionality clearing all session data
   - Professional branding: removed "WEEX-Style" references for cleaner appearance
 
-- **Authentication Features**: Complete wallet integration
-  - Support for both Phantom wallet (SOL) and XRP wallet addresses
+- **Authentication Features**: Complete multi-wallet integration
+  - Support for Phantom wallet (SOL), MetaMask (USDT), and XUMM (XRP) addresses
+  - Auto-connect functionality for Phantom and MetaMask wallets
   - Optional display name customization for user accounts
-  - Automatic username generation based on wallet type (Cowboy/XRPRanger + address suffix)
+  - Automatic username generation: "Cowboy" (Phantom), "Sheriff" (MetaMask), "XRPRanger" (XUMM) + address suffix
   - Session management with PostgreSQL-backed storage
   - Protected routes requiring authentication for trading features
 

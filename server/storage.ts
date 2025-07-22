@@ -174,9 +174,20 @@ export class DatabaseStorage implements IStorage {
     }
 
     // Create new user with wallet as primary credential
-    const username = walletType === 'phantom' 
-      ? `Cowboy${walletAddress.slice(-4)}` 
-      : `XRPRanger${walletAddress.slice(-4)}`;
+    let username: string;
+    switch (walletType) {
+      case 'phantom':
+        username = `Cowboy${walletAddress.slice(-4)}`;
+        break;
+      case 'metamask':
+        username = `Sheriff${walletAddress.slice(-4)}`;
+        break;
+      case 'xumm':
+        username = `XRPRanger${walletAddress.slice(-4)}`;
+        break;
+      default:
+        username = `Trader${walletAddress.slice(-4)}`;
+    }
     
     return this.createUser({
       username,

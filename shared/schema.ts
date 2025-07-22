@@ -90,8 +90,8 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export const walletLoginSchema = z.object({
   walletAddress: z.string().min(1, "Wallet address is required"),
-  walletType: z.enum(["phantom", "xrp"], {
-    required_error: "Wallet type must be phantom or xrp"
+  walletType: z.enum(["phantom", "metamask", "xumm"], {
+    required_error: "Wallet type must be phantom, metamask, or xumm"
   }),
   displayName: z.string().optional()
 });
