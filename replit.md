@@ -246,6 +246,8 @@ The application is configured for deployment on Replit:
 - **Referral Dashboard**: Complete React component (/referral) with testing tools and statistics display
 - **Database Schema**: PostgreSQL integration with proper indexing and constraints for referral tracking
 - **Frontend Integration**: Real-time referral status display during wallet connection with badge indicators
+- **Dual Storage Options**: Both in-memory (lightweight) and PostgreSQL (persistent) storage implementations
+- **Server.js Compatibility**: Implemented exact API structure from user's server.js example with users object storage
 
 ## Next Steps and Improvements
 

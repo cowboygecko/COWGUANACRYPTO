@@ -377,8 +377,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Save user with referral (example from user request)
-  apiRouter.post("/save-user", async (req: Request, res: Response) => {
+  // In-memory user storage (matching user's server.js example)
+  const users: Record<string, any> = {};
+
+  // Save user with referral (lightweight version)
+  apiRouter.post("/save-user", (req: Request, res: Response) => {
+    const { wallet, referredBy, myRefCode } = req.body;
+    
+    if (!wallet) {
+      return res.status(400).json({ message: 'Wallet address is required' });
+    }
+
+    if (!users[wallet]) {
+      users[wallet] = {
+        refCode: myRefCode || `cowg-${wallet.slice(-6).toLowerCase()}`,
+        referredBy: referredBy || null,
+        joinedAt: Date.now(),
+        wallet: wallet
+      };
+    }
+    
+    res.json({ success: true, user: users[wallet] });
+  });
+
+  // Get user by wallet (lightweight version)
+  apiRouter.get("/user/:wallet", (req: Request, res: Response) => {
+    const user = users[req.params.wallet];
+    res.json(user || {});
+  });
+
+  // Enhanced save-user with database persistence option
+  apiRouter.post("/save-user-db", async (req: Request, res: Response) => {
     try {
       const { wallet, referredBy, myRefCode } = req.body;
       
@@ -394,7 +423,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         walletType = 'xumm';
       }
 
-      // Create or login user with referral tracking
+      // Create or login user with referral tracking in database
       const user = await storage.createOrLoginWithWallet(wallet, walletType, undefined, referredBy);
       
       res.json({ 
@@ -405,7 +434,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           referralCode: user.referralCode,
           referredBy: user.referredBy
         },
-        message: 'User saved successfully with referral tracking'
+        message: 'User saved successfully with referral tracking in database'
       });
     } catch (error) {
       console.error('Failed to save user:', error);

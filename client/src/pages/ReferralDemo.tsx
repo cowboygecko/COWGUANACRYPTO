@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import ReferralSystem from "@/components/ReferralSystem";
+import ReferralTester from "@/components/ReferralTester";
 
 export default function ReferralDemo() {
   return (
@@ -43,6 +44,8 @@ export default function ReferralDemo() {
         </CardContent>
       </Card>
 
+      <ReferralTester />
+      
       <ReferralSystem />
 
       <Card>
