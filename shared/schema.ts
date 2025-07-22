@@ -8,6 +8,13 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
   walletAddress: text("wallet_address"),
   balance: real("balance").default(0).notNull(),
+  solBalance: real("sol_balance").default(1000).notNull(), // SOL wallet balance
+  xrpBalance: real("xrp_balance").default(1000).notNull(), // XRP wallet balance
+  usdtBalance: real("usdt_balance").default(10000).notNull(), // USDT collateral balance
+  marginMode: text("margin_mode").default('isolated').notNull(), // 'isolated' or 'cross'
+  totalEquity: real("total_equity").default(0).notNull(), // Total account equity across all currencies
+  availableBalance: real("available_balance").default(0).notNull(), // Available for new positions
+  usedMargin: real("used_margin").default(0).notNull(), // Margin currently in use
   createdAt: timestamp("created_at").defaultNow().notNull()
 });
 
@@ -16,10 +23,18 @@ export const tokens = pgTable("tokens", {
   address: text("address").notNull().unique(),
   name: text("name").notNull(),
   currentPrice: real("current_price").notNull(),
+  markPrice: real("mark_price").notNull(), // Mark price for fair value calculation
+  indexPrice: real("index_price").notNull(), // Index price from spot exchanges
+  fundingRate: real("funding_rate").default(0).notNull(), // 8-hour funding rate
+  openInterest: real("open_interest").default(0).notNull(), // Total open interest
   priceChange24h: real("price_change_24h").notNull(),
   volume24h: real("volume_24h").notNull(),
   high24h: real("high_24h").notNull(),
   low24h: real("low_24h").notNull(),
+  maxLeverage: integer("max_leverage").default(100).notNull(), // Maximum allowed leverage
+  maintenanceMarginRate: real("maintenance_margin_rate").default(0.005).notNull(), // 0.5% default
+  makerFee: real("maker_fee").default(0.0002).notNull(), // 0.02% maker fee
+  takerFee: real("taker_fee").default(0.0006).notNull(), // 0.06% taker fee
   icon: text("icon").notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull()
 });
@@ -33,8 +48,16 @@ export const positions = pgTable("positions", {
   leverage: integer("leverage").notNull(),
   entryPrice: real("entry_price").notNull(),
   liquidationPrice: real("liquidation_price"),
+  markPrice: real("mark_price"), // Current mark price for PnL calculation
+  marginType: text("margin_type").notNull().default('isolated'), // 'isolated' or 'cross'
+  initialMargin: real("initial_margin").notNull(), // Required margin to open position
+  maintenanceMargin: real("maintenance_margin").notNull(), // Minimum margin to keep position open
+  collateralCurrency: text("collateral_currency").notNull().default('SOL'), // 'SOL' or 'XRP' or 'USDT'
+  fundingRate: real("funding_rate").default(0), // Current funding rate for perpetual contracts
+  lastFundingTime: timestamp("last_funding_time"),
   isOpen: boolean("is_open").default(true).notNull(),
   pnl: real("pnl"),
+  unrealizedPnl: real("unrealized_pnl"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   closedAt: timestamp("closed_at")
 });

@@ -2,6 +2,8 @@ import React from 'react';
 import TradingView from '@/components/TradingView';
 import TradingControls from '@/components/TradingControls';
 import OpenPositions from '@/components/OpenPositions';
+import QuantoTradingInterface from '@/components/QuantoTradingInterface';
+import PerpetualPositionsTable from '@/components/PerpetualPositionsTable';
 import MarketActivity from '@/components/MarketActivity';
 import SaloonChat from '@/components/SaloonChat';
 import ProfitTracker from '@/components/ProfitTracker';
@@ -96,17 +98,26 @@ const Trading: React.FC = () => {
         </div>
       </section>
 
-      {/* Trading Controls Section */}
+      {/* Quanto Trading Interface */}
       <section className="py-8 mb-8 border-t border-[#333333]">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Trading Controls</h2>
-          <p className="text-gray-400">Execute trades and manage your portfolio</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Perpetual Contracts Trading</h2>
+          <p className="text-gray-400">Advanced derivatives trading with cross-margin and leverage up to 100x</p>
         </div>
         
-        <div className="space-y-8">
-          <TradingControls />
-          <OpenPositions />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <QuantoTradingInterface selectedToken={{
+            id: 1,
+            name: 'Wild Stallion',
+            currentPrice: 0.2671,
+            priceChange24h: -2.07
+          }} />
+          <div className="space-y-6">
+            <TradingControls />
+          </div>
         </div>
+        
+        <PerpetualPositionsTable />
       </section>
 
       {/* Market Activity & Community Section */}
