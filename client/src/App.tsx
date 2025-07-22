@@ -9,6 +9,7 @@ import MintPage from "@/pages/MintPage";
 import Leaderboard from "@/pages/Leaderboard";
 import Rewards from "@/pages/Rewards";
 import Movie from "@/pages/Movie";
+import ReferralDemo from "@/pages/ReferralDemo";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
@@ -36,6 +37,9 @@ function Router() {
       
       {/* Movie page */}
       <Route path="/movie" component={Movie} />
+      
+      {/* Referral system demo */}
+      <Route path="/referral" component={ReferralDemo} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { z } from "zod";
 import { storage } from "./storage";
 import { insertUserSchema, insertPositionSchema, insertTokenSchema, walletLoginSchema } from "@shared/schema";
+import { generateReferralCode, validateReferralCode } from "@shared/utils";
 import { setupWebSocketServer } from "./websocket";
 
 // Simple type for requests with session
@@ -42,10 +43,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Wallet-based authentication (login or register)
   apiRouter.post("/users/wallet-auth", async (req: SessionRequest, res: Response) => {
     try {
-      const { walletAddress, walletType, displayName } = walletLoginSchema.parse(req.body);
+      const { walletAddress, walletType, displayName, referralCode } = walletLoginSchema.parse(req.body);
       
       // Create or login user with wallet
-      const user = await storage.createOrLoginWithWallet(walletAddress, walletType, displayName);
+      const user = await storage.createOrLoginWithWallet(walletAddress, walletType, displayName, referralCode);
       
       // Set session
       req.session.userId = user.id;
@@ -303,11 +304,76 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ 
         username: user?.displayName || user?.username || null,
         walletType: user?.walletType || null,
-        userId: user?.id || null
+        userId: user?.id || null,
+        referralCode: user?.referralCode || null,
+        totalReferrals: user?.totalReferrals || 0,
+        referralEarnings: user?.referralEarnings || 0
       });
     } catch (error) {
       console.error('Failed to get user:', error);
       res.status(500).json({ message: 'Failed to get user' });
+    }
+  });
+
+  // ===== REFERRAL SYSTEM ROUTES =====
+  // Get user's referral statistics
+  apiRouter.get("/referral/stats", async (req: SessionRequest, res: Response) => {
+    if (!req.session?.userId) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+
+    try {
+      const user = await storage.getUser(req.session.userId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      res.json({
+        referralCode: user.referralCode,
+        totalReferrals: user.totalReferrals,
+        referralEarnings: user.referralEarnings,
+        referredBy: user.referredBy
+      });
+    } catch (error) {
+      console.error('Failed to get referral stats:', error);
+      res.status(500).json({ message: 'Failed to get referral statistics' });
+    }
+  });
+
+  // Validate referral code
+  apiRouter.get("/referral/validate/:code", async (req: Request, res: Response) => {
+    try {
+      const { code } = req.params;
+      
+      if (!code) {
+        return res.status(400).json({ message: 'Referral code is required' });
+      }
+
+      const user = await storage.getUserByReferralCode(code);
+      res.json({ 
+        valid: !!user,
+        referrerUsername: user?.displayName || user?.username || null
+      });
+    } catch (error) {
+      console.error('Failed to validate referral code:', error);
+      res.status(500).json({ message: 'Failed to validate referral code' });
+    }
+  });
+
+  // Generate new referral code for wallet (utility endpoint)
+  apiRouter.post("/referral/generate", async (req: Request, res: Response) => {
+    try {
+      const { wallet } = req.body;
+      
+      if (!wallet) {
+        return res.status(400).json({ message: 'Wallet address is required' });
+      }
+
+      const referralCode = generateReferralCode(wallet);
+      res.json({ referralCode });
+    } catch (error) {
+      console.error('Failed to generate referral code:', error);
+      res.status(500).json({ message: 'Failed to generate referral code' });
     }
   });
 

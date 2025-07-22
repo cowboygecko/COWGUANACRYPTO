@@ -16,6 +16,10 @@ export const users = pgTable("users", {
   totalEquity: real("total_equity").default(0).notNull(), // Total account equity across all currencies
   availableBalance: real("available_balance").default(0).notNull(), // Available for new positions
   usedMargin: real("used_margin").default(0).notNull(), // Margin currently in use
+  referralCode: text("referral_code").notNull().unique(), // User's unique referral code
+  referredBy: text("referred_by"), // Referral code of the user who referred this user
+  totalReferrals: integer("total_referrals").default(0).notNull(), // Total number of users referred
+  referralEarnings: real("referral_earnings").default(0).notNull(), // Total earnings from referrals
   createdAt: timestamp("created_at").defaultNow().notNull()
 });
 
@@ -93,7 +97,8 @@ export const walletLoginSchema = z.object({
   walletType: z.enum(["phantom", "metamask", "xumm"], {
     required_error: "Wallet type must be phantom, metamask, or xumm"
   }),
-  displayName: z.string().optional()
+  displayName: z.string().optional(),
+  referralCode: z.string().optional()
 });
 
 export const insertTokenSchema = createInsertSchema(tokens).pick({

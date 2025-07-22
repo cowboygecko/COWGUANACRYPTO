@@ -15,6 +15,7 @@ import {
   type ChatMessage,
   type InsertChatMessage
 } from "@shared/schema";
+import { generateReferralCode, validateReferralCode } from "@shared/utils";
 
 export interface IStorage {
   // User operations
@@ -22,9 +23,12 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   getUserByWalletAddress(walletAddress: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  createOrLoginWithWallet(walletAddress: string, walletType: string, displayName?: string): Promise<User>;
+  createOrLoginWithWallet(walletAddress: string, walletType: string, displayName?: string, referralCode?: string): Promise<User>;
   updateUserBalance(id: number, balance: number): Promise<User | undefined>;
   updateUserDisplayName(userId: number, displayName: string): Promise<User>;
+  getUserByReferralCode(referralCode: string): Promise<User | undefined>;
+  incrementReferralCount(userId: number): Promise<User | undefined>;
+  addReferralEarnings(userId: number, amount: number): Promise<User | undefined>;
 
   // Token operations
   getToken(id: number): Promise<Token | undefined>;
@@ -141,7 +145,7 @@ async function initializeTokens() {
 initializeTokens();
 
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, sql } from "drizzle-orm";
 
 export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
@@ -167,7 +171,7 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async createOrLoginWithWallet(walletAddress: string, walletType: string, displayName?: string): Promise<User> {
+  async createOrLoginWithWallet(walletAddress: string, walletType: string, displayName?: string, referralCode?: string): Promise<User> {
     // Check if user already exists
     const existingUser = await this.getUserByWalletAddress(walletAddress);
     if (existingUser) {
@@ -190,11 +194,26 @@ export class DatabaseStorage implements IStorage {
         username = `Trader${walletAddress.slice(-4)}`;
     }
     
+    // Generate unique referral code for new user
+    const userReferralCode = generateReferralCode(walletAddress);
+    
+    // Check if referring user exists and increment their referral count
+    let referredBy = null;
+    if (referralCode && validateReferralCode(referralCode)) {
+      const referringUser = await this.getUserByReferralCode(referralCode);
+      if (referringUser) {
+        referredBy = referralCode;
+        await this.incrementReferralCount(referringUser.id);
+      }
+    }
+    
     return this.createUser({
       username,
       walletAddress,
       walletType,
-      displayName
+      displayName,
+      referralCode: userReferralCode,
+      referredBy
     });
   }
 
@@ -214,6 +233,36 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, userId))
       .returning();
     return updatedUser;
+  }
+
+  async getUserByReferralCode(referralCode: string): Promise<User | undefined> {
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.referralCode, referralCode));
+    return user || undefined;
+  }
+
+  async incrementReferralCount(userId: number): Promise<User | undefined> {
+    const [updatedUser] = await db
+      .update(users)
+      .set({ 
+        totalReferrals: sql`${users.totalReferrals} + 1`
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    return updatedUser || undefined;
+  }
+
+  async addReferralEarnings(userId: number, amount: number): Promise<User | undefined> {
+    const [updatedUser] = await db
+      .update(users)
+      .set({ 
+        referralEarnings: sql`${users.referralEarnings} + ${amount}`
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    return updatedUser || undefined;
   }
 
   // Token operations
