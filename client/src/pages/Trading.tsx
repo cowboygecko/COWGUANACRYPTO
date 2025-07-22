@@ -4,6 +4,10 @@ import TradingControls from '@/components/TradingControls';
 import OpenPositions from '@/components/OpenPositions';
 import QuantoTradingInterface from '@/components/QuantoTradingInterface';
 import PerpetualPositionsTable from '@/components/PerpetualPositionsTable';
+import WeexStyleInterface from '@/components/WeexStyleInterface';
+import WeexOrderBook from '@/components/WeexOrderBook';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import MarketActivity from '@/components/MarketActivity';
 import SaloonChat from '@/components/SaloonChat';
 import ProfitTracker from '@/components/ProfitTracker';
@@ -98,22 +102,100 @@ const Trading: React.FC = () => {
         </div>
       </section>
 
-      {/* Quanto Trading Interface */}
+      {/* Weex-Style Trading Interface */}
       <section className="py-8 mb-8 border-t border-[#333333]">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Perpetual Contracts Trading</h2>
-          <p className="text-gray-400">Advanced derivatives trading with cross-margin and leverage up to 100x</p>
+          <h2 className="text-3xl font-bold text-white mb-2">Advanced Derivatives Trading</h2>
+          <p className="text-gray-400">Professional trading with up to 200x leverage • WEEX-style interface</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Badge variant="outline" className="text-xs px-3 py-1">
+              <span className="mr-1">🚀</span>200x Max Leverage
+            </Badge>
+            <Badge variant="outline" className="text-xs px-3 py-1">
+              <span className="mr-1">⚡</span>Lightning Fast Execution
+            </Badge>
+            <Badge variant="outline" className="text-xs px-3 py-1">
+              <span className="mr-1">🛡️</span>Advanced Risk Management
+            </Badge>
+            <Badge variant="outline" className="text-xs px-3 py-1">
+              <span className="mr-1">💰</span>0.02% Maker Fees
+            </Badge>
+          </div>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          <QuantoTradingInterface selectedToken={{
-            id: 1,
-            name: 'Wild Stallion',
-            currentPrice: 0.2671,
-            priceChange24h: -2.07
-          }} />
-          <div className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+          {/* Order Book */}
+          <div className="lg:col-span-3">
+            <WeexOrderBook symbol="SOL/USDT" />
+          </div>
+          
+          {/* Main Weex Trading Interface */}
+          <div className="lg:col-span-6">
+            <WeexStyleInterface selectedToken={{
+              id: 1,
+              name: 'SOL/USDT',
+              currentPrice: 198.92,
+              priceChange24h: 6.61,
+              markPrice: 198.95,
+              fundingRate: 0.0100,
+              openInterest: 2400000,
+              volume24h: 15600000
+            }} />
+          </div>
+          
+          {/* Simplified Controls & Market Info */}
+          <div className="lg:col-span-3 space-y-4">
             <TradingControls />
+            
+            {/* Market Stats */}
+            <Card className="bg-card border border-border">
+              <CardHeader className="p-3">
+                <CardTitle className="text-base">Market Stats</CardTitle>
+              </CardHeader>
+              <CardContent className="p-3 space-y-3 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">24h Volume:</span>
+                  <span className="font-bold">$15.6M</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Open Interest:</span>
+                  <span className="font-bold">$2.4M</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Funding APR:</span>
+                  <span className="font-bold text-[#00ffa3]">+36.5%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Long/Short:</span>
+                  <span className="font-bold">62%/38%</span>
+                </div>
+              </CardContent>
+            </Card>
+            
+            {/* Top Pairs */}
+            <Card className="bg-card border border-border">
+              <CardHeader className="p-3">
+                <CardTitle className="text-base">Top Pairs</CardTitle>
+              </CardHeader>
+              <CardContent className="p-3 space-y-2">
+                {[
+                  { pair: 'BTC/USDT', change: '+2.34%', volume: '$45.2M' },
+                  { pair: 'ETH/USDT', change: '-1.12%', volume: '$23.8M' },
+                  { pair: 'SOL/USDT', change: '+6.61%', volume: '$15.6M' },
+                  { pair: 'XRP/USDT', change: '-0.79%', volume: '$8.9M' }
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center justify-between text-xs">
+                    <span className="font-medium">{item.pair}</span>
+                    <div className="text-right">
+                      <div className={`font-bold ${item.change.startsWith('+') ? 'text-[#00ffa3]' : 'text-red-400'}`}>
+                        {item.change}
+                      </div>
+                      <div className="text-muted-foreground">{item.volume}</div>
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
           </div>
         </div>
         

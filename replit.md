@@ -166,14 +166,14 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
-### July 22, 2025 - Quanto.trade-Style Advanced Trading Implementation
-- **Perpetual Contracts Trading**: Implemented sophisticated derivatives trading platform
-  - Advanced QuantoTradingInterface with perpetual contracts, cross-margin, and isolated margin options
-  - Support for leverage up to 100x with dynamic margin requirement calculations
-  - Funding rates, mark prices, and liquidation price calculations for risk management
-  - Multi-collateral support: SOL, XRP, and USDT as collateral currencies
-  - Advanced order types: Market, Limit, Stop-Loss, Take-Profit, Reduce-Only, Post-Only
-  - Real-time PnL tracking and margin ratio monitoring
+### July 22, 2025 - WEEX-Style Professional Trading Platform Implementation
+- **WEEX-Style Derivatives Trading**: Implemented professional-grade derivatives platform matching WEEX features
+  - WeexStyleInterface with professional trading layout and up to 200x leverage support
+  - Combined/Cross margin and Isolated margin modes with intelligent risk management
+  - WeexOrderBook component with real-time order flow visualization and market depth
+  - Advanced order types: Market, Limit, Stop, Take-Profit/Stop-Loss combinations
+  - Funding rate tracking, APR calculations, and 8-hour funding cycles
+  - Professional fee structure: 0.02% makers, 0.06% takers (matching WEEX)
 
 - **Enhanced Database Schema**: Extended for professional derivatives trading
   - Updated positions table with margin types, funding rates, mark prices, and liquidation prices
@@ -181,11 +181,13 @@ The application is configured for deployment on Replit:
   - Advanced token data including funding rates, open interest, and maintenance margin rates
   - Professional risk management with initial margin and maintenance margin tracking
 
-- **Trading Interface**: Dual-mode trading system
-  - Basic TradingControls for simple spot-like trading (SOL/XRP amounts)
-  - Advanced QuantoTradingInterface for perpetual contracts with sophisticated features
-  - PerpetualPositionsTable showing live positions with ROE%, margin ratios, and funding costs
-  - Real-time market data integration with CoinGecko API for accurate pricing
+- **Professional Trading Layout**: Multi-panel WEEX-style interface
+  - 3-column layout: Order Book, Main Trading Interface, Market Stats & Controls
+  - Real-time order book with bid/ask depth visualization and spread tracking
+  - Market statistics panel showing 24h volume, open interest, funding APR, long/short ratios
+  - Top trading pairs sidebar with real-time price changes and volume data
+  - Leverage slider (1x-200x), percentage-based position sizing, and quick order buttons
+  - Professional position management with ROE tracking, margin ratio monitoring, and funding cost calculations
 
 - **NFT Minting System**: Maintained separate XRP-exclusive system
   - Unchanged XRP-only NFT minting (10 XRP per mint) with clear separation from trading
