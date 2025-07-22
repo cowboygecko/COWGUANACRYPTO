@@ -10,6 +10,7 @@ import Leaderboard from "@/pages/Leaderboard";
 import Rewards from "@/pages/Rewards";
 import Movie from "@/pages/Movie";
 import ReferralDemo from "@/pages/ReferralDemo";
+import WalletTest from "@/pages/WalletTest";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
 import EnhancedWalletAuth from "@/components/EnhancedWalletAuth";
@@ -49,6 +50,9 @@ function Router() {
       
       {/* Multi-chain wallet connection */}
       <Route path="/wallet-multichain" component={MultiChainWallet} />
+      
+      {/* Simple wallet test */}
+      <Route path="/wallet-test" component={WalletTest} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

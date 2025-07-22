@@ -59,15 +59,24 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
   };
 
   const walletAuthMutation = useMutation({
-    mutationFn: async (data: { walletAddress: string; walletType: string; displayName?: string; referralCode?: string }) =>
-      apiRequest("/api/users/wallet-auth", {
+    mutationFn: async (data: { walletAddress: string; walletType: string; displayName?: string; referralCode?: string }) => {
+      const response = await fetch("/api/save-user", {
         method: "POST",
-        body: JSON.stringify(data),
-      }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          wallet: data.walletAddress,
+          chain: data.walletType === 'phantom' ? 'solana' : data.walletType === 'metamask' ? 'evm' : 'xrp',
+          referredBy: referredBy,
+          myRefCode: generateReferralCode(data.walletAddress)
+        }),
+      });
+      if (!response.ok) throw new Error('Authentication failed');
+      return response.json();
+    },
     onSuccess: (response) => {
       toast({
         title: "Authentication Successful",
-        description: response.message || "Welcome to Cowguana!",
+        description: "Welcome to Cowguana!",
       });
       onAuthSuccess(response.user);
       queryClient.invalidateQueries({ queryKey: ["/api/users/me"] });
