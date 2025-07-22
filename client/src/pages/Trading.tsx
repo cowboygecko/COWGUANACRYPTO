@@ -19,6 +19,10 @@ import TradingAchievements from '@/components/TradingAchievements';
 import FloatingActionButtons from '@/components/FloatingActionButtons';
 import CryptoEducationPanel from '@/components/CryptoEducationPanel';
 import TokenMappingLegend from '@/components/TokenMappingLegend';
+import PopupChart from '@/components/PopupChart';
+import PopupHeatmap from '@/components/PopupHeatmap';
+import PopupTradingFeed from '@/components/PopupTradingFeed';
+import PopupEducationPanel from '@/components/PopupEducationPanel';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
@@ -37,14 +41,15 @@ const Trading: React.FC = () => {
       <ActiveTraderHUD />
       <MarketPulse />
       <TokenMappingLegend />
+      <PopupChart title="Price Chart" position="top-right" />
+      <PopupHeatmap position="bottom-left" />
+      <PopupTradingFeed position="bottom-right" />
+      <PopupEducationPanel position="top-left" />
       <FloatingActionButtons />
       
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="lg:w-2/3">
           <ProfitTracker {...profitData} />
-          <div className="mt-6">
-            <TradingView />
-          </div>
           <TradingControls />
           <OpenPositions />
           <MarketActivity />
@@ -53,9 +58,6 @@ const Trading: React.FC = () => {
         {/* Only show chat on desktop view, on mobile it's in a separate route */}
         {!isMobile && (
           <div className="lg:w-1/3 space-y-6">
-            <CryptoEducationPanel />
-            <LiveTradingFeed />
-            <TradingHeatmap />
             <CowguanaGallery />
             <PriceAlerts />
             <SaloonChat />
