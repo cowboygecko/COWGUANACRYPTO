@@ -89,7 +89,7 @@ export function WalletProvider({ children }: WalletProviderProps) {
         signMessage: async (message: string) => {
           const messageBytes = new TextEncoder().encode(message);
           const { signature } = await phantomWallet.signMessage(messageBytes);
-          return Buffer.from(signature).toString("hex");
+          return Array.from(signature).map((b: any) => b.toString(16).padStart(2, '0')).join('');
         },
         signTransaction: async (transaction: any) => {
           return await phantomWallet.signTransaction(transaction);

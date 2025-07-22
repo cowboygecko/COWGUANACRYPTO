@@ -382,7 +382,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Save user with referral (lightweight version)
   apiRouter.post("/save-user", (req: Request, res: Response) => {
-    const { wallet, referredBy, myRefCode } = req.body;
+    const { wallet, chain, referredBy, myRefCode } = req.body;
     
     if (!wallet) {
       return res.status(400).json({ message: 'Wallet address is required' });
@@ -393,7 +393,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         refCode: myRefCode || `cowg-${wallet.slice(-6).toLowerCase()}`,
         referredBy: referredBy || null,
         joinedAt: Date.now(),
-        wallet: wallet
+        wallet: wallet,
+        chain: chain || 'unknown'
       };
     }
     

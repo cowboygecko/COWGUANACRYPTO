@@ -13,6 +13,7 @@ import ReferralDemo from "@/pages/ReferralDemo";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
 import EnhancedWalletAuth from "@/components/EnhancedWalletAuth";
+import MultiChainWallet from "@/components/MultiChainWallet";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { WalletProvider } from "@/components/WalletAdapter";
 import { useEffect } from "react";
@@ -45,6 +46,9 @@ function Router() {
       
       {/* Enhanced wallet authentication */}
       <Route path="/wallet-enhanced" component={EnhancedWalletAuth} />
+      
+      {/* Multi-chain wallet connection */}
+      <Route path="/wallet-multichain" component={MultiChainWallet} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
