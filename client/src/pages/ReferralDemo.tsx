@@ -54,19 +54,47 @@ export default function ReferralDemo() {
           <div className="space-y-4">
             <div>
               <h4 className="font-semibold">Example Referral Codes:</h4>
-              <div className="grid grid-cols-2 gap-2 mt-2 text-sm font-mono">
+              <div className="grid grid-cols-1 gap-2 mt-2 text-sm font-mono">
                 <div>cowg-7ppump (from 9SHyEFo7q6Q2mW6sdB1iBKaueA5yDaNDcwUPHg7ppump)</div>
-                <div>cowg-345678 (from TestWallet12345678)</div>
+                <div>cowg-456789 (from TestWallet123456789)</div>
               </div>
             </div>
             <div>
-              <h4 className="font-semibold">Test Workflow:</h4>
+              <h4 className="font-semibold">URL-Based Referral Testing:</h4>
+              <div className="space-y-2 text-sm mt-2">
+                <div className="p-3 bg-gray-100 rounded border">
+                  <strong>Test URL:</strong> <br/>
+                  <code>/?ref=cowg-7ppump</code>
+                </div>
+                <p>When users visit with a referral code in the URL, they automatically see the referrer info during wallet connection.</p>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold">Complete Test Workflow:</h4>
               <ol className="list-decimal list-inside space-y-1 text-sm mt-2">
                 <li>Generate a referral code using any wallet address</li>
                 <li>Validate the code to confirm it exists</li>
-                <li>Use the code during wallet authentication to link new users</li>
+                <li>Visit /?ref=REFERRAL_CODE to simulate referred user</li>
+                <li>Connect wallet - see referral attribution automatically</li>
                 <li>Check referral stats to see commission tracking</li>
               </ol>
+            </div>
+            <div>
+              <h4 className="font-semibold">API Integration Example:</h4>
+              <div className="p-3 bg-gray-900 text-green-400 rounded text-xs font-mono">
+                <div>// Your App.jsx integration</div>
+                <div>const onWalletConnected = async (walletAddr) =&gt; {`{`}</div>
+                <div>&nbsp;&nbsp;const userRefCode = generateReferralCode(walletAddr);</div>
+                <div>&nbsp;&nbsp;await fetch('/api/save-user', {`{`}</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;method: 'POST',</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;body: JSON.stringify({`{`}</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wallet: walletAddr,</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;referredBy: refCode,</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;myRefCode: userRefCode</div>
+                <div>&nbsp;&nbsp;&nbsp;&nbsp;{`}`})</div>
+                <div>&nbsp;&nbsp;{`}`});</div>
+                <div>{`}`};</div>
+              </div>
             </div>
           </div>
         </CardContent>

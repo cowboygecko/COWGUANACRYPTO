@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Wallet, Coins, Shield } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Wallet, Coins, Shield, Gift } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { ethers } from "ethers";
+import { generateReferralCode, validateReferralCode, formatReferralDisplay } from "@shared/utils";
 
 interface WalletAuthProps {
   onAuthSuccess: (user: any) => void;
@@ -18,12 +20,46 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
   const [walletAddress, setWalletAddress] = useState("");
   const [walletType, setWalletType] = useState<"phantom" | "metamask" | "xumm">("phantom");
   const [displayName, setDisplayName] = useState("");
+  const [referralCode, setReferralCode] = useState("");
+  const [referredBy, setReferredBy] = useState<string | null>(null);
+  const [referrerInfo, setReferrerInfo] = useState<any>(null);
   const [connecting, setConnecting] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Detect referral code from URL on component mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const refFromUrl = urlParams.get('ref');
+    if (refFromUrl) {
+      setReferredBy(refFromUrl);
+      validateReferralFromUrl(refFromUrl);
+    }
+  }, []);
+
+  const validateReferralFromUrl = async (code: string) => {
+    try {
+      const response = await fetch(`/api/referral/validate/${code}`);
+      if (response.ok) {
+        const data = await response.json();
+        if (data.valid) {
+          setReferrerInfo(data);
+          toast({
+            title: "Referral Code Detected!",
+            description: `You were referred by ${data.referrerUsername || 'a fellow cowboy'}`,
+          });
+        } else {
+          setReferredBy(null);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to validate referral code from URL:', error);
+      setReferredBy(null);
+    }
+  };
+
   const walletAuthMutation = useMutation({
-    mutationFn: async (data: { walletAddress: string; walletType: string; displayName?: string }) =>
+    mutationFn: async (data: { walletAddress: string; walletType: string; displayName?: string; referralCode?: string }) =>
       apiRequest("/api/users/wallet-auth", {
         method: "POST",
         body: JSON.stringify(data),
@@ -60,11 +96,12 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
           setWalletAddress(address);
           setWalletType("phantom");
           
-          // Auto-authenticate with the connected wallet
+          // Auto-authenticate with the connected wallet including referral code
           walletAuthMutation.mutate({
             walletAddress: address,
             walletType: "phantom",
             displayName: displayName || undefined,
+            referralCode: referredBy || undefined,
           });
         } else {
           toast({
@@ -103,11 +140,12 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
         setWalletAddress(address);
         setWalletType("metamask");
         
-        // Auto-authenticate with the connected wallet
+        // Auto-authenticate with the connected wallet including referral code
         walletAuthMutation.mutate({
           walletAddress: address,
           walletType: "metamask",
           displayName: displayName || undefined,
+          referralCode: referredBy || undefined,
         });
       } else {
         toast({
@@ -149,6 +187,7 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
       walletAddress: walletAddress.trim(),
       walletType,
       displayName: displayName || undefined,
+      referralCode: referredBy || undefined,
     });
   };
 
@@ -165,6 +204,23 @@ export default function WalletAuth({ onAuthSuccess }: WalletAuthProps) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+          {/* Referral Status Display */}
+          {referredBy && referrerInfo && (
+            <Alert className="bg-green-50 border-green-200">
+              <Gift className="h-4 w-4" />
+              <AlertDescription>
+                <div className="flex items-center justify-between">
+                  <span className="text-green-800">
+                    Referred by: <strong>{referrerInfo.referrerUsername}</strong>
+                  </span>
+                  <Badge variant="secondary" className="bg-green-100 text-green-800">
+                    {formatReferralDisplay(referredBy)}
+                  </Badge>
+                </div>
+              </AlertDescription>
+            </Alert>
+          )}
+          
           {/* Quick Connect Buttons */}
           <div className="space-y-3">
             <Button

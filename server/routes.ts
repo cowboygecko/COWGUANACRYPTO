@@ -377,6 +377,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Save user with referral (example from user request)
+  apiRouter.post("/save-user", async (req: Request, res: Response) => {
+    try {
+      const { wallet, referredBy, myRefCode } = req.body;
+      
+      if (!wallet) {
+        return res.status(400).json({ message: 'Wallet address is required' });
+      }
+
+      // Determine wallet type from address format
+      let walletType = 'phantom';
+      if (wallet.startsWith('0x')) {
+        walletType = 'metamask';
+      } else if (wallet.startsWith('r') && wallet.length === 34) {
+        walletType = 'xumm';
+      }
+
+      // Create or login user with referral tracking
+      const user = await storage.createOrLoginWithWallet(wallet, walletType, undefined, referredBy);
+      
+      res.json({ 
+        success: true,
+        user: {
+          id: user.id,
+          wallet: user.walletAddress,
+          referralCode: user.referralCode,
+          referredBy: user.referredBy
+        },
+        message: 'User saved successfully with referral tracking'
+      });
+    } catch (error) {
+      console.error('Failed to save user:', error);
+      res.status(500).json({ message: 'Failed to save user' });
+    }
+  });
+
   // Register API routes with prefix
   app.use("/api", apiRouter);
 
