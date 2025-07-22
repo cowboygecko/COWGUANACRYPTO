@@ -166,18 +166,20 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
-### July 22, 2025 - Dual Currency System Implementation
-- **Trading System**: Exclusively uses Solana (SOL) for all trading operations
-  - Enhanced wallet connection to prioritize Phantom wallet integration
-  - Updated trading controls to show "Connect Solana Wallet to Trade" when not connected
-  - Added prominent "SOL (Solana)" currency indicator on trading dashboard
-  - Modified header to show "Connect Solana Wallet" instead of generic wallet
+### July 22, 2025 - Enhanced Dual Currency System Implementation
+- **Trading System**: Now supports both Solana (SOL) and XRP trading
+  - Enhanced wallet connection to support both Phantom and XRP wallets
+  - Updated trading controls to accept "SOL/XRP" amounts for both long/short positions
+  - Added dual currency indicator "SOL & XRP" on trading dashboard
+  - Modified header to show "Connect Wallet (SOL/XRP)" for broader compatibility
+  - XRP trading data integrated through CoinGecko API with "Outlaw's Bounty" token mapping
 - **NFT Minting System**: Exclusively uses XRP for purchases
   - Complete conversion from SOL to XRP payment (10 XRP per mint)
   - Updated wallet connection for XRP wallets (like Xumm)
   - Enhanced hero section with prominent "XRP Only" payment method badge
   - Updated transaction verification through XRP Ledger Explorer
   - Created complete NFT collection with 3 unique western-themed designs
+  - Clear separation: Trading dashboard shows "NFT Minting: XRP Only" badge for clarity
 
 ### July 22, 2025 - Movie Feature Addition
 - Added MovieTrailerTimer component with live countdown to trailer release (1 month from current date)

@@ -53,9 +53,15 @@ const Trading: React.FC = () => {
         <div className="mb-8">
           <h2 className="text-3xl font-bold text-white mb-2">Trading Dashboard</h2>
           <p className="text-gray-400">Track your performance and manage positions</p>
-          <div className="mt-4 inline-flex items-center bg-[#111111] border border-[#333333] rounded-lg px-4 py-2">
-            <span className="text-sm text-gray-400 mr-2">Trading Currency:</span>
-            <span className="font-bold text-[#00ffa3]">SOL (Solana)</span>
+          <div className="mt-4 flex flex-wrap gap-4">
+            <div className="inline-flex items-center bg-[#111111] border border-[#333333] rounded-lg px-4 py-2">
+              <span className="text-sm text-gray-400 mr-2">Trading Currencies:</span>
+              <span className="font-bold text-[#00ffa3]">SOL & XRP</span>
+            </div>
+            <div className="inline-flex items-center bg-[#1a1a1a] border border-[#444444] rounded-lg px-3 py-2">
+              <span className="text-xs text-gray-500 mr-2">NFT Minting:</span>
+              <span className="font-bold text-[#ff6b6b] text-xs">XRP Only</span>
+            </div>
           </div>
         </div>
         

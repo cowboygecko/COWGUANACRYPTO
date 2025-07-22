@@ -44,6 +44,11 @@ export const TOKEN_CONFIG: Record<string, {
     id: "ripple",
     name: "Outlaw's Bounty",
     coingeckoId: "ripple"
+  },
+  "XRP-LEDGER-TOKEN-ADDRESS-PLACEHOLDER": {
+    id: "ripple",
+    name: "XRP Ledger Token",
+    coingeckoId: "ripple"
   }
 };
 

@@ -100,7 +100,7 @@ const TradingControls: React.FC = () => {
         <CardContent className="p-5">
           <form onSubmit={handleLongSubmit} className="space-y-3">
             <div>
-              <label className="text-white text-sm font-bold block mb-1">Amount (SOL)</label>
+              <label className="text-white text-sm font-bold block mb-1">Amount (SOL/XRP)</label>
               <Input 
                 type="text" 
                 value={longAmount} 
@@ -127,7 +127,7 @@ const TradingControls: React.FC = () => {
               type="submit"
               className="w-full bg-success text-success-foreground font-bold py-3 rounded-xl hover:bg-[#00cc88] transition duration-300 text-lg"
             >
-              {isConnected ? 'BUY / LONG' : 'Connect Solana Wallet to Trade'}
+              {isConnected ? 'BUY / LONG' : 'Connect Wallet to Trade'}
             </Button>
           </form>
         </CardContent>
@@ -140,7 +140,7 @@ const TradingControls: React.FC = () => {
         <CardContent className="p-5">
           <form onSubmit={handleShortSubmit} className="space-y-3">
             <div>
-              <label className="text-white text-sm font-bold block mb-1">Amount (SOL)</label>
+              <label className="text-white text-sm font-bold block mb-1">Amount (SOL/XRP)</label>
               <Input 
                 type="text" 
                 value={shortAmount} 
@@ -167,7 +167,7 @@ const TradingControls: React.FC = () => {
               type="submit"
               className="w-full bg-destructive text-destructive-foreground font-bold py-3 rounded-xl hover:bg-opacity-90 transition duration-300 text-lg"
             >
-              {isConnected ? 'SELL / SHORT' : 'Connect Solana Wallet to Trade'}
+              {isConnected ? 'SELL / SHORT' : 'Connect Wallet to Trade'}
             </Button>
           </form>
         </CardContent>

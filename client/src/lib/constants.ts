@@ -4,7 +4,8 @@ export const TOKENS = [
   "38WKXMNi4vufFjdQv26gjQ64CwyRv6sPL9hTPKjnpump",
   "GTCG25kzoGXwgrPwrPujfLME4fCq3oTD6QkBw3yppump",
   "2WxCAis6bi98jkGzCH1RSXAYcwwuaRHFR3pDEkAUpump",
-  "2QLWSLrmtPr3JH1nyYkmzPR6xTcqz2rviRtsg4qipump"
+  "2QLWSLrmtPr3JH1nyYkmzPR6xTcqz2rviRtsg4qipump",
+  "XRP-LEDGER-TOKEN-ADDRESS-PLACEHOLDER"
 ];
 
 export const TOKEN_ICONS = {
@@ -13,7 +14,8 @@ export const TOKEN_ICONS = {
   "38WKXMNi4vufFjdQv26gjQ64CwyRv6sPL9hTPKjnpump": "boot",
   "GTCG25kzoGXwgrPwrPujfLME4fCq3oTD6QkBw3yppump": "lasso",
   "2WxCAis6bi98jkGzCH1RSXAYcwwuaRHFR3pDEkAUpump": "cactus",
-  "2QLWSLrmtPr3JH1nyYkmzPR6xTcqz2rviRtsg4qipump": "sheriff"
+  "2QLWSLrmtPr3JH1nyYkmzPR6xTcqz2rviRtsg4qipump": "sheriff",
+  "XRP-LEDGER-TOKEN-ADDRESS-PLACEHOLDER": "coins"
 };
 
 export const LEVERAGE_OPTIONS = [1, 2, 5, 10, 20];
