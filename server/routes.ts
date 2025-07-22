@@ -380,7 +380,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // In-memory user storage (matching user's server.js example)
   const users: Record<string, any> = {};
 
-  // Save user with referral (lightweight version)
+  // Save user with referral (matching user's server.js structure)
   apiRouter.post("/save-user", (req: Request, res: Response) => {
     const { wallet, chain, referredBy, myRefCode } = req.body;
     
@@ -389,13 +389,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     if (!users[wallet]) {
-      users[wallet] = {
-        refCode: myRefCode || `cowg-${wallet.slice(-6).toLowerCase()}`,
-        referredBy: referredBy || null,
-        joinedAt: Date.now(),
-        wallet: wallet,
-        chain: chain || 'unknown'
+      users[wallet] = { 
+        chain, 
+        refCode: myRefCode, 
+        referredBy: referredBy || null, 
+        referrals: [], 
+        joined: Date.now() 
       };
+      
+      if (referredBy) {
+        const referrer = Object.values(users).find((u: any) => u.refCode === referredBy);
+        if (referrer) {
+          (referrer as any).referrals.push(wallet);
+        }
+      }
     }
     
     res.json({ success: true, user: users[wallet] });
