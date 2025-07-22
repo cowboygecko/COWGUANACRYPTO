@@ -1,8 +1,8 @@
 // Referral system utilities for Cowguana platform
 
-export const generateReferralCode = (wallet: string): string => {
-  return 'cowg-' + wallet.slice(-6).toLowerCase(); // Example: cowg-a1b2c3
-};
+export function generateReferralCode(wallet: string): string {
+  return 'cowg-' + wallet.slice(-6);
+}
 
 export const validateReferralCode = (code: string): boolean => {
   return /^cowg-[a-f0-9]{6}$/i.test(code);
