@@ -47,7 +47,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           >
             <i className="fas fa-wallet mr-2"></i>
             <span>
-              {isConnected ? formatTokenAddress(walletAddress || '') : 'Connect Wallet'}
+              {isConnected ? formatTokenAddress(walletAddress || '') : 'Connect Solana Wallet'}
             </span>
           </Button>
           

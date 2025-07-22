@@ -49,11 +49,37 @@ export function WalletProvider({ children }: WalletProviderProps) {
 
   const connect = async (address?: string) => {
     try {
-      // In a real implementation, this would connect to Solana wallet
-      // For demo purposes, we'll simulate a connection
-      const randomAddress = address || `Sol${Math.random().toString(36).substring(2, 10)}...${Math.random().toString(36).substring(2, 6)}`;
+      // Check if Phantom wallet is available
+      if ((window as any).solana?.isPhantom) {
+        try {
+          // Connect to actual Phantom wallet
+          const resp = await (window as any).solana.connect();
+          const realAddress = resp.publicKey.toString();
+          
+          // Use real wallet address and simulate balance for demo
+          const startingBalance = Math.floor(Math.random() * 90) + 10;
+          
+          setWalletAddress(realAddress);
+          setBalance(startingBalance);
+          setIsConnected(true);
+          
+          localStorage.setItem('cowguana-wallet', JSON.stringify({
+            address: realAddress,
+            balance: startingBalance
+          }));
+          
+          toast({
+            title: 'Phantom Wallet Connected!',
+            description: `Connected to ${realAddress.slice(0, 4)}...${realAddress.slice(-4)} with ${startingBalance} SOL`,
+          });
+          return;
+        } catch (phantomError) {
+          console.log('Phantom connection failed, using demo mode');
+        }
+      }
       
-      // Generate a starting balance between 10-100 SOL
+      // Fallback to demo mode if Phantom not available
+      const randomAddress = address || `Sol${Math.random().toString(36).substring(2, 10)}...${Math.random().toString(36).substring(2, 6)}`;
       const startingBalance = Math.floor(Math.random() * 90) + 10;
       
       // Store wallet info locally first so the UI updates immediately
@@ -71,8 +97,8 @@ export function WalletProvider({ children }: WalletProviderProps) {
       console.log("Wallet connected successfully:", randomAddress);
       
       toast({
-        title: 'Wallet Connected!',
-        description: `Connected to ${randomAddress} with ${startingBalance} SOL`,
+        title: 'Demo Wallet Connected!',
+        description: `Connected to ${randomAddress} with ${startingBalance} SOL (Demo Mode)`,
         variant: 'default',
       });
       

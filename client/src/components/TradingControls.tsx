@@ -127,7 +127,7 @@ const TradingControls: React.FC = () => {
               type="submit"
               className="w-full bg-success text-success-foreground font-bold py-3 rounded-xl hover:bg-[#00cc88] transition duration-300 text-lg"
             >
-              BUY / LONG
+              {isConnected ? 'BUY / LONG' : 'Connect Solana Wallet to Trade'}
             </Button>
           </form>
         </CardContent>
@@ -167,7 +167,7 @@ const TradingControls: React.FC = () => {
               type="submit"
               className="w-full bg-destructive text-destructive-foreground font-bold py-3 rounded-xl hover:bg-opacity-90 transition duration-300 text-lg"
             >
-              SELL / SHORT
+              {isConnected ? 'SELL / SHORT' : 'Connect Solana Wallet to Trade'}
             </Button>
           </form>
         </CardContent>
