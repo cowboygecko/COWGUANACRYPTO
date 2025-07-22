@@ -266,6 +266,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ===== USERNAME MANAGEMENT ROUTES =====
+  // Save username for a wallet
+  apiRouter.post("/save-username", async (req: SessionRequest, res: Response) => {
+    try {
+      const { wallet, username } = req.body;
+      
+      if (!wallet || !username) {
+        return res.status(400).json({ message: 'Wallet address and username are required' });
+      }
+
+      // Update the user's display name in the database
+      const user = await storage.getUserByWalletAddress(wallet);
+      if (!user) {
+        return res.status(404).json({ message: 'User not found' });
+      }
+
+      await storage.updateUserDisplayName(user.id, username);
+      res.json({ status: 'saved', message: 'Username updated successfully' });
+    } catch (error) {
+      console.error('Failed to save username:', error);
+      res.status(500).json({ message: 'Failed to save username' });
+    }
+  });
+
+  // Get user by wallet address
+  apiRouter.get("/get-user/:wallet", async (req: Request, res: Response) => {
+    try {
+      const { wallet } = req.params;
+      
+      if (!wallet) {
+        return res.status(400).json({ message: 'Wallet address is required' });
+      }
+
+      const user = await storage.getUserByWalletAddress(wallet);
+      res.json({ 
+        username: user?.displayName || user?.username || null,
+        walletType: user?.walletType || null,
+        userId: user?.id || null
+      });
+    } catch (error) {
+      console.error('Failed to get user:', error);
+      res.status(500).json({ message: 'Failed to get user' });
+    }
+  });
+
   // Register API routes with prefix
   app.use("/api", apiRouter);
 

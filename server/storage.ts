@@ -24,6 +24,7 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   createOrLoginWithWallet(walletAddress: string, walletType: string, displayName?: string): Promise<User>;
   updateUserBalance(id: number, balance: number): Promise<User | undefined>;
+  updateUserDisplayName(userId: number, displayName: string): Promise<User>;
 
   // Token operations
   getToken(id: number): Promise<Token | undefined>;
@@ -204,6 +205,15 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, id))
       .returning();
     return user || undefined;
+  }
+
+  async updateUserDisplayName(userId: number, displayName: string): Promise<User> {
+    const [updatedUser] = await db
+      .update(users)
+      .set({ displayName })
+      .where(eq(users.id, userId))
+      .returning();
+    return updatedUser;
   }
 
   // Token operations
