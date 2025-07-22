@@ -166,17 +166,44 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
-### July 22, 2025 - Complete WEEX-Style Trading Platform Integration
-- **Fully Integrated WEEX-Style Interface**: Comprehensive professional trading platform
+### July 22, 2025 - Wallet-Based Authentication System Implementation
+- **Complete Wallet Authentication**: Users login with Phantom or XRP wallet addresses as credentials
+  - WalletAuth component with both auto-connect and manual wallet entry options
+  - AuthContext for managing authentication state throughout the application
+  - Automatic account creation for new wallet addresses
+  - PostgreSQL database integration for persistent user accounts
+
+- **Database-Driven User System**: Transitioned from in-memory to PostgreSQL storage
+  - Updated database schema to support wallet-based authentication (removed password field)
+  - DatabaseStorage class implementing full CRUD operations with Drizzle ORM
+  - User accounts uniquely identified by wallet address and wallet type
+  - Multi-currency balance tracking (SOL, XRP, USDT) with margin trading support
+
+- **Enhanced User Experience**: Streamlined wallet-first authentication
+  - Phantom wallet auto-detection and connection
+  - Real-time user account information displayed in header
+  - Account dropdown showing balances across all supported currencies
+  - Secure logout functionality clearing all session data
+  - Professional branding: removed "WEEX-Style" references for cleaner appearance
+
+- **Authentication Features**: Complete wallet integration
+  - Support for both Phantom wallet (SOL) and XRP wallet addresses
+  - Optional display name customization for user accounts
+  - Automatic username generation based on wallet type (Cowboy/XRPRanger + address suffix)
+  - Session management with PostgreSQL-backed storage
+  - Protected routes requiring authentication for trading features
+
+### July 22, 2025 - Complete Professional Trading Platform Integration
+- **Fully Integrated Professional Interface**: Comprehensive derivatives trading platform
   - Complete 3-column trading layout: Trading Pairs List, Order Book, Main Interface, Market Statistics
   - Professional trading pairs selection with real-time price updates and volume data
-  - Advanced WeexStyleInterface with up to 200x leverage and cross/isolated margin modes
-  - Real-time WeexOrderBook with market depth visualization and spread tracking
+  - Advanced trading interface with up to 200x leverage and cross/isolated margin modes
+  - Real-time order book with market depth visualization and spread tracking
   - Comprehensive market statistics: funding rates, open interest, APR calculations, long/short ratios
 
 - **Enhanced Trading Experience**: Multi-tab position and order management
   - Tabbed interface: Open Positions, Open Orders, Trade History, Funding History
-  - PerpetualPositionsTable with live ROE tracking and margin ratio monitoring
+  - Live ROE tracking and margin ratio monitoring
   - Funding history tracking with real-time rate calculations
   - Quick actions panel for deposits, trading history, risk settings, and price alerts
   - Account summary with total equity, available balance, used margin, and unrealized PnL

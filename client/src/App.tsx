@@ -10,6 +10,8 @@ import Leaderboard from "@/pages/Leaderboard";
 import Rewards from "@/pages/Rewards";
 import Movie from "@/pages/Movie";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
+import WalletAuth from "@/components/WalletAuth";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -41,25 +43,50 @@ function Router() {
   );
 }
 
-function App() {
+function AppContent() {
+  const { user, isAuthenticated, isLoading, login } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
-    // Welcome message when the app first loads
-    toast({
-      title: "Welcome to Cowguana!",
-      description: "Professional derivatives trading with 200x leverage. Connect your real wallet to start trading.",
-      duration: 5000,
-    });
-  }, []);
+    if (isAuthenticated && user) {
+      // Welcome message when user is authenticated
+      toast({
+        title: `Welcome back, ${user.displayName || user.username}!`,
+        description: "Your wallet-based account is ready for professional trading.",
+        duration: 5000,
+      });
+    }
+  }, [isAuthenticated, user, toast]);
+
+  // Show authentication screen if not authenticated
+  if (!isAuthenticated && !isLoading) {
+    return <WalletAuth onAuthSuccess={() => {}} />;
+  }
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-orange-900 via-red-900 to-yellow-800 flex items-center justify-center">
+        <div className="text-white text-xl">Loading...</div>
+      </div>
+    );
+  }
 
   return (
+    <CowguanaLayout>
+      <Router />
+    </CowguanaLayout>
+  );
+}
+
+function App() {
+  return (
     <TooltipProvider>
-      <Toaster />
-      <CowboyEasterEggs />
-      <CowguanaLayout>
-        <Router />
-      </CowguanaLayout>
+      <AuthProvider>
+        <Toaster />
+        <CowboyEasterEggs />
+        <AppContent />
+      </AuthProvider>
     </TooltipProvider>
   );
 }

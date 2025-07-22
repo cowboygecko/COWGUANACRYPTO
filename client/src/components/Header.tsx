@@ -1,5 +1,6 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { 
   DropdownMenu,
   DropdownMenuContent,
@@ -8,16 +9,33 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { useWallet } from '@/contexts/WalletContext';
-import { formatTokenAddress } from '@/lib/utils';
-
+import { User, LogOut, Menu } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
 
 interface HeaderProps {
   toggleSidebar: () => void;
 }
 
 const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
-  const { isConnected, walletAddress, balance, connect, disconnect } = useWallet();
+  const { user, logout } = useAuth();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast({
+        title: "Logged Out",
+        description: "Successfully logged out of your account",
+      });
+    } catch (error) {
+      toast({
+        title: "Logout Failed",
+        description: "Failed to logout",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <header className="bg-background shadow-lg border-b border-border">
@@ -37,85 +55,63 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
         </div>
         
         <div className="hidden md:flex items-center space-x-4">
-          {/* Wallet connection button */}
-          <Button 
-            variant="default" 
-            className="bg-secondary text-secondary-foreground hover:bg-[#00cc88] font-bold py-3 px-6 rounded-xl text-lg transition duration-300"
-            onClick={async () => {
-              if (isConnected) {
-                disconnect();
-              } else {
-                // Try to connect to Phantom wallet if available
-                if ((window as any).solana?.isPhantom) {
-                  try {
-                    const resp = await (window as any).solana.connect();
-                    const realAddress = resp.publicKey.toString();
-                    await connect(realAddress);
-                  } catch (error) {
-                    console.error('Phantom connection failed:', error);
-                    await connect(); // Fallback to mock connection
-                  }
-                } else {
-                  await connect(); // Use mock connection if Phantom not available
-                }
-              }
-            }}
-          >
-            <i className="fas fa-wallet mr-2"></i>
-            <span>
-              {isConnected ? formatTokenAddress(walletAddress || '') : 'Connect Wallet (Real SOL/XRP/USDT)'}
-            </span>
-          </Button>
-          
-          {/* User menu */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="bg-neutral/20 text-neutral hover:bg-neutral/30">
-                <i className="fas fa-user-circle text-xl"></i>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {isConnected && (
-                <>
-                  <DropdownMenuItem>
-                    <i className="fas fa-coins mr-2"></i>
-                    Balance: {balance.toFixed(2)} SOL
-                  </DropdownMenuItem>
+          {/* User account dropdown */}
+          {user && (
+            <>
+              <div className="flex items-center space-x-3">
+                <Badge variant="outline" className="bg-amber-100 text-amber-800 border-amber-300">
+                  {user.walletType === 'phantom' ? '👻 Phantom' : '💰 XRP'} Wallet
+                </Badge>
+                <div className="text-right">
+                  <p className="text-sm font-bold text-foreground">{user.displayName || user.username}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {user.walletAddress.slice(0, 6)}...{user.walletAddress.slice(-4)}
+                  </p>
+                </div>
+              </div>
+              
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="flex items-center space-x-2">
+                    <User className="h-4 w-4" />
+                    <span>Account</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-64">
+                  <DropdownMenuLabel>Account Details</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                </>
-              )}
-              <DropdownMenuItem>
-                <i className="fas fa-chart-line mr-2"></i>
-                My Positions
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <i className="fas fa-history mr-2"></i>
-                Transaction History
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <i className="fas fa-cog mr-2"></i>
-                Settings
-              </DropdownMenuItem>
-              {isConnected && (
-                <DropdownMenuItem onClick={disconnect}>
-                  <i className="fas fa-sign-out-alt mr-2"></i>
-                  Disconnect Wallet
-                </DropdownMenuItem>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                  <div className="p-2 space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">SOL Balance:</span>
+                      <span className="text-sm font-medium">{user.solBalance.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">XRP Balance:</span>
+                      <span className="text-sm font-medium">{user.xrpBalance.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">USDT Balance:</span>
+                      <span className="text-sm font-medium">{user.usdtBalance.toFixed(2)}</span>
+                    </div>
+                  </div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="text-red-600">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
+          )}
         </div>
         
         {/* Mobile menu button */}
         <Button 
           variant="ghost" 
-          size="icon" 
-          className="md:hidden text-secondary text-2xl" 
+          className="md:hidden"
           onClick={toggleSidebar}
         >
-          <i className="fas fa-bars"></i>
+          <Menu className="h-6 w-6" />
         </Button>
       </div>
     </header>

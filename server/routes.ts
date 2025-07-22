@@ -2,7 +2,7 @@ import express, { type Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
 import { storage } from "./storage";
-import { insertUserSchema, insertPositionSchema, insertTokenSchema } from "@shared/schema";
+import { insertUserSchema, insertPositionSchema, insertTokenSchema, walletLoginSchema } from "@shared/schema";
 import { setupWebSocketServer } from "./websocket";
 
 // Simple type for requests with session
@@ -36,61 +36,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(404).json({ message: "User not found" });
     }
 
-    // Don't send the password
-    const { password, ...safeUser } = user;
-    res.json(safeUser);
+    res.json(user);
   });
 
-  // Register user
-  apiRouter.post("/users/register", async (req: SessionRequest, res: Response) => {
+  // Wallet-based authentication (login or register)
+  apiRouter.post("/users/wallet-auth", async (req: SessionRequest, res: Response) => {
     try {
-      const userData = insertUserSchema.parse(req.body);
+      const { walletAddress, walletType, displayName } = walletLoginSchema.parse(req.body);
       
-      // Check if username is already taken
-      const existingUser = await storage.getUserByUsername(userData.username);
-      if (existingUser) {
-        return res.status(400).json({ message: "Username already taken" });
-      }
-
-      // Create user
-      const newUser = await storage.createUser(userData);
-      
-      // Don't send the password
-      const { password, ...safeUser } = newUser;
+      // Create or login user with wallet
+      const user = await storage.createOrLoginWithWallet(walletAddress, walletType, displayName);
       
       // Set session
-      req.session.userId = newUser.id;
+      req.session.userId = user.id;
       
-      res.status(201).json(safeUser);
+      res.json({ 
+        user, 
+        message: user.createdAt.getTime() > Date.now() - 1000 ? "Account created successfully" : "Welcome back!"
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid input", errors: error.errors });
       }
-      res.status(500).json({ message: "Error creating user" });
+      res.status(500).json({ message: "Error with wallet authentication" });
     }
   });
 
-  // Login
+  // Legacy login (for backwards compatibility)
   apiRouter.post("/users/login", async (req: SessionRequest, res: Response) => {
     try {
-      const { username, password } = req.body;
+      const { username } = req.body;
       
-      if (!username || !password) {
-        return res.status(400).json({ message: "Username and password required" });
+      if (!username) {
+        return res.status(400).json({ message: "Username required" });
       }
 
       const user = await storage.getUserByUsername(username);
-      if (!user || user.password !== password) {
-        return res.status(401).json({ message: "Invalid credentials" });
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
       }
 
       // Set session
       req.session.userId = user.id;
       
-      // Don't send the password
-      const { password: _, ...safeUser } = user;
-      
-      res.json(safeUser);
+      res.json(user);
     } catch (error) {
       res.status(500).json({ message: "Error logging in" });
     }
@@ -124,13 +113,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
 
-      // Update user
-      user.walletAddress = walletAddress;
+      // Update user wallet address (this is mainly for legacy support)
+      // In wallet-based auth, the wallet address is already the primary credential
       
-      // Don't send the password
-      const { password, ...safeUser } = user;
-      
-      res.json(safeUser);
+      res.json(user);
     } catch (error) {
       res.status(500).json({ message: "Error connecting wallet" });
     }

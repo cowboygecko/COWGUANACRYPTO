@@ -5,8 +5,9 @@ import { z } from "zod";
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-  walletAddress: text("wallet_address"),
+  walletAddress: text("wallet_address").notNull().unique(), // Primary login credential
+  walletType: text("wallet_type").notNull(), // 'phantom' or 'xrp'
+  displayName: text("display_name"), // Optional display name
   balance: real("balance").default(0).notNull(),
   solBalance: real("sol_balance").default(1000).notNull(), // SOL wallet balance
   xrpBalance: real("xrp_balance").default(1000).notNull(), // XRP wallet balance
@@ -82,8 +83,17 @@ export const chatMessages = pgTable("chat_messages", {
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
-  password: true,
-  walletAddress: true
+  walletAddress: true,
+  walletType: true,
+  displayName: true
+});
+
+export const walletLoginSchema = z.object({
+  walletAddress: z.string().min(1, "Wallet address is required"),
+  walletType: z.enum(["phantom", "xrp"], {
+    required_error: "Wallet type must be phantom or xrp"
+  }),
+  displayName: z.string().optional()
 });
 
 export const insertTokenSchema = createInsertSchema(tokens).pick({
