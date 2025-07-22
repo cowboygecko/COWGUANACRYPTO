@@ -1,0 +1,79 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ConnectionProvider, WalletProvider, WalletMultiButton } from '@solana/wallet-adapter-react-ui';
+import { PhantomWalletAdapter } from '@solana/wallet-adapter-wallets';
+import { clusterApiUrl } from '@solana/web3.js';
+import { ethers } from 'ethers';
+import XummPkce from 'xumm-oauth2-pkce';
+import { generateReferralCode } from './utils';
+
+function App() {
+  const [wallet, setWallet] = useState(null);
+  const [chain, setChain] = useState(null);
+
+  // Phantom (Solana) setup
+  const endpoint = useMemo(() => clusterApiUrl('devnet'), []);
+  const wallets = useMemo(() => [new PhantomWalletAdapter()], []);
+
+  const connectPhantom = async () => {
+    const resp = await window.solana.connect();
+    setWallet(resp.publicKey.toString());
+    setChain('solana');
+    onWalletConnected(resp.publicKey.toString());
+  };
+
+  // MetaMask (EVM)
+  const connectEvm = async () => {
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send("eth_requestAccounts", []);
+    const signer = await provider.getSigner();
+    const addr = await signer.getAddress();
+    setWallet(addr);
+    setChain('evm');
+    onWalletConnected(addr);
+  };
+
+  // XUMM (XRP)
+  const xumm = useMemo(() => new XummPkce('YOUR_XUMM_APIKEY', { redirectUrl: window.location.href }), []);
+  const connectXrp = () => {
+    xumm.authorize();
+  };
+  useEffect(() => {
+    xumm.on('success', async (jwt) => {
+      const result = await fetch(`https://xumm-api-url/user?token=${jwt}`);
+      const data = await result.json();
+      setWallet(data.account);
+      setChain('xrp');
+      onWalletConnected(data.account);
+    });
+  }, [xumm]);
+
+  // Handle incoming referral code from URL
+  const [ref, setRef] = useState(null);
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('ref')) setRef(p.get('ref'));
+  }, []);
+
+  const onWalletConnected = async (addr) => {
+    const myRef = generateReferralCode(addr);
+    await fetch('/api/save-user', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ wallet:addr, chain, referredBy:ref, myRefCode:myRef })
+    });
+  };
+
+  return (
+    <ConnectionProvider endpoint={endpoint}>
+    <WalletProvider wallets={wallets} autoConnect>
+      <div>
+        <h1>Cowguana Login</h1>
+        <button onClick={connectPhantom}>Connect Phantom</button>
+        <button onClick={connectEvm}>Connect MetaMask</button>
+        <button onClick={connectXrp}>Connect XUMM</button>
+        {wallet && (<p>Connected: {wallet}@{chain}</p>)}
+      </div>
+    </WalletProvider>
+    </ConnectionProvider>
+  );
+}

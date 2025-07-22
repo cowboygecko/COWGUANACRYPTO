@@ -12,7 +12,9 @@ import Movie from "@/pages/Movie";
 import ReferralDemo from "@/pages/ReferralDemo";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
+import EnhancedWalletAuth from "@/components/EnhancedWalletAuth";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { WalletProvider } from "@/components/WalletAdapter";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -40,6 +42,9 @@ function Router() {
       
       {/* Referral system demo */}
       <Route path="/referral" component={ReferralDemo} />
+      
+      {/* Enhanced wallet authentication */}
+      <Route path="/wallet-enhanced" component={EnhancedWalletAuth} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
@@ -87,9 +92,11 @@ function App() {
   return (
     <TooltipProvider>
       <AuthProvider>
-        <Toaster />
-        <CowboyEasterEggs />
-        <AppContent />
+        <WalletProvider>
+          <Toaster />
+          <CowboyEasterEggs />
+          <AppContent />
+        </WalletProvider>
       </AuthProvider>
     </TooltipProvider>
   );
