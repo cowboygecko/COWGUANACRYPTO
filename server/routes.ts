@@ -380,12 +380,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // In-memory user storage (matching user's server.js example)
   const users: Record<string, any> = {};
 
-  // Save user with referral (matching user's server.js structure)
+  // Save user with referral (matching user's enhanced server.js structure)
   apiRouter.post("/save-user", (req: Request, res: Response) => {
     const { wallet, chain, referredBy, myRefCode } = req.body;
     
     if (!wallet) {
-      return res.status(400).json({ message: 'Wallet address is required' });
+      return res.status(400).json({ error: 'No wallet address' });
     }
 
     if (!users[wallet]) {
