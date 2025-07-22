@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Movie: React.FC = () => {
   return (
-    <div className="p-4 md:p-8 bg-dark min-h-screen">
+    <div className="bg-dark min-h-screen">
       <div className="max-w-7xl mx-auto">
         
         {/* Hero Section */}

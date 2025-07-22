@@ -134,14 +134,20 @@ const MintPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-4 py-8">
-      <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-2">🦎🤠 Cowguana NFTs</h1>
-        <p className="text-gray-400">Mint exclusive NFTs for your Cowguana collection</p>
-      </div>
-      
-      <div className="bg-[#111111] rounded-2xl p-8 mb-8 border border-[#222222]">
-        <div className="space-y-6 mb-8">
+    <div className="bg-dark min-h-screen">
+      {/* Hero Section */}
+      <section className="py-12 mb-12 border-b border-[#333333]">
+        <div className="text-center">
+          <h1 className="text-5xl font-bold mb-4">🦎🤠 Cowguana NFTs</h1>
+          <p className="text-xl text-gray-400">Mint exclusive NFTs for your Cowguana collection</p>
+        </div>
+      </section>
+
+      {/* Mint Section */}
+      <section className="py-8">
+        <div className="w-full max-w-4xl mx-auto px-4">
+          <div className="bg-[#111111] rounded-2xl p-8 mb-8 border border-[#222222]">
+            <div className="space-y-6 mb-8">
           <div className="flex items-start">
             <div className="bg-[#00ffa3] text-black w-6 h-6 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
             <div>
@@ -197,25 +203,27 @@ const MintPage: React.FC = () => {
               </button>
             </>
           )}
-        </div>
-      </div>
-      
-      {mintedNFT && (
-        <div className="bg-[#111111] rounded-2xl p-8 text-center border border-[#222222]">
-          <h3 className="text-2xl font-bold mb-2">🎉 Congratulations!</h3>
-          <p className="mb-4">You've successfully minted your Cowguana NFT</p>
-          <div className="mb-4">
-            <img 
-              src="/attached_assets/IMG_8671.png" 
-              alt="Cowguana NFT" 
-              className="w-40 h-40 mx-auto rounded-lg border-2 border-[#00ffa3]"
-            />
+            </div>
           </div>
-          <p className="text-sm text-gray-400">
-            Transaction: {mintedNFT.signature.substring(0, 12)}...
-          </p>
+          
+          {mintedNFT && (
+            <div className="bg-[#111111] rounded-2xl p-8 text-center border border-[#222222]">
+              <h3 className="text-2xl font-bold mb-2">🎉 Congratulations!</h3>
+              <p className="mb-4">You've successfully minted your Cowguana NFT</p>
+              <div className="mb-4">
+                <img 
+                  src="/attached_assets/IMG_8671.png" 
+                  alt="Cowguana NFT" 
+                  className="w-40 h-40 mx-auto rounded-lg border-2 border-[#00ffa3]"
+                />
+              </div>
+              <p className="text-sm text-gray-400">
+                Transaction: {mintedNFT.signature.substring(0, 12)}...
+              </p>
+            </div>
+          )}
         </div>
-      )}
+      </section>
     </div>
   );
 };

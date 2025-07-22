@@ -24,7 +24,9 @@ const CowguanaLayout: React.FC<CowguanaLayoutProps> = ({ children }) => {
         <Sidebar isOpen={sidebarOpen || !isMobile} closeSidebar={() => setSidebarOpen(false)} />
         
         <main className="flex-grow overflow-auto">
-          {children}
+          <div className="container mx-auto px-6 py-4 max-w-7xl">
+            {children}
+          </div>
         </main>
       </div>
       

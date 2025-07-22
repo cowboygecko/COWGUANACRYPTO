@@ -62,33 +62,50 @@ const Rewards: React.FC = () => {
   const totalRewards = challenges.filter(c => c.completed).reduce((sum, c) => sum + c.reward, 0);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-8 bg-[#0d0d0d] min-h-screen">
-      <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold mb-2">🎁 Cowboy Rewards</h1>
-        <p className="text-gray-400">Earn rewards through trading, challenges, and referrals</p>
-      </div>
+    <div className="bg-dark min-h-screen">
+      {/* Hero Section */}
+      <section className="py-12 mb-12 border-b border-[#333333]">
+        <div className="text-center">
+          <h1 className="text-5xl font-bold mb-4">🎁 Cowboy Rewards</h1>
+          <p className="text-xl text-gray-400">Earn rewards through trading, challenges, and referrals</p>
+        </div>
+      </section>
 
-      {/* Stats Overview */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
-          <div className="text-2xl font-bold text-[#00ffa3]">${userStats.totalEarned}</div>
-          <div className="text-sm text-gray-400">Total Earned</div>
+      {/* Stats Overview Section */}
+      <section className="py-8 mb-12">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Your Rewards Summary</h2>
+          <p className="text-gray-400">Track your earnings and progress</p>
         </div>
-        <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
-          <div className="text-2xl font-bold text-blue-400">{userStats.referrals}</div>
-          <div className="text-sm text-gray-400">Referrals</div>
+        
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="bg-[#111111] rounded-xl p-6 border border-[#222222] text-center">
+            <div className="text-2xl font-bold text-[#00ffa3]">${userStats.totalEarned}</div>
+            <div className="text-sm text-gray-400">Total Earned</div>
+          </div>
+          <div className="bg-[#111111] rounded-xl p-6 border border-[#222222] text-center">
+            <div className="text-2xl font-bold text-blue-400">{userStats.referrals}</div>
+            <div className="text-sm text-gray-400">Referrals</div>
+          </div>
+          <div className="bg-[#111111] rounded-xl p-6 border border-[#222222] text-center">
+            <div className="text-2xl font-bold text-yellow-400">{userStats.challengesCompleted}</div>
+            <div className="text-sm text-gray-400">Challenges</div>
+          </div>
+          <div className="bg-[#111111] rounded-xl p-6 border border-[#222222] text-center">
+            <div className="text-2xl font-bold text-orange-400">{userStats.currentStreak}</div>
+            <div className="text-sm text-gray-400">Day Streak</div>
+          </div>
         </div>
-        <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
-          <div className="text-2xl font-bold text-yellow-400">{userStats.challengesCompleted}</div>
-          <div className="text-sm text-gray-400">Challenges</div>
-        </div>
-        <div className="bg-[#111111] rounded-xl p-4 border border-[#222222] text-center">
-          <div className="text-2xl font-bold text-orange-400">{userStats.currentStreak}</div>
-          <div className="text-sm text-gray-400">Day Streak</div>
-        </div>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {/* Challenges and Referrals Section */}
+      <section className="py-8 border-t border-[#333333]">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Earn More Rewards</h2>
+          <p className="text-gray-400">Complete challenges and refer friends</p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Daily Challenges */}
         <div className="bg-[#111111] rounded-xl border border-[#222222] overflow-hidden">
           <div className="p-6 border-b border-[#222222]">
@@ -229,7 +246,8 @@ const Rewards: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

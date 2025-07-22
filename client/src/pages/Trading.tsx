@@ -38,43 +38,100 @@ const Trading: React.FC = () => {
   };
 
   return (
-    <div className="p-4 md:p-6 bg-dark overflow-auto relative">
-      <ActiveTraderHUD />
-      <MarketPulse />
-      <TokenMappingLegend />
-      <PopupChart title="Price Chart" position="top-right" />
-      <PopupHeatmap position="bottom-left" />
-      <PopupTradingFeed position="bottom-right" />
-      <PopupEducationPanel position="top-left" />
-      <FloatingActionButtons />
-      
+    <div className="bg-dark min-h-screen">
       {/* Movie Trailer Timer - Featured at the top */}
-      <section className="mb-12">
+      <section className="py-8 mb-8 border-b border-[#333333]">
         <div className="text-center mb-6">
-          <h2 className="text-2xl font-bold text-[#00ffa3] mb-2">Coming Soon</h2>
-          <p className="text-gray-400">Don't miss the biggest crypto western of the year!</p>
+          <h2 className="text-3xl font-bold text-[#00ffa3] mb-2">🎬 Coming Soon</h2>
+          <p className="text-gray-400 text-lg">Don't miss the biggest crypto western of the year!</p>
         </div>
         <MovieTrailerTimer />
       </section>
-      
-      {/* Trading Interface */}
-      <section>
-        <div className="flex flex-col lg:flex-row gap-6">
-          <div className="lg:w-2/3 space-y-6">
-            <ProfitTracker {...profitData} />
-            <TradingControls />
-            <OpenPositions />
-            <MarketActivity />
-          </div>
+
+      {/* Trading Dashboard Section */}
+      <section className="py-8 mb-8">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Trading Dashboard</h2>
+          <p className="text-gray-400">Track your performance and manage positions</p>
+        </div>
         
-          {/* Only show chat on desktop view, on mobile it's in a separate route */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+          <div className="lg:col-span-2">
+            <ProfitTracker {...profitData} />
+          </div>
+          <div>
+            <ActiveTraderHUD />
+          </div>
+        </div>
+      </section>
+
+      {/* Market Analysis Section */}
+      <section className="py-8 mb-8 border-t border-[#333333]">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Market Analysis</h2>
+          <p className="text-gray-400">Real-time market data and insights</p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <div>
+            <MarketPulse />
+          </div>
+          <div>
+            <TradingHeatmap />
+          </div>
+        </div>
+        
+        <div className="mb-8">
+          <TokenMappingLegend />
+        </div>
+      </section>
+
+      {/* Trading Controls Section */}
+      <section className="py-8 mb-8 border-t border-[#333333]">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Trading Controls</h2>
+          <p className="text-gray-400">Execute trades and manage your portfolio</p>
+        </div>
+        
+        <div className="space-y-8">
+          <TradingControls />
+          <OpenPositions />
+        </div>
+      </section>
+
+      {/* Market Activity & Community Section */}
+      <section className="py-8 border-t border-[#333333]">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Market Activity & Community</h2>
+          <p className="text-gray-400">Stay connected with the trading community</p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-8">
+            <MarketActivity />
+            <LiveTradingFeed />
+          </div>
+          
           {!isMobile && (
-            <div className="lg:w-1/3 space-y-6">
+            <div className="space-y-8">
               <CowguanaGallery />
               <PriceAlerts />
               <SaloonChat />
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Tools & Resources Section */}
+      <section className="py-8 border-t border-[#333333]">
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Tools & Resources</h2>
+          <p className="text-gray-400">Educational content and trading tools</p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <CryptoEducationPanel />
+          <TradingAchievements />
         </div>
       </section>
     </div>
