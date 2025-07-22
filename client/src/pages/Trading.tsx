@@ -23,6 +23,7 @@ import PopupChart from '@/components/PopupChart';
 import PopupHeatmap from '@/components/PopupHeatmap';
 import PopupTradingFeed from '@/components/PopupTradingFeed';
 import PopupEducationPanel from '@/components/PopupEducationPanel';
+import MovieTrailerTimer from '@/components/MovieTrailerTimer';
 import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
@@ -46,6 +47,11 @@ const Trading: React.FC = () => {
       <PopupTradingFeed position="bottom-right" />
       <PopupEducationPanel position="top-left" />
       <FloatingActionButtons />
+      
+      {/* Movie Trailer Timer - Featured at the top */}
+      <div className="mb-6">
+        <MovieTrailerTimer />
+      </div>
       
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="lg:w-2/3">

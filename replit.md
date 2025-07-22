@@ -2,7 +2,7 @@
 
 ## Overview
 
-Cowguana is a fee-free crypto trading platform with a western theme. The application allows users to trade cryptocurrencies with features like shorting positions, leverage trading, and real-time chat with other traders. It's built as a full-stack JavaScript/TypeScript application with a React frontend and an Express backend, using Drizzle ORM for database operations.
+Cowguana is a fee-free crypto trading platform with a western theme. The application allows users to trade cryptocurrencies with features like shorting positions, leverage trading, and real-time chat with other traders. Now featuring an exciting movie announcement with a countdown timer for the upcoming Cowguana movie trailer release! It's built as a full-stack JavaScript/TypeScript application with a React frontend and an Express backend, using Drizzle ORM for database operations.
 
 ## User Preferences
 
@@ -163,6 +163,16 @@ The application is configured for deployment on Replit:
 3. **Data Persistence**:
    - All data is stored in PostgreSQL using Drizzle ORM
    - Schema is defined in shared/schema.ts
+
+## Recent Changes
+
+### July 22, 2025 - Movie Feature Addition
+- Added MovieTrailerTimer component with live countdown to trailer release (1 month from current date)
+- Created dedicated Movie page (/movie) with full movie details, plot synopsis, cast info
+- Integrated movie timer prominently on main trading page
+- Updated header with "Movie Coming Soon!" notification  
+- Added movie navigation to sidebar menu
+- Enhanced branding with movie marketing elements
 
 ## Next Steps and Improvements
 

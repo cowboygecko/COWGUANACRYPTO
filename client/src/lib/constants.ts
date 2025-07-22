@@ -43,7 +43,7 @@ export const NAV_ITEMS = [
   { name: "Leaderboard", icon: "trophy", path: "/leaderboard" },
   { name: "Rewards", icon: "gift", path: "/rewards" },
   { name: "Saloon Chat", icon: "comments", path: "/chat" },
-  { name: "Settings", icon: "cog", path: "/settings" }
+  { name: "Movie 🎬", icon: "film", path: "/movie" }
 ];
 
 export const ACHIEVEMENT_LEVELS = {

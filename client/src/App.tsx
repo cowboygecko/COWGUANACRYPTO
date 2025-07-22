@@ -8,6 +8,7 @@ import Chat from "@/pages/Chat";
 import MintPage from "@/pages/MintPage";
 import Leaderboard from "@/pages/Leaderboard";
 import Rewards from "@/pages/Rewards";
+import Movie from "@/pages/Movie";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import { useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -27,6 +28,9 @@ function Router() {
       {/* Leaderboard and rewards */}
       <Route path="/leaderboard" component={Leaderboard} />
       <Route path="/rewards" component={Rewards} />
+      
+      {/* Movie page */}
+      <Route path="/movie" component={Movie} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

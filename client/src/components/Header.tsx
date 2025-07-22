@@ -26,7 +26,10 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           <div className="h-12 w-12 bg-secondary rounded-full flex items-center justify-center border-2 border-[#00ffa3]">
             <i className="fas fa-hat-cowboy text-black text-2xl"></i>
           </div>
-          <h1 className="ml-3 text-3xl font-western text-foreground">Cowguana</h1>
+          <div className="ml-3">
+            <h1 className="text-3xl font-western text-foreground">Cowguana</h1>
+            <p className="text-xs text-[#00ffa3] font-semibold animate-pulse">🎬 Movie Coming Soon!</p>
+          </div>
         </div>
         
         <div className="hidden md:flex items-center space-x-4">
