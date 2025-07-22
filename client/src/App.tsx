@@ -48,7 +48,7 @@ function App() {
     // Welcome message when the app first loads
     toast({
       title: "Welcome to Cowguana!",
-      description: "WEEX-style professional trading with 200x leverage. Connect your real wallet to start trading.",
+      description: "Professional derivatives trading with 200x leverage. Connect your real wallet to start trading.",
       duration: 5000,
     });
   }, []);

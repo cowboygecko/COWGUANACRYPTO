@@ -53,7 +53,7 @@ const Trading: React.FC = () => {
       {/* Trading Platform Header */}
       <section className="py-8 mb-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-4">WEEX-Style Professional Trading</h1>
+          <h1 className="text-4xl font-bold text-white mb-4">Professional Trading</h1>
           <p className="text-gray-400 text-lg mb-6">Advanced derivatives trading with up to 200x leverage</p>
           
           <div className="flex flex-wrap gap-3 mb-6">

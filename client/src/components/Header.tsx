@@ -30,7 +30,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
           <div className="ml-3">
             <h1 className="text-3xl font-western text-foreground">Cowguana</h1>
             <div className="flex items-center space-x-2">
-              <p className="text-xs text-[#00ffa3] font-bold">WEEX-Style Pro Trading</p>
+              <p className="text-xs text-[#00ffa3] font-bold">Pro Trading Platform</p>
               <p className="text-xs text-[#ff6b35] font-semibold animate-pulse">🎬 Movie Soon!</p>
             </div>
           </div>
