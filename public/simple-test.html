@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cowguana - Simple Wallet Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { color: #8B4513; margin-bottom: 10px; }
+        h2 { color: #D2691E; margin-bottom: 20px; }
+        .wallet-button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+        .phantom { background: #AB9FF2; }
+        .phantom:hover { background: #9088E8; }
+        .metamask { background: #F6851B; }
+        .metamask:hover { background: #E2761B; }
+        .xumm { background: #1F2937; }
+        .xumm:hover { background: #374151; }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            text-align: left;
+            display: none;
+        }
+        .success { background: #d4edda; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤠 Cowguana</h1>
+        <h2>Wallet Connection Test</h2>
+        
+        <p>Test wallet connections for the crypto trading platform</p>
+        
+        <button class="wallet-button phantom" onclick="connectWallet('phantom')">
+            Connect Phantom Wallet (SOL)
+        </button>
+        
+        <button class="wallet-button metamask" onclick="connectWallet('metamask')">
+            Connect MetaMask (ETH/USDT)
+        </button>
+        
+        <button class="wallet-button xumm" onclick="connectWallet('xumm')">
+            Connect XUMM/XRP (Demo)
+        </button>
+        
+        <div id="result" class="result">
+            <h3>Connection Result:</h3>
+            <div id="result-content"></div>
+        </div>
+        
+        <div style="margin-top: 20px; font-size: 14px; color: #666;">
+            <p>Add ?ref=cowg-123456 to URL to test referrals</p>
+            <p><a href="/" style="color: #8B4513;">← Back to Main App</a></p>
+        </div>
+    </div>
+
+    <script>
+        function generateReferralCode(wallet) {
+            return 'cowg-' + wallet.slice(-6);
+        }
+        
+        function showResult(success, data) {
+            const result = document.getElementById('result');
+            const content = document.getElementById('result-content');
+            
+            result.className = success ? 'result success' : 'result error';
+            result.style.display = 'block';
+            
+            if (success) {
+                content.innerHTML = `
+                    <p><strong>✅ Connected!</strong></p>
+                    <p><strong>Wallet:</strong> ${data.wallet.slice(0, 6)}...${data.wallet.slice(-4)}</p>
+                    <p><strong>Chain:</strong> ${data.chain.toUpperCase()}</p>
+                    <p><strong>Referral Code:</strong> ${data.myRefCode}</p>
+                    ${data.referredBy ? `<p><strong>Referred By:</strong> ${data.referredBy}</p>` : ''}
+                    <p><strong>Share Link:</strong><br>
+                    <input type="text" value="${window.location.origin}?ref=${data.myRefCode}" 
+                           style="width:100%; padding:5px; margin-top:5px;" readonly onclick="this.select()"></p>
+                `;
+            } else {
+                content.innerHTML = `<p><strong>❌ Error:</strong> ${data}</p>`;
+            }
+        }
+        
+        async function connectWallet(type) {
+            try {
+                let walletAddress = '';
+                let chain = '';
+                
+                if (type === 'phantom') {
+                    if (!window.solana?.isPhantom) {
+                        throw new Error('Phantom wallet not found. Please install Phantom extension.');
+                    }
+                    const response = await window.solana.connect();
+                    walletAddress = response.publicKey.toString();
+                    chain = 'solana';
+                    
+                } else if (type === 'metamask') {
+                    if (!window.ethereum) {
+                        throw new Error('MetaMask not found. Please install MetaMask extension.');
+                    }
+                    await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    walletAddress = accounts[0];
+                    chain = 'evm';
+                    
+                } else if (type === 'xumm') {
+                    // Demo XRP address
+                    walletAddress = 'rN7n7otQDd6FczFgLdSqtcsAUxDkw' + Math.random().toString(36).substring(2, 8).toUpperCase();
+                    chain = 'xrp';
+                }
+                
+                // Get referral from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const referredBy = urlParams.get('ref');
+                const myRefCode = generateReferralCode(walletAddress);
+                
+                // Save to server
+                const response = await fetch('/api/save-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        wallet: walletAddress,
+                        chain,
+                        referredBy,
+                        myRefCode
+                    })
+                });
+                
+                if (!response.ok) {
+                    const error = await response.text();
+                    throw new Error(`Server error: ${error}`);
+                }
+                
+                const result = await response.json();
+                showResult(true, {
+                    wallet: walletAddress,
+                    chain,
+                    myRefCode,
+                    referredBy,
+                    serverResponse: result
+                });
+                
+            } catch (error) {
+                showResult(false, error.message);
+            }
+        }
+        
+        // Show referral info if present
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const ref = urlParams.get('ref');
+            if (ref) {
+                const container = document.querySelector('.container');
+                const refInfo = document.createElement('div');
+                refInfo.style.cssText = 'background: #fff3cd; border: 1px solid #ffeaa7; padding: 10px; border-radius: 5px; margin-bottom: 20px;';
+                refInfo.innerHTML = `<strong>🎁 Referral Detected:</strong> ${ref}`;
+                container.insertBefore(refInfo, container.firstElementChild.nextSibling);
+            }
+        });
+    </script>
+</body>
+</html>

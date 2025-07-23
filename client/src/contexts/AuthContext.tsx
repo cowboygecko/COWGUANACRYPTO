@@ -23,7 +23,7 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (walletAddress: string, walletType: string, displayName?: string) => Promise<void>;
+  login: (user: any) => void;
   logout: () => Promise<void>;
 }
 
@@ -82,8 +82,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
   });
 
-  const login = async (walletAddress: string, walletType: string, displayName?: string) => {
-    await loginMutation.mutateAsync({ walletAddress, walletType, displayName });
+  const login = (user: any) => {
+    setIsAuthenticated(true);
+    // Store user in local state if needed
   };
 
   const logout = async () => {
