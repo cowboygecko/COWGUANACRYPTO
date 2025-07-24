@@ -75,17 +75,18 @@ function AppContent() {
     }
   }, [isAuthenticated, user, toast]);
 
-  // Skip authentication for now - let users access the app directly
-  // This bypasses authentication issues while we test wallet connections
-  if (!isAuthenticated && !isLoading) {
-    // Auto-login as demo user to access the app
-    login({ 
-      id: 1, 
-      username: 'DemoUser', 
-      displayName: 'Demo Cowboy',
-      walletAddress: 'demo123456789'
-    });
-  }
+  // Use effect to handle auto-login to prevent render cycle issues
+  useEffect(() => {
+    if (!isAuthenticated && !isLoading) {
+      // Auto-login as demo user to access the app
+      login({ 
+        id: 1, 
+        username: 'DemoUser', 
+        displayName: 'Demo Cowboy',
+        walletAddress: 'demo123456789'
+      });
+    }
+  }, [isAuthenticated, isLoading, login]);
 
   // Show loading while checking authentication
   if (isLoading) {

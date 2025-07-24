@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import TradingView from '@/components/TradingView';
+import TradingViewChart from '@/components/TradingViewChart';
 import WeexStyleInterface from '@/components/WeexStyleInterface';
 import WeexOrderBook from '@/components/WeexOrderBook';
 import PerpetualPositionsTable from '@/components/PerpetualPositionsTable';
@@ -141,12 +141,11 @@ const Trading: React.FC = () => {
           
           {/* Center Column - Main Trading Interface & Chart */}
           <div className="lg:col-span-6 space-y-4">
-            {/* Trading Chart */}
-            <Card className="bg-card border border-border">
-              <CardContent className="p-4">
-                <TradingView />
-              </CardContent>
-            </Card>
+            {/* Professional TradingView Chart */}
+            <TradingViewChart selectedToken={selectedToken} isLoading={false} />
+            
+            {/* Trading Interface */}
+
             
             {/* WEEX Trading Interface */}
             <WeexStyleInterface selectedToken={selectedToken} />
