@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulated Trading Panel - Cowguana</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+            color: #f5f5dc;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #111111;
+            border: 2px solid #8B4513;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.3);
+        }
+        h2 {
+            color: #8B4513;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #00ffa3;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        label {
+            display: block;
+            margin: 15px 0 5px 0;
+            font-weight: bold;
+            color: #f5f5dc;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0 15px 0;
+            border: 2px solid #333;
+            border-radius: 8px;
+            background: #222;
+            color: #f5f5dc;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #8B4513;
+            box-shadow: 0 0 10px rgba(139, 69, 19, 0.3);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #D2691E, #8B4513);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        #tradeStatus {
+            margin-top: 20px;
+            min-height: 50px;
+        }
+        .success {
+            color: #00ffa3;
+            background: rgba(0, 255, 163, 0.1);
+            border: 1px solid #00ffa3;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .error {
+            color: #ff5555;
+            background: rgba(255, 85, 85, 0.1);
+            border: 1px solid #ff5555;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .pending {
+            color: #ffaa00;
+            background: rgba(255, 170, 0, 0.1);
+            border: 1px solid #ffaa00;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row > div {
+            flex: 1;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .back-link a {
+            color: #8B4513;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            color: #D2691E;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>
+            <span class="status-indicator"></span>
+            🟢 Simulated Trading Panel
+        </h2>
+        
+        <div class="form-row">
+            <div>
+                <label for="tradeSymbol">Trade Symbol:</label>
+                <input id="tradeSymbol" value="NASDAQ:AAPL" placeholder="e.g., BINANCE:BTCUSDT" />
+            </div>
+            <div>
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" value="1" min="0.001" step="0.001" />
+            </div>
+        </div>
+        
+        <label for="side">Buy/Sell:</label>
+        <select id="side">
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+        </select>
+        
+        <button onclick="submitTrade()">Submit Trade</button>
+        
+        <div id="tradeStatus"></div>
+        
+        <div class="back-link">
+            <a href="/">← Back to Trading Platform</a>
+        </div>
+    </div>
+
+    <script>
+        // Global trading function
+        function submitTrade() {
+            const symbol = document.getElementById('tradeSymbol').value || 'NASDAQ:AAPL';
+            const quantity = parseFloat(document.getElementById('quantity').value) || 1;
+            const side = document.getElementById('side').value || 'BUY';
+            const statusDiv = document.getElementById('tradeStatus');
+
+            if (!symbol || quantity <= 0) {
+                statusDiv.innerHTML = '<div class="error">❌ Invalid trade parameters</div>';
+                return;
+            }
+
+            // Show pending status
+            statusDiv.innerHTML = '<div class="pending">🔄 Executing trade...</div>';
+
+            // Simulate trade execution
+            setTimeout(() => {
+                const simulatedPrice = (Math.random() * 1000 + 100).toFixed(2);
+                const trade = {
+                    id: Date.now().toString(),
+                    symbol: symbol,
+                    side: side,
+                    quantity: quantity,
+                    price: parseFloat(simulatedPrice),
+                    timestamp: new Date().toLocaleString(),
+                    status: 'FILLED'
+                };
+
+                // Save to server
+                fetch('/api/save-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        wallet: 'trading_demo',
+                        chain: 'simulation',
+                        trade: trade
+                    })
+                }).then(response => {
+                    if (response.ok) {
+                        statusDiv.innerHTML = `
+                            <div class="success">
+                                ✅ <strong>Trade Executed!</strong><br>
+                                ${side} ${quantity} ${symbol} at $${simulatedPrice}<br>
+                                <small>Time: ${trade.timestamp}</small>
+                            </div>
+                        `;
+                    } else {
+                        statusDiv.innerHTML = '<div class="error">❌ Trade failed to save</div>';
+                    }
+                }).catch(error => {
+                    console.error('Trade submission error:', error);
+                    statusDiv.innerHTML = '<div class="error">❌ Network error</div>';
+                });
+            }, 1000);
+        }
+
+        // Auto-update symbol based on popular tokens
+        function updateSymbolForToken(tokenName) {
+            const symbolMap = {
+                'BTC': 'BINANCE:BTCUSDT',
+                'ETH': 'BINANCE:ETHUSDT',
+                'XRP': 'BINANCE:XRPUSDT',
+                'SOL': 'BINANCE:SOLUSDT',
+                'DOGE': 'BINANCE:DOGEUSDT',
+                'ADA': 'BINANCE:ADAUSDT'
+            };
+            
+            const symbol = symbolMap[tokenName] || 'NASDAQ:AAPL';
+            document.getElementById('tradeSymbol').value = symbol;
+        }
+
+        // Quick symbol buttons
+        function addQuickButtons() {
+            const container = document.querySelector('.container');
+            const quickButtons = document.createElement('div');
+            quickButtons.innerHTML = `
+                <div style="margin: 20px 0; text-align: center;">
+                    <p style="margin-bottom: 10px; color: #8B4513; font-weight: bold;">Quick Select:</p>
+                    <button type="button" onclick="updateSymbolForToken('BTC')" style="width: auto; margin: 5px; padding: 8px 15px; font-size: 14px;">BTC</button>
+                    <button type="button" onclick="updateSymbolForToken('ETH')" style="width: auto; margin: 5px; padding: 8px 15px; font-size: 14px;">ETH</button>
+                    <button type="button" onclick="updateSymbolForToken('XRP')" style="width: auto; margin: 5px; padding: 8px 15px; font-size: 14px;">XRP</button>
+                    <button type="button" onclick="updateSymbolForToken('SOL')" style="width: auto; margin: 5px; padding: 8px 15px; font-size: 14px;">SOL</button>
+                </div>
+            `;
+            container.insertBefore(quickButtons, document.querySelector('button'));
+        }
+
+        // Initialize quick buttons when page loads
+        document.addEventListener('DOMContentLoaded', addQuickButtons);
+    </script>
+</body>
+</html>
