@@ -17,10 +17,10 @@ const CryptoPriceFeed: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const fetchPrices = async () => {
+    const fetchCryptoPrices = async () => {
       try {
-        const response = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=ripple,solana,tether&vs_currencies=usd&include_24hr_change=true');
-        const data = await response.json();
+        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=ripple,solana,tether&vs_currencies=usd&include_24hr_change=true");
+        const data = await res.json();
 
         setPrices({
           XRP: {
@@ -41,20 +41,27 @@ const CryptoPriceFeed: React.FC = () => {
         });
         setIsLoading(false);
       } catch (error) {
-        console.error('Failed to fetch crypto prices:', error);
+        console.error("Error fetching crypto prices:", error);
         setIsLoading(false);
       }
     };
 
-    fetchPrices();
-    const interval = setInterval(fetchPrices, 30000); // Update every 30 seconds
+    // Initial fetch
+    fetchCryptoPrices();
+    
+    // Auto-refresh every 10 seconds
+    const interval = setInterval(fetchCryptoPrices, 10000);
 
     return () => clearInterval(interval);
   }, []);
 
   const formatPrice = (price: number, symbol: string) => {
-    if (symbol === 'USDT') {
+    if (symbol === 'XRP') {
       return price.toFixed(4);
+    } else if (symbol === 'SOL') {
+      return price.toFixed(2);
+    } else if (symbol === 'USDT') {
+      return price.toFixed(2);
     }
     return price.toFixed(2);
   };
@@ -100,7 +107,7 @@ const CryptoPriceFeed: React.FC = () => {
         </div>
         
         <div className="mt-4 text-center text-xs text-gray-500">
-          Updates every 30 seconds • Powered by CoinGecko
+          Updates every 10 seconds • Powered by CoinGecko
         </div>
       </CardContent>
     </Card>
