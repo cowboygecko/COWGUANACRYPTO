@@ -10,6 +10,7 @@ import Leaderboard from "@/pages/Leaderboard";
 import Rewards from "@/pages/Rewards";
 import Movie from "@/pages/Movie";
 import ReferralDemo from "@/pages/ReferralDemo";
+import ChessChallenge from "@/pages/ChessChallenge";
 import WalletTest from "@/pages/WalletTest";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
@@ -44,6 +45,9 @@ function Router() {
       
       {/* Referral system demo */}
       <Route path="/referral" component={ReferralDemo} />
+      
+      {/* Chess Challenge */}
+      <Route path="/chess" component={ChessChallenge} />
       
       {/* Enhanced wallet authentication */}
       <Route path="/wallet-enhanced" component={EnhancedWalletAuth} />
