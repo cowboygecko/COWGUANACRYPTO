@@ -58,8 +58,43 @@ const ChessChallenge: React.FC = () => {
     return () => clearInterval(statsTimer);
   }, []);
 
-  const recordGameResult = async (result: 'win' | 'lose' | 'draw') => {
+  const recordGameResult = async (result: 'win' | 'lose' | 'draw', opponent: 'gecko' | 'iguana' | 'player' = 'gecko') => {
     try {
+      let solDestination = '';
+      let message = '';
+      
+      if (opponent === 'gecko' || opponent === 'iguana') {
+        switch(result) {
+          case 'win':
+            solDestination = 'your wallet';
+            message = `🎉 Victory against Cowboy ${opponent.charAt(0).toUpperCase() + opponent.slice(1)}! SOL goes to ${solDestination}`;
+            break;
+          case 'lose':
+            solDestination = 'community wallet (9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM)';
+            message = `😞 Lost to Cowboy ${opponent.charAt(0).toUpperCase() + opponent.slice(1)}. SOL goes to ${solDestination}`;
+            break;  
+          case 'draw':
+            solDestination = 'both players (returned)';
+            message = `🤝 Draw with Cowboy ${opponent.charAt(0).toUpperCase() + opponent.slice(1)}! SOL returns to ${solDestination}`;
+            break;
+        }
+      } else {
+        switch(result) {
+          case 'win':
+            solDestination = 'your wallet';
+            message = `🎉 Victory against player! SOL goes to ${solDestination}`;
+            break;
+          case 'lose':
+            solDestination = 'opponent wallet';
+            message = `😞 Lost to player. SOL goes to ${solDestination}`;
+            break;
+          case 'draw':
+            solDestination = 'both players (returned)';
+            message = `🤝 Draw with player! SOL returns to ${solDestination}`;
+            break;
+        }
+      }
+
       await fetch('/api/save-user', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -67,13 +102,15 @@ const ChessChallenge: React.FC = () => {
           wallet: 'chess_demo',
           chain: 'solana',
           gameResult: result,
+          opponent: opponent,
+          solDestination: solDestination,
           timestamp: new Date().toISOString()
         })
       });
 
       toast({
         title: "Game Result Recorded",
-        description: `Result: ${result.toUpperCase()}`,
+        description: message,
       });
     } catch (error) {
       console.error('Failed to record game result:', error);
@@ -111,22 +148,40 @@ const ChessChallenge: React.FC = () => {
               <CardTitle className="text-amber-600">Game Rules</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <div className="flex items-center space-x-2">
-                  <Badge className="bg-green-600">Win</Badge>
-                  <span className="text-sm">Keep your SOL + bragging rights</span>
+              <div className="space-y-3">
+                <div className="bg-amber-900/30 p-3 rounded-lg">
+                  <div className="font-bold text-amber-400 mb-2">🤠 vs Cowboy Gecko/Iguana:</div>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <Badge className="bg-green-600">Win</Badge>
+                      <span>SOL goes to your wallet</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Badge variant="destructive">Lose</Badge>
+                      <span>SOL goes to community wallet</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Badge variant="secondary">Draw</Badge>
+                      <span>SOL returns to both players</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Badge variant="destructive">Lose</Badge>
-                  <span className="text-sm">Pot goes to community wallet</span>
+                <div className="bg-blue-900/30 p-3 rounded-lg">
+                  <div className="font-bold text-blue-400 mb-2">👥 Player vs Player:</div>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <Badge className="bg-green-600">Win</Badge>
+                      <span>SOL goes to winner's wallet</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Badge variant="secondary">Draw</Badge>
+                      <span>SOL returns to both players</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Badge variant="secondary">Draw</Badge>
-                  <span className="text-sm">Everyone wins, pot stays</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Badge className="bg-amber-600">Pot</Badge>
-                  <span className="text-sm">0.1 SOL per game</span>
+                <div className="flex items-center justify-center space-x-2 pt-2">
+                  <Badge className="bg-amber-600">Standard Bet</Badge>
+                  <span className="text-sm font-bold">0.1 SOL per game</span>
                 </div>
               </div>
             </CardContent>
@@ -170,27 +225,54 @@ const ChessChallenge: React.FC = () => {
                   Play your games on these platforms, then record your results below
                 </div>
               </div>
-              <div className="space-y-2">
-                <Button 
-                  onClick={() => recordGameResult('win')} 
-                  className="bg-green-600 hover:bg-green-700 w-full"
-                >
-                  Record Win
-                </Button>
-                <Button 
-                  onClick={() => recordGameResult('lose')} 
-                  variant="destructive" 
-                  className="w-full"
-                >
-                  Record Loss
-                </Button>
-                <Button 
-                  onClick={() => recordGameResult('draw')} 
-                  variant="secondary" 
-                  className="w-full"
-                >
-                  Record Draw
-                </Button>
+              <div className="space-y-3">
+                <div className="text-sm font-bold text-amber-400 mb-2">Record vs Cowboy Gecko:</div>
+                <div className="grid grid-cols-3 gap-2">
+                  <Button 
+                    onClick={() => recordGameResult('win', 'gecko')} 
+                    className="bg-green-600 hover:bg-green-700 text-xs"
+                  >
+                    Win
+                  </Button>
+                  <Button 
+                    onClick={() => recordGameResult('lose', 'gecko')} 
+                    variant="destructive" 
+                    className="text-xs"
+                  >
+                    Loss
+                  </Button>
+                  <Button 
+                    onClick={() => recordGameResult('draw', 'gecko')} 
+                    variant="secondary" 
+                    className="text-xs"
+                  >
+                    Draw
+                  </Button>
+                </div>
+                
+                <div className="text-sm font-bold text-amber-400 mb-2">Record vs Cowboy Iguana:</div>
+                <div className="grid grid-cols-3 gap-2">
+                  <Button 
+                    onClick={() => recordGameResult('win', 'iguana')} 
+                    className="bg-green-600 hover:bg-green-700 text-xs"
+                  >
+                    Win
+                  </Button>
+                  <Button 
+                    onClick={() => recordGameResult('lose', 'iguana')} 
+                    variant="destructive" 
+                    className="text-xs"
+                  >
+                    Loss
+                  </Button>
+                  <Button 
+                    onClick={() => recordGameResult('draw', 'iguana')} 
+                    variant="secondary" 
+                    className="text-xs"
+                  >
+                    Draw
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
