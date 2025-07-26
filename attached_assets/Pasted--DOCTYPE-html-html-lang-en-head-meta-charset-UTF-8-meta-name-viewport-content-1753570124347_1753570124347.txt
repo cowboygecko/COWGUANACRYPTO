@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cowguana Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: monospace;
+      animation: backgroundShift 20s infinite;
+      color: white;
+      text-align: center;
+    }
+    @keyframes backgroundShift {
+      0% { background-color: #2c3e50; }
+      25% { background-color: #8e44ad; }
+      50% { background-color: #27ae60; }
+      75% { background-color: #2980b9; }
+      100% { background-color: #2c3e50; }
+    }
+    .container {
+      padding: 30px;
+    }
+    .warning {
+      background: #e67e22;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    iframe {
+      border: 2px solid white;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤠 Welcome to Cowguana Demo</h1>
+
+    <div class="warning">
+      <strong>DEMO MODE:</strong> This site is currently in preview. The full version goes live in <span id="countdown"></span>.
+    </div>
+
+    <h2>♟️ Play Chess to Win SOL</h2>
+    <p>Play against the computer. Lose and the pot goes to our SOL wallet!</p>
+
+    <!-- Embed a simple chess game against AI -->
+    <iframe src="https://www.chess.com/play/computer" width="600" height="600"></iframe>
+
+    <p>Wallet (Demo Pot): <code>DEMO_SOL_WALLET_ADDRESS</code></p>
+  </div>
+
+  <script>
+    // Countdown timer to 2 weeks from now
+    const countDownDate = new Date(new Date().getTime() + 14 * 24 * 60 * 60 * 1000);
+
+    const countdownElement = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        countdownElement.innerText = "LIVE NOW!";
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
