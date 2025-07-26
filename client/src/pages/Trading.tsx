@@ -6,6 +6,7 @@ import ImprovedTradingPanel from '@/components/ImprovedTradingPanel';
 import CryptoPriceFeed from '@/components/CryptoPriceFeed';
 import WeexOrderBook from '@/components/WeexOrderBook';
 import PerpetualPositionsTable from '@/components/PerpetualPositionsTable';
+import PnLDashboard from '@/components/PnLDashboard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -267,6 +268,9 @@ const Trading: React.FC = () => {
           <h2 className="text-3xl font-bold text-white mb-2">Positions & Trading</h2>
           <p className="text-gray-400">Manage your open positions and track performance</p>
         </div>
+        
+        {/* PnL Dashboard */}
+        <PnLDashboard />
         
         <Tabs defaultValue="positions" className="w-full">
           <TabsList className="grid w-full grid-cols-4 mb-6">

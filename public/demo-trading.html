@@ -135,7 +135,9 @@
       <p><strong>Demo Balance:</strong> $<span id="demo-balance">10000.00</span></p>
       <p><strong>Total Trades:</strong> <span id="total-trades">0</span></p>
       <p><strong>Successful Trades:</strong> <span id="successful-trades">0</span></p>
-      <p><strong>Demo P&L:</strong> $<span id="demo-pnl">0.00</span></p>
+      <p><strong>Realized P&L:</strong> $<span id="demo-pnl" style="color: #00ffa3;">0.00</span></p>
+      <p><strong>Unrealized P&L:</strong> $<span id="unrealized-pnl" style="color: #00ffa3;">0.00</span></p>
+      <p><strong>Win Rate:</strong> <span id="win-rate">0.0%</span></p>
     </div>
 
     <div class="back-link">
@@ -244,7 +246,20 @@
       document.getElementById('demo-balance').textContent = demoStats.balance.toFixed(2);
       document.getElementById('total-trades').textContent = demoStats.totalTrades;
       document.getElementById('successful-trades').textContent = demoStats.successfulTrades;
-      document.getElementById('demo-pnl').textContent = demoStats.pnl.toFixed(2);
+      
+      const pnlElement = document.getElementById('demo-pnl');
+      pnlElement.textContent = demoStats.pnl.toFixed(2);
+      pnlElement.style.color = demoStats.pnl >= 0 ? '#00ffa3' : '#ff5555';
+      
+      // Simulate unrealized PnL for open positions (demo)
+      const unrealizedPnl = Math.random() * 100 - 50; // Random value between -50 and +50
+      const unrealizedElement = document.getElementById('unrealized-pnl');
+      unrealizedElement.textContent = unrealizedPnl.toFixed(2);
+      unrealizedElement.style.color = unrealizedPnl >= 0 ? '#00ffa3' : '#ff5555';
+      
+      // Calculate win rate
+      const winRate = demoStats.totalTrades > 0 ? ((demoStats.successfulTrades / demoStats.totalTrades) * 100).toFixed(1) : '0.0';
+      document.getElementById('win-rate').textContent = winRate + '%';
     }
 
     // Initialize

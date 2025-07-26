@@ -37,7 +37,7 @@ const OpenPositions: React.FC = () => {
                 <th className="text-left py-2 text-neutral">Size</th>
                 <th className="text-left py-2 text-neutral">Entry Price</th>
                 <th className="text-left py-2 text-neutral">Current Price</th>
-                <th className="text-left py-2 text-neutral">PNL</th>
+                <th className="text-left py-2 text-neutral">Unrealized PnL</th>
                 <th className="text-left py-2 text-neutral">Actions</th>
               </tr>
             </thead>
@@ -63,8 +63,15 @@ const OpenPositions: React.FC = () => {
               ) : (
                 openPositions.map((position) => {
                   const token = tokens.find(t => t.id === position.tokenId);
-                  const pnl = position.pnl || 0;
-                  const pnlPercentage = position.pnlPercentage || 0;
+                  const currentPrice = token?.currentPrice || position.entryPrice;
+                  
+                  // Calculate unrealized PnL
+                  const priceDiff = position.type === 'LONG' 
+                    ? currentPrice - position.entryPrice 
+                    : position.entryPrice - currentPrice;
+                    
+                  const unrealizedPnl = (priceDiff / position.entryPrice) * position.size * position.leverage;
+                  const unrealizedPnlPercentage = (priceDiff / position.entryPrice) * 100 * position.leverage;
                   
                   return (
                     <tr key={position.id} className="border-b border-primary border-opacity-30">
@@ -74,9 +81,13 @@ const OpenPositions: React.FC = () => {
                       </td>
                       <td className="py-3 text-neutral">{position.size.toFixed(2)} SOL ({position.leverage}x)</td>
                       <td className="py-3 text-neutral">${formatPrice(position.entryPrice)}</td>
-                      <td className="py-3 text-neutral">${formatPrice(token?.currentPrice || 0)}</td>
-                      <td className={`py-3 ${pnl >= 0 ? 'text-success' : 'text-destructive'}`}>
-                        ${Math.abs(pnl).toFixed(2)} ({pnl >= 0 ? '+' : '-'}{Math.abs(pnlPercentage).toFixed(1)}%)
+                      <td className="py-3 text-neutral">${formatPrice(currentPrice)}</td>
+                      <td className={`py-3 font-semibold ${unrealizedPnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                        {unrealizedPnl >= 0 ? '+' : ''}${unrealizedPnl.toFixed(2)} 
+                        <br />
+                        <span className="text-xs opacity-75">
+                          ({unrealizedPnl >= 0 ? '+' : ''}{unrealizedPnlPercentage.toFixed(2)}%)
+                        </span>
                       </td>
                       <td className="py-3">
                         <Button 
