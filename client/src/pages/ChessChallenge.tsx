@@ -134,14 +134,37 @@ const ChessChallenge: React.FC = () => {
               <CardTitle className="text-amber-600 text-center">♟️ Battle the Chess AI</CardTitle>
             </CardHeader>
             <CardContent className="text-center">
-              <div className="bg-amber-100 rounded-lg p-4 mb-4">
-                <iframe 
-                  src="https://lichess.org/training" 
-                  width="100%" 
-                  height="400"
-                  title="Chess Game"
-                  className="rounded-lg border-2 border-amber-600"
-                />
+              <div className="bg-amber-100 rounded-lg p-4 mb-4 text-center">
+                <div className="text-amber-800 font-bold text-lg mb-4">
+                  Choose Your Chess Platform
+                </div>
+                <div className="space-y-3">
+                  <a 
+                    href="https://lichess.org/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold transition-colors"
+                  >
+                    🏆 Play on Lichess (Free)
+                  </a>
+                  <a 
+                    href="https://www.chess.com/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold transition-colors"
+                  >
+                    ♔ Play on Chess.com
+                  </a>
+                  <Button 
+                    onClick={() => toast({ title: "Coming Soon!", description: "Local chess game will be available in the full platform launch" })}
+                    className="w-full bg-amber-600 hover:bg-amber-700"
+                  >
+                    🎯 Local Chess (Coming Soon)
+                  </Button>
+                </div>
+                <div className="mt-4 text-sm text-amber-700">
+                  Play your games on these platforms, then record your results below
+                </div>
               </div>
               <div className="space-y-2">
                 <Button 

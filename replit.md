@@ -166,7 +166,16 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
-### July 24, 2025 - Advanced TradingView Chart Integration
+### July 26, 2025 - Chess Challenge Integration
+- **Gaming Feature Addition**: Added chess challenge to complement trading platform
+  - Created professional chess demo page at /chess-demo.html with live countdown
+  - Built ChessChallenge React component with game statistics tracking
+  - Added chess challenge to main navigation menu for easy access
+  - Integrated SOL wallet betting system for chess games
+  - Fixed iframe connection issues by providing external platform links
+  - Added local chess board demo with piece placement and result tracking
+
+### July 24, 2025 - Advanced TradingView Chart Integration  
 - **Professional Chart Integration**: Added institutional-quality TradingView charts
   - Created TradingViewChart component with real-time chart integration
   - Added professional candlestick charts with MACD and RSI indicators  
