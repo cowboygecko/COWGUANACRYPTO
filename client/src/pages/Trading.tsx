@@ -3,6 +3,7 @@ import TradingViewChart from '@/components/TradingViewChart';
 import WeexStyleInterface from '@/components/WeexStyleInterface';
 import SimulatedTradingPanel from '@/components/SimulatedTradingPanel';
 import ImprovedTradingPanel from '@/components/ImprovedTradingPanel';
+import CryptoPriceFeed from '@/components/CryptoPriceFeed';
 import WeexOrderBook from '@/components/WeexOrderBook';
 import PerpetualPositionsTable from '@/components/PerpetualPositionsTable';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -162,6 +163,9 @@ const Trading: React.FC = () => {
                 <ImprovedTradingPanel selectedToken={selectedToken} />
               </CardContent>
             </Card>
+            
+            {/* Live Crypto Price Feed */}
+            <CryptoPriceFeed />
             
             {/* WEEX Trading Interface */}
             <WeexStyleInterface selectedToken={selectedToken} />
