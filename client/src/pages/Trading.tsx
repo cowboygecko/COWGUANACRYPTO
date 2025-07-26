@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import SaloonChat from '@/components/SaloonChat';
 import MovieTrailerTimer from '@/components/MovieTrailerTimer';
+import LiveCountdownTimer from '@/components/LiveCountdownTimer';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -42,6 +43,9 @@ const Trading: React.FC = () => {
 
   return (
     <div className="bg-dark min-h-screen">
+      {/* Live Platform Launch Countdown */}
+      <LiveCountdownTimer />
+      
       {/* Movie Trailer Timer - Featured at the top */}
       <section className="py-8 mb-8 border-b border-[#333333]">
         <div className="text-center mb-6">

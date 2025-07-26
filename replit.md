@@ -166,7 +166,7 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
-### July 26, 2025 - Chess Challenge Integration
+### July 26, 2025 - Chess Challenge Integration & Live Platform Countdown
 - **Gaming Feature Addition**: Added chess challenge to complement trading platform
   - Created professional chess demo page at /chess-demo.html with live countdown
   - Built ChessChallenge React component with game statistics tracking
@@ -174,6 +174,13 @@ The application is configured for deployment on Replit:
   - Integrated SOL wallet betting system for chess games
   - Fixed iframe connection issues by providing external platform links
   - Added local chess board demo with piece placement and result tracking
+
+- **Live Platform Launch Timer**: Added prominent 2-week countdown for full functionality
+  - Created LiveCountdownTimer component with real-time countdown display
+  - Added countdown to main trading page and chess challenge page
+  - Timer indicates when live trading and chess features become fully functional
+  - Professional styling with gradient backgrounds and animated elements
+  - Shows days, hours, minutes, and seconds until platform goes live
 
 ### July 24, 2025 - Advanced TradingView Chart Integration  
 - **Professional Chart Integration**: Added institutional-quality TradingView charts

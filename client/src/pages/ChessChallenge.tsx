@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import LiveCountdownTimer from '@/components/LiveCountdownTimer';
 
 const ChessChallenge: React.FC = () => {
   const [countdown, setCountdown] = useState('');
@@ -82,6 +83,9 @@ const ChessChallenge: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-amber-900 text-white">
       <div className="container mx-auto px-4 py-8">
+        {/* Live Platform Launch Countdown */}
+        <LiveCountdownTimer />
+        
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-5xl font-bold text-amber-600 mb-4 text-shadow-lg">
