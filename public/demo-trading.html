@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cowguana Demo Trading</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      animation: backgroundShift 20s infinite;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+    @keyframes backgroundShift {
+      0% { background-color: #2c3e50; }
+      25% { background-color: #8e44ad; }
+      50% { background-color: #27ae60; }
+      75% { background-color: #2980b9; }
+      100% { background-color: #2c3e50; }
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    h1, h2 { margin-top: 0; }
+    label { display: block; margin: 10px 0 5px; }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #00ffa3;
+      color: black;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #00cc82;
+    }
+    .long-btn {
+      background: #00ffa3;
+      color: black;
+    }
+    .short-btn {
+      background: #ff5555;
+      color: white;
+    }
+    p { margin: 5px 0; }
+    .price-display {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    .back-link {
+      margin-top: 20px;
+    }
+    .back-link a {
+      color: #00ffa3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .trading-form {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤠 Cowguana Demo Trading</h1>
+    <div>
+      <strong>DEMO MODE:</strong> Full site launches in <span id="countdown"></span>
+    </div>
+
+    <h2>🟢 Live Prices (USD)</h2>
+    <div id="price-feed">
+      <div class="price-display">
+        <p><strong>XRP:</strong> $<span id="xrp-price">Loading...</span></p>
+        <p><strong>SOL:</strong> $<span id="sol-price">Loading...</span></p>
+        <p><strong>USDT:</strong> $<span id="usdt-price">Loading...</span></p>
+      </div>
+    </div>
+
+    <h2>📈 Demo Trading Interface</h2>
+    <div class="trading-form">
+      <label for="token-select">Choose Token:</label>
+      <select id="token-select">
+        <option value="xrp">XRP - Outlaw's Bounty</option>
+        <option value="sol">SOL - Golden Lasso</option>
+        <option value="usdt">USDT - Sheriff's Badge</option>
+      </select>
+
+      <label for="amount">Amount (USD):</label>
+      <input type="number" id="amount" value="100" min="1" max="10000">
+
+      <label for="leverage">Leverage:</label>
+      <select id="leverage">
+        <option value="1">1x</option>
+        <option value="5">5x</option>
+        <option value="10" selected>10x</option>
+        <option value="20">20x</option>
+        <option value="50">50x</option>
+        <option value="100">100x</option>
+        <option value="200">200x</option>
+      </select>
+
+      <div style="margin-top: 15px;">
+        <button class="long-btn" onclick="executeTrade('long')">📈 LONG</button>
+        <button class="short-btn" onclick="executeTrade('short')">📉 SHORT</button>
+      </div>
+
+      <div id="trade-result" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
+    </div>
+
+    <h2>🏆 Current Demo Stats</h2>
+    <div class="price-display">
+      <p><strong>Demo Balance:</strong> $<span id="demo-balance">10000.00</span></p>
+      <p><strong>Total Trades:</strong> <span id="total-trades">0</span></p>
+      <p><strong>Successful Trades:</strong> <span id="successful-trades">0</span></p>
+      <p><strong>Demo P&L:</strong> $<span id="demo-pnl">0.00</span></p>
+    </div>
+
+    <div class="back-link">
+      <a href="/">← Back to Main Trading Platform</a>
+    </div>
+  </div>
+
+  <script>
+    // Demo trading state
+    let demoStats = {
+      balance: 10000,
+      totalTrades: 0,
+      successfulTrades: 0,
+      pnl: 0
+    };
+
+    // Fixed countdown to August 9, 2025
+    const countDownDate = new Date('2025-08-09T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = countDownDate.getTime() - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        document.getElementById("countdown").innerText = "LIVE NOW!";
+      }
+    }
+
+    // Fetch crypto prices
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=ripple,solana,tether&vs_currencies=usd");
+        const data = await res.json();
+        
+        document.getElementById("xrp-price").innerText = data.ripple.usd.toFixed(4);
+        document.getElementById("sol-price").innerText = data.solana.usd.toFixed(2);
+        document.getElementById("usdt-price").innerText = data.tether.usd.toFixed(2);
+      } catch (error) {
+        console.error("Error fetching crypto prices:", error);
+        document.getElementById("xrp-price").innerText = "Error";
+        document.getElementById("sol-price").innerText = "Error";
+        document.getElementById("usdt-price").innerText = "Error";
+      }
+    }
+
+    // Execute demo trade
+    function executeTrade(direction) {
+      const token = document.getElementById('token-select').value;
+      const amount = parseFloat(document.getElementById('amount').value);
+      const leverage = parseInt(document.getElementById('leverage').value);
+      
+      if (amount > demoStats.balance) {
+        showTradeResult('Insufficient balance for this trade!', 'error');
+        return;
+      }
+
+      // Simulate trade outcome (70% success rate)
+      const isSuccessful = Math.random() > 0.3;
+      const pnlPercentage = (Math.random() * 20 - 10) / 100; // -10% to +10%
+      const tradePnL = amount * leverage * pnlPercentage;
+
+      demoStats.totalTrades++;
+      if (isSuccessful) {
+        demoStats.successfulTrades++;
+        demoStats.balance += Math.abs(tradePnL);
+        demoStats.pnl += Math.abs(tradePnL);
+        showTradeResult(`${direction.toUpperCase()} position successful! P&L: +$${Math.abs(tradePnL).toFixed(2)}`, 'success');
+      } else {
+        demoStats.balance -= Math.abs(tradePnL);
+        demoStats.pnl -= Math.abs(tradePnL);
+        showTradeResult(`${direction.toUpperCase()} position closed. P&L: -$${Math.abs(tradePnL).toFixed(2)}`, 'loss');
+      }
+
+      updateDemoStats();
+    }
+
+    function showTradeResult(message, type) {
+      const resultDiv = document.getElementById('trade-result');
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = message;
+      
+      if (type === 'success') {
+        resultDiv.style.background = 'rgba(0, 255, 163, 0.3)';
+        resultDiv.style.color = '#00ffa3';
+      } else if (type === 'loss') {
+        resultDiv.style.background = 'rgba(255, 85, 85, 0.3)';
+        resultDiv.style.color = '#ff5555';
+      } else {
+        resultDiv.style.background = 'rgba(255, 165, 0, 0.3)';
+        resultDiv.style.color = '#ffa500';
+      }
+
+      setTimeout(() => {
+        resultDiv.style.display = 'none';
+      }, 5000);
+    }
+
+    function updateDemoStats() {
+      document.getElementById('demo-balance').textContent = demoStats.balance.toFixed(2);
+      document.getElementById('total-trades').textContent = demoStats.totalTrades;
+      document.getElementById('successful-trades').textContent = demoStats.successfulTrades;
+      document.getElementById('demo-pnl').textContent = demoStats.pnl.toFixed(2);
+    }
+
+    // Initialize
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 10000); // Update every 10 seconds
+    
+    updateDemoStats();
+  </script>
+</body>
+</html>
