@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import TradingViewChart from '@/components/TradingViewChart';
 import WeexStyleInterface from '@/components/WeexStyleInterface';
 import SimulatedTradingPanel from '@/components/SimulatedTradingPanel';
+import ImprovedTradingPanel from '@/components/ImprovedTradingPanel';
 import WeexOrderBook from '@/components/WeexOrderBook';
 import PerpetualPositionsTable from '@/components/PerpetualPositionsTable';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -152,8 +153,15 @@ const Trading: React.FC = () => {
             {/* Trading Interface */}
 
             
-            {/* Simulated Trading Panel */}
-            <SimulatedTradingPanel selectedToken={selectedToken} />
+            {/* Improved Trading Panel */}
+            <Card className="bg-[#111111] border-[#333333]">
+              <CardHeader>
+                <CardTitle className="text-[#00ffa3] text-center">⚡ Professional Trading Panel</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ImprovedTradingPanel selectedToken={selectedToken} />
+              </CardContent>
+            </Card>
             
             {/* WEEX Trading Interface */}
             <WeexStyleInterface selectedToken={selectedToken} />
