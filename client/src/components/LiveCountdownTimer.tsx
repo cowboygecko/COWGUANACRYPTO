@@ -7,8 +7,8 @@ const LiveCountdownTimer: React.FC = () => {
   const [isLive, setIsLive] = useState(false);
 
   useEffect(() => {
-    // Set target date to 2 weeks from now
-    const targetDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
+    // Fixed launch date: 2 weeks from July 26, 2025 = August 9, 2025
+    const targetDate = new Date('2025-08-09T00:00:00');
 
     const updateCountdown = () => {
       const now = new Date().getTime();

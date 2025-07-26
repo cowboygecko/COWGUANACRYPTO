@@ -9,11 +9,10 @@ const MovieTrailerTimer: React.FC = () => {
     seconds: 0
   });
 
-  // Set trailer release date to 1 month from now
-  const trailerReleaseDate = new Date();
-  trailerReleaseDate.setMonth(trailerReleaseDate.getMonth() + 1);
-
   useEffect(() => {
+    // Fixed trailer release date: August 26th, 2025
+    const trailerReleaseDate = new Date('2025-08-26T00:00:00');
+    
     const updateTimer = () => {
       const now = new Date().getTime();
       const releaseTime = trailerReleaseDate.getTime();
@@ -88,11 +87,7 @@ const MovieTrailerTimer: React.FC = () => {
         
         <div className="mt-4 pt-4 border-t border-[#333333]">
           <div className="text-xs text-gray-400">
-            Release Date: {trailerReleaseDate.toLocaleDateString('en-US', { 
-              month: 'long', 
-              day: 'numeric', 
-              year: 'numeric' 
-            })}
+            Release Date: August 26, 2025
           </div>
         </div>
       </CardContent>

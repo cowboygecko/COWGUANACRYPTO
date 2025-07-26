@@ -16,8 +16,8 @@ const ChessChallenge: React.FC = () => {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Countdown timer to 2 weeks from now
-    const countDownDate = new Date(new Date().getTime() + 14 * 24 * 60 * 60 * 1000);
+    // Fixed countdown to August 9, 2025 for live platform launch
+    const countDownDate = new Date('2025-08-09T00:00:00');
 
     const updateCountdown = () => {
       const now = new Date().getTime();
