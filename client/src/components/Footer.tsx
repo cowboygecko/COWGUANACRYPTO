@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
           </div>
           
           <div className="text-sm text-neutral opacity-70">
-            All profits to wallet: {formatTokenAddress(PROFIT_WALLET)}
+            💰 All trading profits go to community wallet: {formatTokenAddress(PROFIT_WALLET)}
           </div>
         </div>
       </div>

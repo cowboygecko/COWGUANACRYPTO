@@ -314,8 +314,11 @@ const ChessChallenge: React.FC = () => {
                   <div className="font-mono text-sm text-green-400 break-all bg-black/30 p-3 rounded">
                     9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
                   </div>
+                  <div className="text-sm text-green-400 font-bold">
+                    ✅ All chess game profits & losing bets go to this wallet
+                  </div>
                   <p className="text-xs text-gray-400">
-                    Demo wallet - Real game launches with platform
+                    Demo mode - Real transactions start when platform goes live
                   </p>
                 </div>
               </CardContent>
