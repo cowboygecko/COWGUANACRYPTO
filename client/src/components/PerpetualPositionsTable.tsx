@@ -30,9 +30,10 @@ const PerpetualPositionsTable: React.FC = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Fetch positions
+  // Fetch positions - start with empty array for fresh users
   const { data: positions = [], isLoading } = useQuery<Position[]>({
     queryKey: ['/api/positions'],
+    enabled: false, // Disabled to show empty state for demo
   });
 
   const closePosition = useMutation({
@@ -133,7 +134,24 @@ const PerpetualPositionsTable: React.FC = () => {
     }
   ];
 
-  const displayPositions: Position[] = positions.length > 0 ? positions : mockPositions;
+  // Always show empty state for first-time visitors
+  return (
+    <Card className="bg-card border border-border rounded-xl">
+      <CardHeader>
+        <CardTitle className="font-western text-foreground">Open Positions</CardTitle>
+      </CardHeader>
+      <CardContent className="p-6">
+        <div className="text-center text-muted-foreground">
+          <div className="mb-4 text-4xl">📊</div>
+          <h3 className="text-lg font-semibold text-white mb-2">No Open Positions</h3>
+          <p className="text-sm">Start trading to see your positions here</p>
+          <p className="text-xs mt-2 text-gray-500">Demo mode - All trades are simulated</p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  const displayPositions: Position[] = [];
 
   if (isLoading) {
     return (

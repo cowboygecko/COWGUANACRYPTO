@@ -212,23 +212,23 @@ const Trading: React.FC = () => {
               <CardContent className="p-4 space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Total Equity:</span>
-                  <span className="font-bold">$12,547.82</span>
+                  <span className="font-bold">$10,000.00</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Available Balance:</span>
-                  <span className="font-bold text-[#00ffa3]">$8,423.18</span>
+                  <span className="font-bold text-[#00ffa3]">$10,000.00</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Used Margin:</span>
-                  <span className="font-bold text-orange-400">$4,124.64</span>
+                  <span className="font-bold text-gray-400">$0.00</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Unrealized PnL:</span>
-                  <span className="font-bold text-[#00ffa3]">+$285.67</span>
+                  <span className="font-bold text-gray-400">$0.00</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Margin Ratio:</span>
-                  <span className="font-bold">32.9%</span>
+                  <span className="font-bold text-gray-400">0.0%</span>
                 </div>
               </CardContent>
             </Card>

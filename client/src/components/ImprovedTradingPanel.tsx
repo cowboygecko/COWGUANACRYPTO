@@ -29,10 +29,10 @@ const ImprovedTradingPanel: React.FC<ImprovedTradingPanelProps> = ({ selectedTok
 
   // Fresh demo values on component mount
   useEffect(() => {
-    // Reset to demo values each time user visits
+    // Reset to demo values each time user visits - completely fresh start
     setAmount(100);
     setLeverage([10]);
-    setAccountBalance(10000 + Math.floor(Math.random() * 5000)); // Random demo balance
+    setAccountBalance(10000); // Fixed starting balance for consistency
     setLimitPrice('');
   }, []);
 
