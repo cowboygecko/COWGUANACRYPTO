@@ -99,10 +99,18 @@
       </div>
     </div>
 
+    <h2>📊 Live Price Chart</h2>
+    <div class="price-display">
+      <canvas id="priceChart" width="500" height="200" style="border: 1px solid #00ffa3; border-radius: 5px; background: rgba(0,0,0,0.3);"></canvas>
+      <p style="text-align: center; margin-top: 10px; font-size: 12px; color: #ccc;">
+        Live price data updates every 10 seconds
+      </p>
+    </div>
+
     <h2>📈 Demo Trading Interface</h2>
     <div class="trading-form">
       <label for="token-select">Choose Token:</label>
-      <select id="token-select">
+      <select id="token-select" onchange="updateChart()">
         <option value="xrp">XRP - Outlaw's Bounty</option>
         <option value="sol">SOL - Golden Lasso</option>
         <option value="usdt">USDT - Sheriff's Badge</option>
@@ -154,6 +162,15 @@
       pnl: 0
     };
 
+    // Chart data storage
+    let chartData = {
+      xrp: [],
+      sol: [],
+      usdt: []
+    };
+    let maxDataPoints = 20;
+    let chart, ctx;
+
     // Fixed countdown to August 9, 2025
     const countDownDate = new Date('2025-08-09T00:00:00');
 
@@ -173,15 +190,104 @@
       }
     }
 
-    // Fetch crypto prices
+    // Initialize chart
+    function initChart() {
+      const canvas = document.getElementById('priceChart');
+      ctx = canvas.getContext('2d');
+      updateChart();
+    }
+
+    // Update chart display
+    function updateChart() {
+      const selectedToken = document.getElementById('token-select').value;
+      const data = chartData[selectedToken] || [];
+      
+      if (!ctx) return;
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, 500, 200);
+      
+      if (data.length < 2) return;
+      
+      // Calculate min/max for scaling
+      const prices = data.map(d => d.price);
+      const minPrice = Math.min(...prices);
+      const maxPrice = Math.max(...prices);
+      const priceRange = maxPrice - minPrice || 1;
+      
+      // Draw grid
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 0.5;
+      for (let i = 0; i <= 5; i++) {
+        const y = (i / 5) * 180 + 10;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(500, y);
+        ctx.stroke();
+      }
+      
+      // Draw price line
+      ctx.strokeStyle = '#00ffa3';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      
+      data.forEach((point, index) => {
+        const x = (index / (maxDataPoints - 1)) * 480 + 10;
+        const y = 190 - ((point.price - minPrice) / priceRange) * 180;
+        
+        if (index === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      });
+      
+      ctx.stroke();
+      
+      // Draw current price label
+      if (data.length > 0) {
+        const currentPrice = data[data.length - 1].price;
+        const currentY = 190 - ((currentPrice - minPrice) / priceRange) * 180;
+        
+        ctx.fillStyle = '#00ffa3';
+        ctx.fillRect(410, currentY - 8, 80, 16);
+        ctx.fillStyle = 'black';
+        ctx.font = '12px Arial';
+        ctx.fillText('$' + currentPrice.toFixed(selectedToken === 'xrp' ? 4 : 2), 415, currentY + 3);
+      }
+    }
+
+    // Fetch crypto prices and update chart
     async function fetchCryptoPrices() {
       try {
         const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=ripple,solana,tether&vs_currencies=usd");
         const data = await res.json();
         
+        // Update price displays
         document.getElementById("xrp-price").innerText = data.ripple.usd.toFixed(4);
         document.getElementById("sol-price").innerText = data.solana.usd.toFixed(2);
         document.getElementById("usdt-price").innerText = data.tether.usd.toFixed(2);
+        
+        // Update chart data
+        const timestamp = Date.now();
+        
+        // Add new data points
+        ['xrp', 'sol', 'usdt'].forEach(token => {
+          const tokenKey = token === 'xrp' ? 'ripple' : token === 'sol' ? 'solana' : 'tether';
+          const price = data[tokenKey].usd;
+          
+          if (!chartData[token]) chartData[token] = [];
+          chartData[token].push({ timestamp, price });
+          
+          // Keep only last maxDataPoints
+          if (chartData[token].length > maxDataPoints) {
+            chartData[token] = chartData[token].slice(-maxDataPoints);
+          }
+        });
+        
+        // Update chart display
+        updateChart();
+        
       } catch (error) {
         console.error("Error fetching crypto prices:", error);
         document.getElementById("xrp-price").innerText = "Error";
@@ -266,6 +372,8 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
     
+    // Initialize chart and start price updates
+    initChart();
     fetchCryptoPrices();
     setInterval(fetchCryptoPrices, 10000); // Update every 10 seconds
     
