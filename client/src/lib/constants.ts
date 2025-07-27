@@ -20,8 +20,6 @@ export const TOKEN_ICONS = {
 
 export const LEVERAGE_OPTIONS = [1, 2, 5, 10, 20];
 
-export const PROFIT_WALLET = "9wir6zpb3aw8Q8YRVw7sHVubrkbTwWBSQuMMYYRYAzAQ";
-
 export const DEFAULT_CHART_DATA = {
   prices: [0.0115, 0.0118, 0.0122, 0.0120, 0.0125, 0.0127, 0.0132, 0.0129, 0.0133, 0.0137, 0.0135, 0.0142, 0.0138, 0.0135, 0.0127],
   times: ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"]

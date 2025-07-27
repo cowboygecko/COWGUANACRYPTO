@@ -199,7 +199,7 @@
         <h3 style="color: #8B4513; margin-top: 0;">Game Rules:</h3>
         <ul>
           <li><strong>Win:</strong> Keep your SOL and earn bragging rights</li>
-          <li><strong>Lose:</strong> Pot goes to the community wallet</li>
+          <li><strong>Lose:</strong> Better luck next time, partner!</li>
           <li><strong>Draw:</strong> Everyone wins, pot stays</li>
           <li><strong>Current Pot:</strong> 0.1 SOL per game</li>
         </ul>
@@ -270,13 +270,13 @@
       </div>
 
       <div class="wallet-info">
-        <p><strong>Community SOL Wallet:</strong></p>
-        <div class="wallet-address">9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM</div>
+        <p><strong>Game Status:</strong></p>
+        <div class="wallet-address">Demo Mode Active</div>
         <p style="font-size: 0.9rem; margin-top: 10px; color: #00ffa3; font-weight: bold;">
-          ✅ All chess game profits & losing bets are sent to this community wallet
+          ✅ Practice your chess skills - Full betting launches August 9th, 2025
         </p>
         <p style="font-size: 0.8rem; margin-top: 5px; color: #ccc;">
-          Demo mode - Real transactions start when platform goes live
+          All current games are for practice and leaderboard rankings only
         </p>
       </div>
     </div>
@@ -339,7 +339,7 @@
             message = `🎉 Victory against Cowboy ${opponent.charAt(0).toUpperCase() + opponent.slice(1)}! SOL goes to ${solDestination}`;
             break;
           case 'lose':
-            solDestination = 'community wallet (9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM)';
+            solDestination = 'practice round - no SOL lost';
             message = `😞 Lost to Cowboy ${opponent.charAt(0).toUpperCase() + opponent.slice(1)}. SOL goes to ${solDestination}`;
             break;  
           case 'draw':

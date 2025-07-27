@@ -279,16 +279,6 @@ const EnhancedWalletAuth: React.FC<EnhancedWalletAuthProps> = ({ onAuthSuccess }
               </div>
             )}
             
-            <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg">
-              <div className="text-amber-400 font-semibold mb-2">Community Profit Wallet:</div>
-              <div className="text-xs text-amber-300 font-mono break-all bg-black/30 p-2 rounded">
-                9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
-              </div>
-              <div className="text-xs text-green-400 mt-2">
-                ✅ All trading profits go to this community wallet
-              </div>
-            </div>
-            
             <div className="flex gap-2">
               <Button
                 onClick={() => window.open('/cowguana-login.html', '_blank')}

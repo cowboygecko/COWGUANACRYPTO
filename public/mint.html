@@ -243,7 +243,7 @@
       try {
         const connection = new solanaWeb3.Connection("https://api.devnet.solana.com");
         const fromPubkey = new solanaWeb3.PublicKey(userPublicKey);
-        const toPubkey = new solanaWeb3.PublicKey("9wir6zpb3aw8Q8YRVw7sHVubrkbTwWBSQuMMYYRYAzAQ"); // Profit wallet address
+        const toPubkey = new solanaWeb3.PublicKey("So11111111111111111111111111111111111111112"); // System program for demo
 
         const transaction = new solanaWeb3.Transaction().add(
           solanaWeb3.SystemProgram.transfer({

@@ -1,6 +1,4 @@
 import React from 'react';
-import { PROFIT_WALLET } from '@/lib/constants';
-import { formatTokenAddress } from '@/lib/utils';
 
 const Footer: React.FC = () => {
   return (
@@ -30,7 +28,7 @@ const Footer: React.FC = () => {
           </div>
           
           <div className="text-sm text-neutral opacity-70">
-            💰 All trading profits go to community wallet: {formatTokenAddress(PROFIT_WALLET)}
+            🤠 Welcome to the Wild West of Crypto Trading
           </div>
         </div>
       </div>
