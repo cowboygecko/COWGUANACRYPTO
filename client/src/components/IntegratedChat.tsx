@@ -49,20 +49,31 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
   }, [messages]);
 
   useEffect(() => {
-    // Load saved messages from localStorage
+    // Load saved messages from localStorage only once
     const savedMessages = JSON.parse(localStorage.getItem('cowguana_chat_messages') || '[]');
     if (savedMessages.length > 0) {
-      setMessages(prev => [...prev, ...savedMessages.map((msg: any) => ({
-        ...msg,
-        timestamp: new Date(msg.timestamp)
-      }))]);
+      setMessages([
+        {
+          id: '1',
+          username: 'Sheriff Bot',
+          text: 'Welcome to the Cowguana Saloon! Chat with fellow traders while the platform prepares for launch.',
+          timestamp: new Date(),
+          type: 'system'
+        },
+        ...savedMessages.map((msg: any) => ({
+          ...msg,
+          timestamp: new Date(msg.timestamp)
+        }))
+      ]);
     }
 
     // Initialize WebSocket connection when authenticated
     if (isAuthenticated) {
       connectWebSocket();
-      // Add welcome message for authenticated user
-      addMessage('System', `${username} has joined the saloon! 🤠`, 'system');
+      // Add welcome message for authenticated user - only if not already added
+      setTimeout(() => {
+        addMessage('System', `${username} has joined the saloon! 🤠`, 'system');
+      }, 500);
     }
 
     return () => {
@@ -172,6 +183,23 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
       return;
     }
 
+    const messageText = inputMessage.trim();
+    
+    // Check for banned words
+    const bannedWords = JSON.parse(localStorage.getItem('cowguana_banned_words') || '[]');
+    const hasBannedWord = bannedWords.some((word: string) => 
+      messageText.toLowerCase().includes(word.toLowerCase())
+    );
+    
+    if (hasBannedWord) {
+      toast({
+        title: "Message Blocked",
+        description: "Your message contains prohibited content, partner!",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (!isAuthenticated) {
       toast({
         title: "Authentication Required",
@@ -181,8 +209,8 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
       return;
     }
 
-    // Add message locally
-    addMessage(username, inputMessage.trim(), 'user');
+    // Add message locally first
+    addMessage(username, messageText, 'user');
     
     // Send via WebSocket if connected
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
@@ -190,16 +218,16 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
         type: 'enhanced_chat_message',
         payload: {
           username,
-          message: inputMessage.trim()
+          message: messageText
         }
       }));
-    }
-
-    // Clear input
-    setInputMessage('');
-
-    // Simulate bot responses in demo mode
-    if (!isConnected) {
+      
+      toast({
+        title: "Message Sent",
+        description: "Your message has been broadcast to the saloon!",
+      });
+    } else {
+      // Simulate bot responses in demo mode when not connected
       setTimeout(() => {
         const responses = [
           "Howdy partner! 🤠",
@@ -217,6 +245,9 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
         addMessage('Fellow Cowboy', randomResponse, 'bot');
       }, 1000 + Math.random() * 3000);
     }
+
+    // Clear input
+    setInputMessage('');
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {

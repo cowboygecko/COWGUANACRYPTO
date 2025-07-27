@@ -1,20 +1,20 @@
 import React from 'react';
-import SaloonChat from '@/components/SaloonChat';
+import SimpleSaloonChat from '@/components/SimpleSaloonChat';
 
 const Chat: React.FC = () => {
   return (
-    <div className="bg-dark min-h-screen">
+    <div className="min-h-screen bg-gradient-to-br from-amber-900/20 via-black to-amber-900/20 p-6">
       {/* Hero Section */}
-      <section className="py-8 mb-8 border-b border-[#333333]">
+      <section className="py-8 mb-8">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">🤠 Saloon Chat</h1>
-          <p className="text-lg text-gray-400">Connect with fellow traders in the Wild West</p>
+          <h1 className="text-4xl font-bold mb-4 text-amber-400">🤠 Saloon Chat</h1>
+          <p className="text-lg text-amber-600">Connect with fellow traders in the Wild West</p>
         </div>
       </section>
 
       {/* Chat Section */}
-      <section className="py-4">
-        <SaloonChat />
+      <section className="py-4 h-[calc(100vh-200px)]">
+        <SimpleSaloonChat />
       </section>
     </div>
   );

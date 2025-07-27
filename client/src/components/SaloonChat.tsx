@@ -23,13 +23,36 @@ const SaloonChat: React.FC = () => {
     
     if (!messageInput.trim()) return;
     
-    if (!isWalletConnected) {
-      connect();
+    // Check for banned words
+    const bannedWords = JSON.parse(localStorage.getItem('cowguana_banned_words') || '[]');
+    const hasBannedWord = bannedWords.some((word: string) => 
+      messageInput.toLowerCase().includes(word.toLowerCase())
+    );
+    
+    if (hasBannedWord) {
+      alert("Your message contains prohibited content, partner!");
       return;
     }
     
+    // Always allow chat - don't require wallet connection for chat
     sendMessage(messageInput);
     setMessageInput('');
+    
+    // Save message to localStorage for persistence
+    const newMessage = {
+      id: Date.now().toString(),
+      username: localStorage.getItem('cowguana_user') || 'Anonymous Cowboy',
+      message: messageInput,
+      timestamp: new Date(),
+      type: 'user'
+    };
+    
+    const savedMessages = JSON.parse(localStorage.getItem('cowguana_chat_messages') || '[]');
+    savedMessages.push(newMessage);
+    if (savedMessages.length > 100) {
+      savedMessages.splice(0, savedMessages.length - 100);
+    }
+    localStorage.setItem('cowguana_chat_messages', JSON.stringify(savedMessages));
   };
 
   return (
@@ -65,7 +88,7 @@ const SaloonChat: React.FC = () => {
         ) : (
           <>
             {messages.map((message) => {
-              const isCurrentUser = message.username === localStorage.getItem('cowguana-username');
+              const isCurrentUser = message.username === localStorage.getItem('cowguana_user');
               
               return (
                 <div key={message.id} className={`flex items-start ${isCurrentUser ? 'justify-end' : ''}`}>
@@ -80,7 +103,7 @@ const SaloonChat: React.FC = () => {
                       <span className="font-bold text-secondary">{isCurrentUser ? 'You' : message.username}</span>
                       <span className="text-xs text-neutral opacity-70">{formatTime(message.timestamp)}</span>
                     </div>
-                    <p className="text-neutral">{message.content}</p>
+                    <p className="text-neutral">{message.content || message.message}</p>
                   </div>
                   
                   {isCurrentUser && (
