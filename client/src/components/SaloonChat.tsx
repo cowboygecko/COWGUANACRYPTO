@@ -103,7 +103,7 @@ const SaloonChat: React.FC = () => {
                       <span className="font-bold text-secondary">{isCurrentUser ? 'You' : message.username}</span>
                       <span className="text-xs text-neutral opacity-70">{formatTime(message.timestamp)}</span>
                     </div>
-                    <p className="text-neutral">{message.content || message.message}</p>
+                    <p className="text-neutral">{message.content}</p>
                   </div>
                   
                   {isCurrentUser && (
