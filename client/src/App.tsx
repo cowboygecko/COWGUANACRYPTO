@@ -14,7 +14,7 @@ import ChessChallenge from "@/pages/ChessChallenge";
 import WalletTest from "@/pages/WalletTest";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
-import EnhancedWalletAuth from "@/components/EnhancedWalletAuth";
+import EnhancedAuth from "@/pages/EnhancedAuth";
 import MultiChainWallet from "@/components/MultiChainWallet";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { WalletProvider } from "@/components/WalletAdapter";
@@ -50,7 +50,7 @@ function Router() {
       <Route path="/chess" component={ChessChallenge} />
       
       {/* Enhanced wallet authentication */}
-      <Route path="/wallet-enhanced" component={EnhancedWalletAuth} />
+      <Route path="/wallet-enhanced" component={EnhancedAuth} />
       
       {/* Multi-chain wallet connection */}
       <Route path="/wallet-multichain" component={MultiChainWallet} />

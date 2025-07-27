@@ -80,6 +80,25 @@ export function setupWebSocketServer(httpServer: Server) {
             log(`Client subscribed to token updates`, "websocket");
             break;
             
+          case "enhanced_chat_message":
+            // Handle enhanced chat messages for the new integrated chat system
+            if (data.payload.username && data.payload.message) {
+              log(`Enhanced chat message from ${data.payload.username}: ${data.payload.message}`, "websocket");
+              
+              // Broadcast to all connected clients
+              wss.clients.forEach((client) => {
+                if (client !== ws && client.readyState === WebSocket.OPEN) {
+                  client.send(JSON.stringify({
+                    type: "enhanced_chat_message",
+                    username: data.payload.username,
+                    message: data.payload.message,
+                    timestamp: new Date().toISOString()
+                  }));
+                }
+              });
+            }
+            break;
+            
           default:
             ws.send(JSON.stringify({
               type: "error",

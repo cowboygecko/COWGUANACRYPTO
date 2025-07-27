@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cowguana - Western Trading Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #2C1810 0%, #1a0f08 50%, #0f0704 100%);
+      color: #D4AF37;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Western Background Effects */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 69, 19, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #D4AF37;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: #D2691E;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .countdown-banner {
+      background: linear-gradient(45deg, #8B4513, #D2691E);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      text-align: center;
+      border: 2px solid #D4AF37;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .countdown {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .main-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(44, 24, 16, 0.9), rgba(26, 15, 8, 0.9));
+      border: 2px solid #8B4513;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 
+        0 10px 30px rgba(0,0,0,0.6),
+        inset 0 1px 3px rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2, .card h3 {
+      text-align: center;
+      color: #D4AF37;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .card h2 {
+      font-size: 1.8rem;
+      border-bottom: 2px solid #8B4513;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #D2691E;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #8B4513;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.7);
+      color: #D4AF37;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+      outline: none;
+      border-color: #D4AF37;
+      background: rgba(0,0,0,0.9);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(145deg, #8B4513, #D2691E);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      background: linear-gradient(145deg, #D2691E, #8B4513);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .wallet-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #8B4513;
+    }
+
+    .wallet-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .wallet-btn {
+      padding: 10px;
+      background: linear-gradient(145deg, #2C1810, #1a0f08);
+      border: 1px solid #8B4513;
+      color: #D4AF37;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .wallet-btn:hover {
+      background: linear-gradient(145deg, #8B4513, #D2691E);
+      color: white;
+    }
+
+    .chat-area {
+      height: 200px;
+      overflow-y: auto;
+      background: rgba(0,0,0,0.8);
+      border: 2px solid #8B4513;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 5px 8px;
+      border-radius: 5px;
+      background: rgba(139, 69, 19, 0.2);
+      border-left: 3px solid #D4AF37;
+    }
+
+    .message .username {
+      font-weight: bold;
+      color: #D4AF37;
+    }
+
+    .message .text {
+      color: #D2691E;
+      margin-left: 10px;
+    }
+
+    .chat-input-container {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input-container input {
+      flex: 1;
+    }
+
+    .chat-input-container button {
+      width: auto;
+      padding: 12px 20px;
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .status.success {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4CAF50;
+      border: 1px solid #4CAF50;
+    }
+
+    .status.error {
+      background: rgba(244, 67, 54, 0.2);
+      color: #F44336;
+      border: 1px solid #F44336;
+    }
+
+    .community-wallet {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0, 255, 163, 0.1);
+      border: 1px solid #00ffa3;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .wallet-address {
+      font-family: 'Courier New', monospace;
+      color: #00ffa3;
+      font-weight: bold;
+      font-size: 0.9rem;
+      word-break: break-all;
+      background: rgba(0,0,0,0.5);
+      padding: 8px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+
+    .back-link {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .back-link a {
+      display: inline-block;
+      padding: 15px 30px;
+      background: linear-gradient(145deg, #8B4513, #D2691E);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .back-link a:hover {
+      background: linear-gradient(145deg, #D2691E, #8B4513);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .logo {
+        font-size: 2rem;
+      }
+      
+      .wallet-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🤠 COWGUANA 🐄</div>
+    <div class="tagline">Western Crypto Trading Frontier</div>
+    
+    <div class="countdown-banner">
+      <div>🚨 PLATFORM GOES LIVE IN: <span id="countdown" class="countdown"></span></div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <!-- Login & Wallet Section -->
+    <div class="card">
+      <h2>🔐 Cowboy Login</h2>
+      
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Enter your cowboy name" />
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter your secret code" />
+      </div>
+      
+      <button onclick="registerOrLogin()">🤠 Ride Into Town</button>
+
+      <div class="wallet-section">
+        <h3>💰 Connect Your Wallet</h3>
+        
+        <div class="wallet-buttons">
+          <button class="wallet-btn" onclick="connectPhantom()">👻 Phantom (SOL)</button>
+          <button class="wallet-btn" onclick="connectMetaMask()">🦊 MetaMask (ETH)</button>
+          <button class="wallet-btn" onclick="connectXUMM()">🔷 XUMM (XRP)</button>
+          <button class="wallet-btn" onclick="manualWallet()">✍️ Manual Entry</button>
+        </div>
+        
+        <div id="manual-wallet" style="display: none;">
+          <input type="text" id="wallet-address" placeholder="Paste your wallet address (SOL/XRP/ETH)" />
+          <button onclick="simulateWalletUpload()">🔗 Link Wallet</button>
+        </div>
+      </div>
+
+      <div class="community-wallet">
+        <strong>💰 Community Profit Wallet:</strong>
+        <div class="wallet-address">9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM</div>
+        <div style="color: #00ffa3; font-size: 0.8rem;">
+          ✅ All trading profits go to this community wallet
+        </div>
+      </div>
+
+      <div id="status" class="status" style="display: none;"></div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="card">
+      <h2>🤠 Saloon Chat</h2>
+      <div id="chat-area" class="chat-area">
+        <div class="message">
+          <span class="username">Sheriff Bot:</span>
+          <span class="text">Welcome to the Cowguana Saloon! Chat with fellow traders while you wait for the platform to go live.</span>
+        </div>
+      </div>
+      
+      <div class="chat-input-container">
+        <input type="text" id="chat-input" placeholder="Type your message, partner..." onkeypress="handleChatKeyPress(event)" />
+        <button onclick="sendMessage()">🗨️ Send</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.8rem; color: #8B4513; text-align: center;">
+        💬 Live chat connects when platform goes live
+      </div>
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a href="/">← Back to Trading Platform</a>
+  </div>
+
+  <script>
+    // Fixed countdown to August 9, 2025
+    const countDownDate = new Date('2025-08-09T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        document.getElementById("countdown").innerText = "LIVE NOW!";
+      }
+    }
+
+    // Authentication functions
+    function registerOrLogin() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      
+      if (!user || !pass) {
+        showStatus("Please enter username and password, partner!", "error");
+        return;
+      }
+
+      // Save to localStorage
+      localStorage.setItem("cowguana_user", user);
+      localStorage.setItem("cowguana_pass", pass);
+      localStorage.setItem("cowguana_login_time", new Date().toISOString());
+      
+      showStatus(`Welcome to the frontier, ${user}! You're ready to ride!`, "success");
+      
+      // Auto-update chat with user's name
+      setTimeout(() => {
+        addChatMessage("System", `${user} has joined the saloon! 🤠`);
+      }, 1000);
+    }
+
+    // Wallet connection functions
+    async function connectPhantom() {
+      if (typeof window.solana !== 'undefined' && window.solana.isPhantom) {
+        try {
+          const response = await window.solana.connect();
+          const publicKey = response.publicKey.toString();
+          localStorage.setItem("cowguana_wallet", publicKey);
+          localStorage.setItem("cowguana_wallet_type", "phantom");
+          showStatus(`Phantom wallet connected: ${publicKey.substring(0, 8)}...`, "success");
+          addChatMessage("System", `New cowboy connected with Phantom wallet! 👻`);
+        } catch (err) {
+          showStatus("Failed to connect Phantom wallet. Make sure it's installed!", "error");
+        }
+      } else {
+        showStatus("Phantom wallet not detected. Please install it first!", "error");
+      }
+    }
+
+    async function connectMetaMask() {
+      if (typeof window.ethereum !== 'undefined') {
+        try {
+          const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          const account = accounts[0];
+          localStorage.setItem("cowguana_wallet", account);
+          localStorage.setItem("cowguana_wallet_type", "metamask");
+          showStatus(`MetaMask connected: ${account.substring(0, 8)}...`, "success");
+          addChatMessage("System", `New sheriff connected with MetaMask! 🦊`);
+        } catch (err) {
+          showStatus("Failed to connect MetaMask. Please try again!", "error");
+        }
+      } else {
+        showStatus("MetaMask not detected. Please install it first!", "error");
+      }
+    }
+
+    function connectXUMM() {
+      // XUMM integration would require their SDK
+      showStatus("XUMM integration coming soon! Use manual entry for now.", "error");
+    }
+
+    function manualWallet() {
+      const manualDiv = document.getElementById("manual-wallet");
+      manualDiv.style.display = manualDiv.style.display === "none" ? "block" : "none";
+    }
+
+    function simulateWalletUpload() {
+      const wallet = document.getElementById("wallet-address").value.trim();
+      if (!wallet) {
+        showStatus("Enter a wallet address to link, partner!", "error");
+        return;
+      }
+      
+      // Basic validation
+      if (wallet.length < 32) {
+        showStatus("That doesn't look like a valid wallet address!", "error");
+        return;
+      }
+      
+      localStorage.setItem("cowguana_wallet", wallet);
+      localStorage.setItem("cowguana_wallet_type", "manual");
+      showStatus(`Wallet linked successfully: ${wallet.substring(0, 8)}...${wallet.slice(-4)}`, "success");
+      addChatMessage("System", `New trader linked their wallet manually! 💰`);
+      
+      document.getElementById("manual-wallet").style.display = "none";
+      document.getElementById("wallet-address").value = "";
+    }
+
+    // Chat functions
+    function sendMessage() {
+      const user = localStorage.getItem("cowguana_user") || "Anonymous Cowboy";
+      const message = document.getElementById("chat-input").value.trim();
+      
+      if (message === "") {
+        showStatus("Can't send an empty message, partner!", "error");
+        return;
+      }
+      
+      addChatMessage(user, message);
+      document.getElementById("chat-input").value = "";
+      
+      // Simulate some responses
+      setTimeout(() => {
+        const responses = [
+          "Howdy partner! 🤠",
+          "Looking forward to trading when we go live!",
+          "This platform is gonna be legendary!",
+          "Can't wait to try the chess challenge!",
+          "All aboard the profit train! 🚂",
+          "See you on the trading floor!",
+          "Yeehaw! Ready to rope some profits! 🐄"
+        ];
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        addChatMessage("Fellow Cowboy", randomResponse);
+      }, 1000 + Math.random() * 3000);
+    }
+
+    function addChatMessage(username, message) {
+      const chatArea = document.getElementById("chat-area");
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("message");
+      
+      const usernameSpan = document.createElement("span");
+      usernameSpan.classList.add("username");
+      usernameSpan.textContent = username + ":";
+      
+      const textSpan = document.createElement("span");
+      textSpan.classList.add("text");
+      textSpan.textContent = message;
+      
+      msgDiv.appendChild(usernameSpan);
+      msgDiv.appendChild(textSpan);
+      chatArea.appendChild(msgDiv);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function handleChatKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    // Utility functions
+    function showStatus(message, type) {
+      const statusDiv = document.getElementById("status");
+      statusDiv.textContent = message;
+      statusDiv.className = `status ${type}`;
+      statusDiv.style.display = "block";
+      
+      setTimeout(() => {
+        statusDiv.style.display = "none";
+      }, 5000);
+    }
+
+    // Initialize on page load
+    window.onload = () => {
+      const savedUser = localStorage.getItem("cowguana_user");
+      const savedWallet = localStorage.getItem("cowguana_wallet");
+      
+      if (savedUser) {
+        document.getElementById("username").value = savedUser;
+        showStatus(`Welcome back, ${savedUser}! Ready to ride again?`, "success");
+      }
+      
+      if (savedWallet) {
+        const walletType = localStorage.getItem("cowguana_wallet_type") || "unknown";
+        showStatus(`Wallet reconnected: ${savedWallet.substring(0, 8)}... (${walletType})`, "success");
+      }
+      
+      // Start countdown
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      
+      // Add some initial chat messages
+      setTimeout(() => {
+        addChatMessage("Saloon Keeper", "Welcome to Cowguana! Grab a drink and chat while we prepare for launch! 🍺");
+      }, 2000);
+    };
+  </script>
+</body>
+</html>
