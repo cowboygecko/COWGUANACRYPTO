@@ -309,7 +309,7 @@ const EnhancedWalletAuth: React.FC<EnhancedWalletAuthProps> = ({ onAuthSuccess }
         </Card>
 
         {/* Integrated Chat */}
-        <IntegratedChat username={username} isAuthenticated={isAuthenticated} />
+        <IntegratedChat username={username} isAuthenticated={isAuthenticated} isAdmin={username === 'admin' || username === 'sheriff'} />
       </div>
     );
   }
@@ -454,7 +454,7 @@ const EnhancedWalletAuth: React.FC<EnhancedWalletAuthProps> = ({ onAuthSuccess }
       </Card>
 
       {/* Chat Preview */}
-      <IntegratedChat username={username} isAuthenticated={false} />
+      <IntegratedChat username={username} isAuthenticated={false} isAdmin={false} />
     </div>
   );
 };

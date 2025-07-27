@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { MessageCircle, Send, Users } from 'lucide-react';
+import { MessageCircle, Send, Users, Trash2, Shield, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface Message {
@@ -16,11 +16,13 @@ interface Message {
 interface IntegratedChatProps {
   username?: string;
   isAuthenticated?: boolean;
+  isAdmin?: boolean;
 }
 
 const IntegratedChat: React.FC<IntegratedChatProps> = ({ 
   username = 'Anonymous Cowboy', 
-  isAuthenticated = false 
+  isAuthenticated = false,
+  isAdmin = false
 }) => {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -47,6 +49,15 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
   }, [messages]);
 
   useEffect(() => {
+    // Load saved messages from localStorage
+    const savedMessages = JSON.parse(localStorage.getItem('cowguana_chat_messages') || '[]');
+    if (savedMessages.length > 0) {
+      setMessages(prev => [...prev, ...savedMessages.map((msg: any) => ({
+        ...msg,
+        timestamp: new Date(msg.timestamp)
+      }))]);
+    }
+
     // Initialize WebSocket connection when authenticated
     if (isAuthenticated) {
       connectWebSocket();
@@ -109,6 +120,46 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
       type
     };
     setMessages(prev => [...prev, newMessage]);
+    
+    // Save to localStorage for persistence
+    const savedMessages = JSON.parse(localStorage.getItem('cowguana_chat_messages') || '[]');
+    savedMessages.push(newMessage);
+    // Keep only last 100 messages
+    if (savedMessages.length > 100) {
+      savedMessages.splice(0, savedMessages.length - 100);
+    }
+    localStorage.setItem('cowguana_chat_messages', JSON.stringify(savedMessages));
+  };
+
+  const deleteMessage = (messageId: string) => {
+    setMessages(prev => prev.filter(msg => msg.id !== messageId));
+    
+    // Update localStorage
+    const savedMessages = JSON.parse(localStorage.getItem('cowguana_chat_messages') || '[]');
+    const updatedMessages = savedMessages.filter((msg: Message) => msg.id !== messageId);
+    localStorage.setItem('cowguana_chat_messages', JSON.stringify(updatedMessages));
+    
+    toast({
+      title: "Message Deleted",
+      description: "Message has been removed from the chat.",
+    });
+  };
+
+  const clearAllMessages = () => {
+    setMessages([{
+      id: '1',
+      username: 'Sheriff Bot',
+      text: 'Welcome to the Cowguana Saloon! Chat has been cleared by the admin.',
+      timestamp: new Date(),
+      type: 'system'
+    }]);
+    
+    localStorage.removeItem('cowguana_chat_messages');
+    
+    toast({
+      title: "Chat Cleared",
+      description: "All messages have been removed by admin.",
+    });
   };
 
   const sendMessage = () => {
@@ -197,8 +248,19 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
           <div className="flex items-center gap-2">
             <MessageCircle className="h-5 w-5" />
             Saloon Chat
+            {isAdmin && <Shield className="h-4 w-4 text-red-400" title="Admin" />}
           </div>
           <div className="flex items-center gap-2 text-sm">
+            {isAdmin && (
+              <Button
+                onClick={clearAllMessages}
+                size="sm"
+                variant="outline"
+                className="border-red-500 text-red-400 hover:bg-red-500/10 h-6 px-2"
+              >
+                <Trash2 className="h-3 w-3" />
+              </Button>
+            )}
             <Users className="h-4 w-4" />
             <span className="text-green-400">{onlineUsers}</span>
             <div className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
@@ -212,7 +274,7 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
           {messages.map((message) => (
             <div
               key={message.id}
-              className={`p-3 rounded-lg ${getMessageStyle(message.type)}`}
+              className={`p-3 rounded-lg ${getMessageStyle(message.type)} group relative`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
@@ -224,8 +286,20 @@ const IntegratedChat: React.FC<IntegratedChatProps> = ({
                   </div>
                   <div className="text-sm mt-1 break-words">{message.text}</div>
                 </div>
-                <div className="text-xs opacity-60 flex-shrink-0">
-                  {formatTime(message.timestamp)}
+                <div className="flex items-center gap-1">
+                  {isAdmin && message.type !== 'system' && (
+                    <Button
+                      onClick={() => deleteMessage(message.id)}
+                      size="sm"
+                      variant="ghost"
+                      className="h-4 w-4 p-0 opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-300 hover:bg-red-500/10"
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  )}
+                  <div className="text-xs opacity-60 text-right">
+                    {formatTime(message.timestamp)}
+                  </div>
                 </div>
               </div>
             </div>

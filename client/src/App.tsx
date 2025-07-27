@@ -15,6 +15,7 @@ import WalletTest from "@/pages/WalletTest";
 import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
 import EnhancedAuth from "@/pages/EnhancedAuth";
+import ChatModeration from "@/pages/ChatModeration";
 import MultiChainWallet from "@/components/MultiChainWallet";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { WalletProvider } from "@/components/WalletAdapter";
@@ -51,6 +52,9 @@ function Router() {
       
       {/* Enhanced wallet authentication */}
       <Route path="/wallet-enhanced" component={EnhancedAuth} />
+      
+      {/* Chat moderation panel */}
+      <Route path="/chat-moderation" component={ChatModeration} />
       
       {/* Multi-chain wallet connection */}
       <Route path="/wallet-multichain" component={MultiChainWallet} />
