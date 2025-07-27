@@ -41,6 +41,7 @@ export const MARKET_ACTIVITY_TYPES = {
 
 export const NAV_ITEMS = [
   { name: "Trading", icon: "chart-line", path: "/" },
+  { name: "DEX Swap", icon: "exchange-alt", path: "/dex" },
   { name: "NFT Mint", icon: "wallet", path: "/mint" },
   { name: "Chess Challenge", icon: "chess", path: "/chess" },
   { name: "Leaderboard", icon: "trophy", path: "/leaderboard" },

@@ -166,6 +166,25 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
+### January 27, 2025 - Jupiter DEX Integration & Enhanced Chat System
+- **Jupiter DEX Swap Integration**: Added professional DEX swap functionality powered by Jupiter Protocol
+  - Created JupiterSwap component with live Phantom wallet integration
+  - Real token swapping using Jupiter API aggregator for best rates across Solana
+  - Support for popular tokens: SOL, USDT, USDC, RAY, SRM
+  - Professional UI with transaction status tracking and error handling
+  - Added to main navigation as "DEX Swap" for easy access
+  - Live trading warnings and disclaimers for user safety
+
+- **Enhanced Saloon Chat System**: Implemented comprehensive chat moderation and persistence
+  - Fixed chat activation issues with working SimpleSaloonChat component
+  - Message persistence using localStorage with 100-message history limit
+  - Admin moderation system for users with 'admin' or 'sheriff' usernames
+  - Individual message deletion and full chat clearing capabilities
+  - Banned words filtering system with real-time content moderation
+  - WebSocket integration for real-time messaging when connected
+  - Demo mode with bot responses when offline
+  - Professional western theming with connection status indicators
+
 ### July 26, 2025 - Chess Challenge Integration & Live Platform Countdown
 - **Gaming Feature Addition**: Added chess challenge to complement trading platform
   - Created professional chess demo page at /chess-demo.html with live countdown

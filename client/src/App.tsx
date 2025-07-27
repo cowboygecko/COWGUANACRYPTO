@@ -16,6 +16,7 @@ import CowboyEasterEggs from "@/components/CowboyEasterEggs";
 import WalletAuth from "@/components/WalletAuth";
 import EnhancedAuth from "@/pages/EnhancedAuth";
 import ChatModeration from "@/pages/ChatModeration";
+import JupiterDEX from "@/pages/JupiterDEX";
 import MultiChainWallet from "@/components/MultiChainWallet";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { WalletProvider } from "@/components/WalletAdapter";
@@ -55,6 +56,10 @@ function Router() {
       
       {/* Chat moderation panel */}
       <Route path="/chat-moderation" component={ChatModeration} />
+      
+      {/* Jupiter DEX Integration */}
+      <Route path="/dex" component={JupiterDEX} />
+      <Route path="/swap" component={JupiterDEX} />
       
       {/* Multi-chain wallet connection */}
       <Route path="/wallet-multichain" component={MultiChainWallet} />
