@@ -3,381 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cowguana Demo Trading</title>
+  <title>Cowguana Demo: Spot & Perps Trading</title>
   <style>
     body {
-      margin: 0;
-      font-family: sans-serif;
-      animation: backgroundShift 20s infinite;
+      background: #121212;
       color: white;
-      text-align: center;
-      padding: 2rem;
-    }
-    @keyframes backgroundShift {
-      0% { background-color: #2c3e50; }
-      25% { background-color: #8e44ad; }
-      50% { background-color: #27ae60; }
-      75% { background-color: #2980b9; }
-      100% { background-color: #2c3e50; }
-    }
-    .container {
-      max-width: 600px;
-      margin: auto;
-      background: rgba(0,0,0,0.4);
+      font-family: Arial, sans-serif;
       padding: 20px;
+      text-align: center;
+    }
+    .panel {
+      background: #1e1e1e;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 400px;
       border-radius: 10px;
     }
-    h1, h2 { margin-top: 0; }
-    label { display: block; margin: 10px 0 5px; }
-    input, select {
+    input, select, button {
       width: 100%;
-      padding: 8px;
-      margin-bottom: 10px;
-      border-radius: 5px;
+      padding: 10px;
+      margin: 5px 0;
       border: none;
-      font-size: 1rem;
-      box-sizing: border-box;
+      border-radius: 5px;
     }
     button {
-      padding: 10px 20px;
-      margin: 10px 5px;
-      font-size: 1rem;
-      cursor: pointer;
-      border: none;
-      border-radius: 5px;
-      background: #00ffa3;
-      color: black;
-      font-weight: bold;
-    }
-    button:hover {
-      background: #00cc82;
-    }
-    .long-btn {
-      background: #00ffa3;
-      color: black;
-    }
-    .short-btn {
-      background: #ff5555;
+      background: #2196f3;
       color: white;
+      cursor: pointer;
     }
-    p { margin: 5px 0; }
-    .price-display {
-      background: rgba(255,255,255,0.1);
-      padding: 10px;
-      border-radius: 5px;
-      margin: 10px 0;
-    }
-    .back-link {
+    .log {
+      text-align: left;
       margin-top: 20px;
+      background: #222;
+      padding: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      border-radius: 5px;
     }
-    .back-link a {
-      color: #00ffa3;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .trading-form {
-      background: rgba(255,255,255,0.1);
-      padding: 15px;
-      border-radius: 8px;
-      margin: 20px 0;
+    .error {
+      color: #ff6b6b;
+      margin: 10px 0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🤠 Cowguana Demo Trading</h1>
-    <div>
-      <strong>DEMO MODE:</strong> Full site launches in <span id="countdown"></span>
-    </div>
 
-    <h2>🟢 Live Prices (USD)</h2>
-    <div id="price-feed">
-      <div class="price-display">
-        <p><strong>XRP:</strong> $<span id="xrp-price">Loading...</span></p>
-        <p><strong>SOL:</strong> $<span id="sol-price">Loading...</span></p>
-        <p><strong>USDT:</strong> $<span id="usdt-price">Loading...</span></p>
-      </div>
-    </div>
+  <h1>🤠 Cowguana Spot & Perps Demo</h1>
 
-    <h2>📊 Live Price Chart</h2>
-    <div class="price-display">
-      <canvas id="priceChart" width="500" height="200" style="border: 1px solid #00ffa3; border-radius: 5px; background: rgba(0,0,0,0.3);"></canvas>
-      <p style="text-align: center; margin-top: 10px; font-size: 12px; color: #ccc;">
-        Live price data updates every 10 seconds
-      </p>
-    </div>
+  <div class="panel">
+    <h2>Swap Mode:</h2>
+    <select id="mode">
+      <option value="spot">Spot (no leverage)</option>
+      <option value="perp">Perpetual Futures</option>
+    </select>
 
-    <h2>📈 Demo Trading Interface</h2>
-    <div class="trading-form">
-      <label for="token-select">Choose Token:</label>
-      <select id="token-select" onchange="updateChart()">
-        <option value="xrp">XRP - Outlaw's Bounty</option>
-        <option value="sol">SOL - Golden Lasso</option>
-        <option value="usdt">USDT - Sheriff's Badge</option>
-      </select>
+    <label for="pair">Pair:</label>
+    <select id="pair">
+      <option value="BTCUSDT">BTC/USDT</option>
+      <option value="ETHUSDT">ETH/USDT</option>
+      <option value="SOLUSDT">SOL/USDT</option>
+      <option value="XRPUSDT">XRP/USDT</option>
+      <option value="DOGEUSDT">DOGE/USDT</option>
+      <option value="ADAUSDT">ADA/USDT</option>
+    </select>
 
-      <label for="amount">Amount (USD):</label>
-      <input type="number" id="amount" value="100" min="1" max="10000">
+    <label for="side">Side:</label>
+    <select id="side">
+      <option value="BUY">Buy</option>
+      <option value="SELL">Sell</option>
+    </select>
 
-      <label for="leverage">Leverage:</label>
-      <select id="leverage">
-        <option value="1">1x</option>
-        <option value="5">5x</option>
-        <option value="10" selected>10x</option>
-        <option value="20">20x</option>
-        <option value="50">50x</option>
-        <option value="100">100x</option>
-        <option value="200">200x</option>
-      </select>
+    <label for="amount">Order Amount (USDT):</label>
+    <input type="number" id="amount" placeholder="e.g. 100" />
 
-      <div style="margin-top: 15px;">
-        <button class="long-btn" onclick="executeTrade('long')">📈 LONG</button>
-        <button class="short-btn" onclick="executeTrade('short')">📉 SHORT</button>
-      </div>
+    <label for="leverage">Leverage (Only Perps):</label>
+    <input type="number" id="leverage" placeholder="e.g. 5" value="1" min="1" max="200" />
 
-      <div id="trade-result" style="margin-top: 15px; padding: 10px; border-radius: 5px; display: none;"></div>
-    </div>
+    <button onclick="placeDemo()">Execute Demo Trade</button>
 
-    <h2>🏆 Current Demo Stats</h2>
-    <div class="price-display">
-      <p><strong>Demo Balance:</strong> $<span id="demo-balance">10000.00</span></p>
-      <p><strong>Total Trades:</strong> <span id="total-trades">0</span></p>
-      <p><strong>Successful Trades:</strong> <span id="successful-trades">0</span></p>
-      <p><strong>Realized P&L:</strong> $<span id="demo-pnl" style="color: #00ffa3;">0.00</span></p>
-      <p><strong>Unrealized P&L:</strong> $<span id="unrealized-pnl" style="color: #00ffa3;">0.00</span></p>
-      <p><strong>Win Rate:</strong> <span id="win-rate">0.0%</span></p>
-    </div>
-
-    <div class="back-link">
-      <a href="/">← Back to Main Trading Platform</a>
-    </div>
+    <div class="error" id="errorMsg"></div>
+    <div class="log" id="tradeLog"></div>
   </div>
 
   <script>
-    // Demo trading state
-    let demoStats = {
-      balance: 10000,
-      totalTrades: 0,
-      successfulTrades: 0,
-      pnl: 0
-    };
+    const tradeLog = document.getElementById('tradeLog');
+    const errorMsg = document.getElementById('errorMsg');
 
-    // Chart data storage
-    let chartData = {
-      xrp: [],
-      sol: [],
-      usdt: []
-    };
-    let maxDataPoints = 20;
-    let chart, ctx;
-
-    // Fixed countdown to August 9, 2025
-    const countDownDate = new Date('2025-08-09T00:00:00');
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = countDownDate.getTime() - now;
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("countdown").innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-
-      if (distance < 0) {
-        document.getElementById("countdown").innerText = "LIVE NOW!";
-      }
-    }
-
-    // Initialize chart
-    function initChart() {
-      const canvas = document.getElementById('priceChart');
-      ctx = canvas.getContext('2d');
-      updateChart();
-    }
-
-    // Update chart display
-    function updateChart() {
-      const selectedToken = document.getElementById('token-select').value;
-      const data = chartData[selectedToken] || [];
-      
-      if (!ctx) return;
-      
-      // Clear canvas
-      ctx.clearRect(0, 0, 500, 200);
-      
-      if (data.length < 2) return;
-      
-      // Calculate min/max for scaling
-      const prices = data.map(d => d.price);
-      const minPrice = Math.min(...prices);
-      const maxPrice = Math.max(...prices);
-      const priceRange = maxPrice - minPrice || 1;
-      
-      // Draw grid
-      ctx.strokeStyle = '#333';
-      ctx.lineWidth = 0.5;
-      for (let i = 0; i <= 5; i++) {
-        const y = (i / 5) * 180 + 10;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(500, y);
-        ctx.stroke();
-      }
-      
-      // Draw price line
-      ctx.strokeStyle = '#00ffa3';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      
-      data.forEach((point, index) => {
-        const x = (index / (maxDataPoints - 1)) * 480 + 10;
-        const y = 190 - ((point.price - minPrice) / priceRange) * 180;
-        
-        if (index === 0) {
-          ctx.moveTo(x, y);
-        } else {
-          ctx.lineTo(x, y);
-        }
-      });
-      
-      ctx.stroke();
-      
-      // Draw current price label
-      if (data.length > 0) {
-        const currentPrice = data[data.length - 1].price;
-        const currentY = 190 - ((currentPrice - minPrice) / priceRange) * 180;
-        
-        ctx.fillStyle = '#00ffa3';
-        ctx.fillRect(410, currentY - 8, 80, 16);
-        ctx.fillStyle = 'black';
-        ctx.font = '12px Arial';
-        ctx.fillText('$' + currentPrice.toFixed(selectedToken === 'xrp' ? 4 : 2), 415, currentY + 3);
-      }
-    }
-
-    // Fetch crypto prices and update chart
-    async function fetchCryptoPrices() {
+    async function fetchPrice(pair, isPerp=false) {
       try {
-        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=ripple,solana,tether&vs_currencies=usd");
+        errorMsg.textContent = '';
+        const endpoint = isPerp
+          ? `https://fapi.binance.com/fapi/v1/ticker/price?symbol=${pair}`
+          : `https://api.binance.com/api/v3/ticker/price?symbol=${pair}`;
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error('Failed to fetch price');
         const data = await res.json();
-        
-        // Update price displays
-        document.getElementById("xrp-price").innerText = data.ripple.usd.toFixed(4);
-        document.getElementById("sol-price").innerText = data.solana.usd.toFixed(2);
-        document.getElementById("usdt-price").innerText = data.tether.usd.toFixed(2);
-        
-        // Update chart data
-        const timestamp = Date.now();
-        
-        // Add new data points
-        ['xrp', 'sol', 'usdt'].forEach(token => {
-          const tokenKey = token === 'xrp' ? 'ripple' : token === 'sol' ? 'solana' : 'tether';
-          const price = data[tokenKey].usd;
-          
-          if (!chartData[token]) chartData[token] = [];
-          chartData[token].push({ timestamp, price });
-          
-          // Keep only last maxDataPoints
-          if (chartData[token].length > maxDataPoints) {
-            chartData[token] = chartData[token].slice(-maxDataPoints);
-          }
-        });
-        
-        // Update chart display
-        updateChart();
-        
+        return parseFloat(data.price);
       } catch (error) {
-        console.error("Error fetching crypto prices:", error);
-        document.getElementById("xrp-price").innerText = "Error";
-        document.getElementById("sol-price").innerText = "Error";
-        document.getElementById("usdt-price").innerText = "Error";
+        errorMsg.textContent = 'Error fetching price: ' + error.message;
+        return null;
       }
     }
 
-    // Execute demo trade
-    function executeTrade(direction) {
-      const token = document.getElementById('token-select').value;
+    async function placeDemo() {
+      const mode = document.getElementById('mode').value;
+      const pair = document.getElementById('pair').value;
+      const side = document.getElementById('side').value;
       const amount = parseFloat(document.getElementById('amount').value);
-      const leverage = parseInt(document.getElementById('leverage').value);
-      
-      if (amount > demoStats.balance) {
-        showTradeResult('Insufficient balance for this trade!', 'error');
+      const leverage = parseInt(document.getElementById('leverage').value) || 1;
+
+      if (!amount || amount <= 0) {
+        alert('Enter a valid amount');
         return;
       }
 
-      // Simulate trade outcome (70% success rate)
-      const isSuccessful = Math.random() > 0.3;
-      const pnlPercentage = (Math.random() * 20 - 10) / 100; // -10% to +10%
-      const tradePnL = amount * leverage * pnlPercentage;
+      const button = event.target;
+      button.disabled = true;
+      button.textContent = 'Fetching Live Price...';
 
-      demoStats.totalTrades++;
-      if (isSuccessful) {
-        demoStats.successfulTrades++;
-        demoStats.balance += Math.abs(tradePnL);
-        demoStats.pnl += Math.abs(tradePnL);
-        showTradeResult(`${direction.toUpperCase()} position successful! P&L: +$${Math.abs(tradePnL).toFixed(2)}`, 'success');
-      } else {
-        demoStats.balance -= Math.abs(tradePnL);
-        demoStats.pnl -= Math.abs(tradePnL);
-        showTradeResult(`${direction.toUpperCase()} position closed. P&L: -$${Math.abs(tradePnL).toFixed(2)}`, 'loss');
+      const price = await fetchPrice(pair, mode === 'perp');
+      
+      button.disabled = false;
+      button.textContent = 'Execute Demo Trade';
+
+      if (!price) {
+        return;
       }
 
-      updateDemoStats();
+      let positionSize = (amount * (mode === 'spot' ? 1 : leverage)) / price;
+      positionSize = positionSize.toFixed(6);
+
+      const log = `[${new Date().toLocaleTimeString()}] MODE: ${mode.toUpperCase()} | ${side} ${pair} | Size: ${positionSize} | Entry Price: $${price.toFixed(2)} | Leverage: ${mode==='perp'?leverage+'x':'1x'}`;
+      const div = document.createElement('div');
+      div.textContent = log;
+      div.style.padding = '5px';
+      div.style.borderBottom = '1px solid #333';
+      tradeLog.prepend(div);
     }
-
-    function showTradeResult(message, type) {
-      const resultDiv = document.getElementById('trade-result');
-      resultDiv.style.display = 'block';
-      resultDiv.textContent = message;
-      
-      if (type === 'success') {
-        resultDiv.style.background = 'rgba(0, 255, 163, 0.3)';
-        resultDiv.style.color = '#00ffa3';
-      } else if (type === 'loss') {
-        resultDiv.style.background = 'rgba(255, 85, 85, 0.3)';
-        resultDiv.style.color = '#ff5555';
-      } else {
-        resultDiv.style.background = 'rgba(255, 165, 0, 0.3)';
-        resultDiv.style.color = '#ffa500';
-      }
-
-      setTimeout(() => {
-        resultDiv.style.display = 'none';
-      }, 5000);
-    }
-
-    function updateDemoStats() {
-      document.getElementById('demo-balance').textContent = demoStats.balance.toFixed(2);
-      document.getElementById('total-trades').textContent = demoStats.totalTrades;
-      document.getElementById('successful-trades').textContent = demoStats.successfulTrades;
-      
-      const pnlElement = document.getElementById('demo-pnl');
-      pnlElement.textContent = demoStats.pnl.toFixed(2);
-      pnlElement.style.color = demoStats.pnl >= 0 ? '#00ffa3' : '#ff5555';
-      
-      // Simulate unrealized PnL for open positions (demo)
-      const unrealizedPnl = Math.random() * 100 - 50; // Random value between -50 and +50
-      const unrealizedElement = document.getElementById('unrealized-pnl');
-      unrealizedElement.textContent = unrealizedPnl.toFixed(2);
-      unrealizedElement.style.color = unrealizedPnl >= 0 ? '#00ffa3' : '#ff5555';
-      
-      // Calculate win rate
-      const winRate = demoStats.totalTrades > 0 ? ((demoStats.successfulTrades / demoStats.totalTrades) * 100).toFixed(1) : '0.0';
-      document.getElementById('win-rate').textContent = winRate + '%';
-    }
-
-    // Initialize
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-    
-    // Initialize chart and start price updates
-    initChart();
-    fetchCryptoPrices();
-    setInterval(fetchCryptoPrices, 10000); // Update every 10 seconds
-    
-    updateDemoStats();
   </script>
+
 </body>
 </html>

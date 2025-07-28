@@ -167,6 +167,21 @@ const Trading: React.FC = () => {
           ✨ Choose Your Adventure ✨
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <Card className="bg-gradient-to-br from-green-400/50 to-emerald-400/50 border-3 border-green-300/80 hover:scale-110 transition-all duration-500 cursor-pointer group shadow-2xl shadow-green-500/40 hover:shadow-green-400/60 backdrop-blur-sm overflow-hidden relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-green-300/10 to-emerald-300/10 animate-pulse group-hover:animate-none"></div>
+            <div className="relative z-10">
+            <CardContent className="p-8 text-center">
+              <div className="text-5xl mb-4 group-hover:animate-spin">💰</div>
+              <h3 className="text-green-100 font-bold text-xl mb-3 drop-shadow-lg">Demo Trading</h3>
+              <p className="text-green-200 text-base mb-4">100% accurate live prices from Binance</p>
+              <Button className="mt-4 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-400 hover:to-emerald-400 text-white w-full py-3 text-lg font-bold shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-green-300/50" 
+                     onClick={() => window.location.href = '/demo-trading'}>
+                🎯 Try Demo
+              </Button>
+            </CardContent>
+            </div>
+          </Card>
+
           <Card className="bg-gradient-to-br from-orange-400/50 to-red-400/50 border-3 border-orange-300/80 hover:scale-110 transition-all duration-500 cursor-pointer group shadow-2xl shadow-orange-500/40 hover:shadow-orange-400/60 backdrop-blur-sm overflow-hidden relative">
             <div className="absolute inset-0 bg-gradient-to-r from-orange-300/10 to-red-300/10 animate-pulse group-hover:animate-none"></div>
             <div className="relative z-10">
