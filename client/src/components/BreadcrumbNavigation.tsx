@@ -20,7 +20,7 @@ const BreadcrumbNavigation: React.FC<BreadcrumbNavigationProps> = ({ items }) =>
       </Link>
       
       {items.map((item, index) => (
-        <React.Fragment key={index}>
+        <div key={index} className="flex items-center space-x-2">
           <ChevronRight className="h-4 w-4 text-gray-500" />
           {item.path && index < items.length - 1 ? (
             <Link 
@@ -36,7 +36,7 @@ const BreadcrumbNavigation: React.FC<BreadcrumbNavigationProps> = ({ items }) =>
               {item.label}
             </span>
           )}
-        </React.Fragment>
+        </div>
       ))}
     </nav>
   );

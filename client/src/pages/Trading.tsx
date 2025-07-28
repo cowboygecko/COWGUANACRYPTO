@@ -21,6 +21,7 @@ import UserFriendlyFeatures from '@/components/UserFriendlyFeatures';
 import FloatingHelpButton from '@/components/FloatingHelpButton';
 import StatusIndicators from '@/components/StatusIndicators';
 import BreadcrumbNavigation from '@/components/BreadcrumbNavigation';
+import SimpleTradingDemo from '@/components/SimpleTradingDemo';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -546,6 +547,11 @@ const Trading: React.FC = () => {
           </TabsContent>
         </Tabs>
         </div>
+      </section>
+
+      {/* Simple Trading Demo Section */}
+      <section className="py-8 mb-8">
+        <SimpleTradingDemo />
       </section>
 
       {/* User-Friendly Features Section */}
