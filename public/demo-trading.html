@@ -361,12 +361,12 @@
         
         // Map our tokens to trading pairs
         tokens.forEach(token => {
-          if (token.symbol === 'SHERIFFBADGE') currentPrices.BTCUSDT = token.price;
-          else if (token.symbol === 'COWBOYBOOTS') currentPrices.ETHUSDT = token.price;
-          else if (token.symbol === 'GOLDENLASSO') currentPrices.SOLUSDT = token.price;
-          else if (token.symbol === 'DESERTCACTUS') currentPrices.XRPUSDT = token.price;
-          else if (token.symbol === 'WILDSTALLION') currentPrices.DOGEUSDT = token.price;
-          else if (token.symbol === 'OUTLAWSBOUNTY') currentPrices.ADAUSDT = token.price;
+          if (token.name === "Sheriff's Badge") currentPrices.BTCUSDT = token.currentPrice;
+          else if (token.name === 'Cowboy Boots') currentPrices.ETHUSDT = token.currentPrice;
+          else if (token.name === 'Golden Lasso') currentPrices.SOLUSDT = token.currentPrice;
+          else if (token.name === 'Desert Cactus') currentPrices.XRPUSDT = token.currentPrice;
+          else if (token.name === 'Wild Stallion') currentPrices.DOGEUSDT = token.currentPrice;
+          else if (token.name === "Outlaw's Bounty") currentPrices.ADAUSDT = token.currentPrice;
         });
         
         updatePriceDisplay();

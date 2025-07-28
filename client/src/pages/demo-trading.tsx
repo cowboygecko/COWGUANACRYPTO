@@ -114,16 +114,16 @@ const DemoTrading: React.FC = () => {
       
       // Find the matching token
       const token = tokens.find((t: any) => {
-        if (tokenSymbol === 'BTC') return t.symbol === 'SHERIFFBADGE';
-        if (tokenSymbol === 'ETH') return t.symbol === 'COWBOYBOOTS';
-        if (tokenSymbol === 'SOL') return t.symbol === 'GOLDENLASSO';
-        if (tokenSymbol === 'XRP') return t.symbol === 'DESERTCACTUS';
-        if (tokenSymbol === 'DOGE') return t.symbol === 'WILDSTALLION';
-        if (tokenSymbol === 'ADA') return t.symbol === 'OUTLAWSBOUNTY';
+        if (tokenSymbol === 'BTC') return t.name === "Sheriff's Badge";
+        if (tokenSymbol === 'ETH') return t.name === 'Cowboy Boots';
+        if (tokenSymbol === 'SOL') return t.name === 'Golden Lasso';
+        if (tokenSymbol === 'XRP') return t.name === 'Desert Cactus';
+        if (tokenSymbol === 'DOGE') return t.name === 'Wild Stallion';
+        if (tokenSymbol === 'ADA') return t.name === "Outlaw's Bounty";
         return false;
       });
       
-      return token ? token.price : null;
+      return token ? token.currentPrice : null;
     } catch (error) {
       console.error('Error fetching price:', error);
       return null;
