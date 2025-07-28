@@ -35,14 +35,14 @@ const SimpleTradingDemo: React.FC = () => {
     <Card className="bg-gradient-to-br from-amber-900/80 via-orange-900/80 to-red-900/80 border-3 border-amber-500 shadow-2xl shadow-amber-500/50">
       <CardHeader className="pb-4">
         <div className="text-center">
-          <Badge className="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-6 py-3 text-xl font-bold mb-4 animate-pulse">
-            🤠 COWGUANA TRADIN' DEMO 🌵
+          <Badge className="bg-gradient-to-r from-red-800 to-amber-700 text-white px-8 py-4 text-2xl font-bold mb-4 shadow-2xl border-2 border-amber-500">
+            ⚔️ OUTLAW TRADING ARENA ⚔️
           </Badge>
-          <CardTitle className="text-4xl font-bold text-amber-100 mb-2 font-western">
-            Quick Draw Trading Range
+          <CardTitle className="text-5xl font-bold text-amber-100 mb-2 font-western uppercase tracking-wider">
+            GUNSLINGER'S TRADING POST
           </CardTitle>
-          <p className="text-amber-200 text-lg">
-            Practice your tradin' skills at the Cowguana corral, partner!
+          <p className="text-amber-200 text-xl font-bold">
+            Where real men trade crypto. No mercy, no fear.
           </p>
         </div>
       </CardHeader>
@@ -53,66 +53,66 @@ const SimpleTradingDemo: React.FC = () => {
           <div className="space-y-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <Label className="text-amber-200 font-medium font-western">Choose Your Asset</Label>
-                <HelpTooltip content="Pick your digital gold to trade, partner" />
+                <Label className="text-amber-100 font-bold font-western text-lg">CHOOSE YOUR WEAPON</Label>
+                <HelpTooltip content="Pick your crypto arsenal. Fortune favors the bold." />
               </div>
               <Select value={asset} onValueChange={setAsset}>
                 <SelectTrigger className="bg-amber-900/50 border-amber-600 text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-amber-900 border-amber-600">
-                  <SelectItem value="BTC">BTC/USDT 🥇</SelectItem>
-                  <SelectItem value="ETH">ETH/USDT 💎</SelectItem>
-                  <SelectItem value="SOL">SOL/USDT ☀️</SelectItem>
-                  <SelectItem value="XRP">XRP/USDT 🌊</SelectItem>
+                  <SelectItem value="BTC">BTC - THE BULL 🔥</SelectItem>
+                  <SelectItem value="ETH">ETH - SILVER BULLET ⚡</SelectItem>
+                  <SelectItem value="SOL">SOL - DESERT EAGLE 🦅</SelectItem>
+                  <SelectItem value="XRP">XRP - WILD MUSTANG 🐎</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <Label className="text-amber-200 font-medium font-western">Trade Direction</Label>
-                <HelpTooltip content="Long = ridin' high, Short = bettin' on a fall" />
+                <Label className="text-amber-100 font-bold font-western text-lg">BATTLE STANCE</Label>
+                <HelpTooltip content="Bulls charge forward. Bears strike down." />
               </div>
               <Select value={direction} onValueChange={setDirection}>
                 <SelectTrigger className="bg-amber-900/50 border-amber-600 text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-amber-900 border-amber-600">
-                  <SelectItem value="BUY">🟢 Buy (Long) - Ride 'em High!</SelectItem>
-                  <SelectItem value="SELL">🔴 Sell (Short) - Bear Market</SelectItem>
+                  <SelectItem value="BUY">⚔️ LONG - CHARGE INTO BATTLE</SelectItem>
+                  <SelectItem value="SELL">🔥 SHORT - STRIKE THEM DOWN</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <Label className="text-amber-200 font-medium font-western">Stake Amount (USDT)</Label>
-                <HelpTooltip content="How many dollars you're puttin' on the table" />
+                <Label className="text-amber-100 font-bold font-western text-lg">WAR CHEST (USDT)</Label>
+                <HelpTooltip content="Size of your ammunition. Go big or go home." />
               </div>
               <Input
                 type="number"
                 value={amount}
                 onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
                 className="bg-amber-900/50 border-amber-600 text-white placeholder-amber-400/50"
-                placeholder="Enter your stake"
+                placeholder="Load your bullets"
               />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <Label className="text-amber-200 font-medium font-western">Leverage Power</Label>
-                <HelpTooltip content="How wild you want to ride - higher = more risk & reward" />
+                <Label className="text-amber-100 font-bold font-western text-lg">FIREPOWER</Label>
+                <HelpTooltip content="Multiplier for warriors. Higher stakes, bigger glory." />
               </div>
               <Select value={leverage.toString()} onValueChange={(value) => setLeverage(parseInt(value))}>
                 <SelectTrigger className="bg-amber-900/50 border-amber-600 text-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-amber-900 border-amber-600">
-                  <SelectItem value="1">1x - Safe Trail 🐢</SelectItem>
-                  <SelectItem value="5">5x - Steady Gallop 🐎</SelectItem>
-                  <SelectItem value="10">10x - Wild Ride 🏇</SelectItem>
-                  <SelectItem value="20">20x - Bronco Bustin' 🤠</SelectItem>
+                  <SelectItem value="1">1x - ROOKIE RANGER 🎯</SelectItem>
+                  <SelectItem value="5">5x - GUNSLINGER ⚔️</SelectItem>
+                  <SelectItem value="10">10x - OUTLAW LEGEND 🔥</SelectItem>
+                  <SelectItem value="20">20x - DEATH RIDER 💀</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -121,7 +121,7 @@ const SimpleTradingDemo: React.FC = () => {
               onClick={handleTrade}
               className="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold text-lg py-3 font-western"
             >
-              Submit Trade - Yeehaw! 🤠
+              PULL THE TRIGGER 🔫
             </Button>
           </div>
 

@@ -154,6 +154,8 @@ button {
 /* Western Fonts */
 .font-western {
   font-family: 'Rye', cursive;
+  letter-spacing: 0.1em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .font-bebas {
@@ -210,8 +212,10 @@ button {
   }
 
   .font-western {
-    font-family: 'Arial', sans-serif;
-    font-weight: bold;
+    font-family: 'Rye', cursive !important;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   }
 
   .font-mono {

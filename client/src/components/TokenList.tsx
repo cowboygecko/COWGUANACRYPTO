@@ -21,7 +21,7 @@ const TokenList: React.FC<TokenListProps> = ({ onTokenSelect }) => {
 
   return (
     <div className="mb-6">
-      <h3 className="font-western text-secondary text-lg mb-2">Featured Tokens</h3>
+      <h3 className="font-western text-amber-200 text-xl mb-2 font-black uppercase">Battle Tokens</h3>
       
       {isLoadingTokens ? (
         <div className="space-y-2">

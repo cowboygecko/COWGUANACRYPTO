@@ -204,7 +204,7 @@ The application is configured for deployment on Replit:
   - Professional trading terminal with order management
   - Deep liquidity pools with $50M+ daily volume
 
-### January 28, 2025 - Comprehensive Spot Trading Implementation & Western Theme Enhancement
+### January 28, 2025 - Comprehensive Spot Trading Implementation & Enhanced Masculine Western Theme
 
 - **Spot Trading Functionality**: Added complete spot trading features to complement derivatives trading
   - Professional spot trading interface with buy/sell functionality for instant crypto trades
@@ -221,15 +221,16 @@ The application is configured for deployment on Replit:
   - Market statistics dashboard: 24h volume, market cap, circulating supply, ATH
   - Professional benefits: 0.075% maker fee, $50M+ daily volume, deep liquidity pools
 
-- **Enhanced Western Theme Implementation**: Transformed the entire platform aesthetic
-  - Added Western fonts: 'Rye' cursive font for authentic western feel
-  - Color scheme shift from blue/teal to amber/orange/red gradients throughout
-  - Western terminology: "Wild West Spot Tradin'", "Frontier Order Ledger", "Digital Gold"
-  - Cowboy language: "Saddle up", "partner", "yeehaw", "rustle up", "frontier"
-  - Enhanced UI elements with western icons: 🤠, 🐎, 🏇, 🌵, 📜, 🎯
-  - Animated elements with pulse effects and hover scale transformations
-  - Western-themed button text: "Buy BTC - Yeehaw!", "Sell BTC - Cash Out!"
-  - Saloon-themed fee references and frontier market terminology
+- **Enhanced Masculine Western Theme**: Transformed platform with rugged, manly aesthetic
+  - Bold typography: Increased font weights to black/900, added text shadows for depth
+  - Aggressive color palette: Deep reds, burnt amber, charcoal blacks with fire gradients
+  - Warrior terminology: "OUTLAW TRADING ARENA", "GUNSLINGER'S POST", "WAR CHEST"
+  - Combat language: "STRIKE NOW", "KILL OR BE KILLED", "BLOOD TAX", "DEATH RIDER"
+  - Masculine icons: ⚔️ (swords), 💀 (skulls), 🔥 (fire), 🔫 (guns) replacing softer icons
+  - Powerful CTAs: "PULL THE TRIGGER", "EXECUTE YOUR STRIKE" instead of friendly terms
+  - Leverage levels renamed: "ROOKIE RANGER", "GUNSLINGER", "OUTLAW LEGEND", "DEATH RIDER"
+  - Header redesigned with gradient from gray-900 via red-950 for imposing presence
+  - All components enhanced with shadow-2xl, border-3, uppercase text for dominance
 
 ### January 28, 2025 - Fully Playable Chess Game Integration
 

@@ -38,20 +38,20 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
   };
 
   return (
-    <header className="bg-background shadow-lg border-b border-border">
+    <header className="bg-gradient-to-r from-gray-900 via-red-950 to-gray-900 shadow-2xl border-b-4 border-amber-600">
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         <div className="flex items-center">
           {/* Logo */}
-          <div className="h-12 w-12 bg-secondary rounded-full flex items-center justify-center border-2 border-[#00ffa3]">
-            <i className="fas fa-hat-cowboy text-black text-2xl"></i>
+          <div className="h-14 w-14 bg-gradient-to-br from-red-800 to-amber-700 rounded-full flex items-center justify-center border-3 border-amber-500 shadow-2xl">
+            <i className="fas fa-hat-cowboy text-white text-3xl"></i>
           </div>
           <div className="ml-3">
-            <h1 className="text-3xl font-western text-foreground">Cowguana</h1>
+            <h1 className="text-4xl font-western text-amber-200 font-black tracking-wider">COWGUANA</h1>
             <div className="flex items-center space-x-2">
-              <p className="text-xs text-[#00ffa3] font-bold">Pro Trading Platform</p>
-              <p className="text-xs text-[#ff6b35] font-semibold animate-pulse">🎬 Movie Soon!</p>
-              <p className="text-xs text-cyan-400 font-medium animate-pulse">💎 NFTs on XRP.cafe!</p>
-              <p className="text-xs text-blue-400 font-medium">Support: @cowboygecko</p>
+              <p className="text-sm text-red-500 font-black uppercase">⚔️ WARRIOR TRADING ⚔️</p>
+              <p className="text-sm text-amber-400 font-bold animate-pulse">🔥 MOVIE INCOMING!</p>
+              <p className="text-sm text-orange-400 font-bold animate-pulse">💀 NFTs LIVE!</p>
+              <p className="text-sm text-amber-300 font-bold">💪 @cowboygecko</p>
             </div>
           </div>
         </div>

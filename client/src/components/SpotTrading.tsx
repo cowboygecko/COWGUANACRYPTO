@@ -47,14 +47,14 @@ const SpotTrading: React.FC = () => {
     <Card className="bg-gradient-to-br from-amber-900/40 via-orange-900/40 to-red-900/40 border-2 border-amber-400/70 shadow-2xl shadow-amber-500/30">
       <CardHeader>
         <div className="text-center">
-          <Badge className="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-6 py-3 text-xl font-bold mb-4 animate-pulse">
-            🤠 WILD WEST SPOT TRADIN' 🐎
+          <Badge className="bg-gradient-to-r from-red-800 to-amber-700 text-white px-8 py-4 text-2xl font-black mb-4 shadow-2xl border-3 border-amber-600">
+            🔫 GUNSLINGER SPOT MARKET 🔫
           </Badge>
-          <CardTitle className="text-4xl font-bold text-amber-200 mb-2 font-western">
-            Swap Yer Digital Gold Instantly
+          <CardTitle className="text-5xl font-black text-amber-100 mb-2 font-western uppercase tracking-wider">
+            OUTLAW TRADING STRONGHOLD
           </CardTitle>
-          <p className="text-amber-100 text-lg">
-            Trade crypto like tradin' cattle at the frontier market - no leverage needed, partner!
+          <p className="text-amber-100 text-xl font-bold">
+            Raw crypto power. No leverage. Pure domination.
           </p>
         </div>
       </CardHeader>
@@ -63,7 +63,7 @@ const SpotTrading: React.FC = () => {
         {/* Trading Pairs */}
         <div>
           <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2">
-            <span className="text-2xl">🏇</span> Hot Tradin' Pairs at the Saloon
+            <span className="text-2xl">💀</span> BATTLE PAIRS
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {spotPairs.map((pair, index) => (
@@ -86,8 +86,8 @@ const SpotTrading: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Order Book */}
           <div className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4">
-            <h3 className="text-amber-200 font-bold text-lg mb-4 flex items-center gap-2">
-              <span className="text-xl">📜</span> Frontier Order Ledger
+            <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
+              <span className="text-2xl">⚔️</span> WAR ORDERS - KILL OR BE KILLED
             </h3>
             
             {/* Asks */}
@@ -130,8 +130,8 @@ const SpotTrading: React.FC = () => {
           <div className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4">
             <Tabs defaultValue="buy" className="w-full">
               <TabsList className="grid w-full grid-cols-2 mb-4 bg-amber-900/50">
-                <TabsTrigger value="buy" className="data-[state=active]:bg-green-600 font-western">🤠 Buy</TabsTrigger>
-                <TabsTrigger value="sell" className="data-[state=active]:bg-red-600 font-western">💰 Sell</TabsTrigger>
+                <TabsTrigger value="buy" className="data-[state=active]:bg-green-700 font-western font-bold">⚔️ BUY</TabsTrigger>
+                <TabsTrigger value="sell" className="data-[state=active]:bg-red-700 font-western font-bold">💀 SELL</TabsTrigger>
               </TabsList>
 
               <TabsContent value="buy" className="space-y-4">
@@ -206,8 +206,8 @@ const SpotTrading: React.FC = () => {
                   </div>
                 </div>
 
-                <Button className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold text-lg font-western">
-                  🤠 Buy BTC - Yeehaw!
+                <Button className="w-full bg-gradient-to-r from-green-700 to-emerald-700 hover:from-green-800 hover:to-emerald-800 text-white font-black text-xl py-5 font-western shadow-2xl">
+                  STRIKE NOW - BUY ⚔️
                 </Button>
               </TabsContent>
 
@@ -244,8 +244,8 @@ const SpotTrading: React.FC = () => {
                   />
                 </div>
 
-                <Button className="w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-lg font-western">
-                  💰 Sell BTC - Cash Out!
+                <Button className="w-full bg-gradient-to-r from-red-700 to-orange-700 hover:from-red-800 hover:to-orange-800 text-white font-black text-xl py-5 font-western shadow-2xl">
+                  EXECUTE SELL 💀
                 </Button>
               </TabsContent>
             </Tabs>
@@ -253,8 +253,8 @@ const SpotTrading: React.FC = () => {
 
           {/* Recent Trades */}
           <div className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4">
-            <h3 className="text-amber-200 font-bold text-lg mb-4 flex items-center gap-2">
-              <span className="text-xl">🎰</span> Recent Frontier Trades
+            <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
+              <span className="text-2xl">🔥</span> BATTLEFIELD RECORDS
             </h3>
             <div className="space-y-1">
               <div className="grid grid-cols-3 text-xs text-amber-300 mb-2 font-western">
@@ -278,28 +278,28 @@ const SpotTrading: React.FC = () => {
         {/* Spot Trading Features */}
         <div className="bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-red-600/20 border-2 border-amber-400/50 rounded-xl p-6">
           <h3 className="text-amber-200 font-bold text-xl mb-4 text-center font-western">
-            🌵 Wild West Spot Tradin' Benefits 🌵
+            💀 SPOT TRADING SUPREMACY 💀
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
             <div>
               <div className="text-3xl mb-2">⚡</div>
-              <div className="text-amber-200 font-bold font-western">Quick Draw</div>
-              <div className="text-amber-300 text-sm">Faster than a gunslinger's draw</div>
+              <div className="text-amber-200 font-bold font-western">LIGHTNING STRIKE</div>
+              <div className="text-amber-300 text-sm font-bold">KILL BEFORE THEY BLINK</div>
             </div>
             <div>
               <div className="text-3xl mb-2">💰</div>
-              <div className="text-amber-200 font-bold font-western">Honest Fees</div>
-              <div className="text-amber-300 text-sm">Just 0.1% - no highway robbery!</div>
+              <div className="text-amber-200 font-bold font-western">BLOOD TAX</div>
+              <div className="text-amber-300 text-sm font-bold">0.1% - WARRIOR'S TRIBUTE</div>
             </div>
             <div>
               <div className="text-3xl mb-2">🛡️</div>
-              <div className="text-amber-200 font-bold font-western">Safe as a Bank</div>
-              <div className="text-amber-300 text-sm">No leverage, no liquidation</div>
+              <div className="text-amber-200 font-bold font-western">FORTRESS MODE</div>
+              <div className="text-amber-300 text-sm font-bold">NO LEVERAGE, NO MERCY</div>
             </div>
             <div>
               <div className="text-3xl mb-2">🌙</div>
-              <div className="text-amber-200 font-bold font-western">Never Closes</div>
-              <div className="text-amber-300 text-sm">Trade under the stars, partner</div>
+              <div className="text-amber-200 font-bold font-western">24/7 WARFARE</div>
+              <div className="text-amber-300 text-sm font-bold">BATTLE NEVER SLEEPS</div>
             </div>
           </div>
         </div>

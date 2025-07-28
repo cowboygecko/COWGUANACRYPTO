@@ -38,14 +38,14 @@ const SpotTradingAdvanced: React.FC = () => {
     <Card className="bg-gradient-to-br from-amber-900/40 via-orange-900/40 to-red-900/40 border-3 border-amber-500/70 shadow-2xl shadow-amber-500/30">
       <CardHeader>
         <div className="text-center">
-          <Badge className="bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 text-white px-6 py-3 text-xl font-bold mb-4 animate-pulse">
-            🏪 ADVANCED FRONTIER EXCHANGE 🏪
+          <Badge className="bg-gradient-to-r from-red-900 via-amber-800 to-orange-900 text-white px-8 py-4 text-2xl font-black mb-4 shadow-2xl border-3 border-amber-600">
+            💀 OUTLAW EXCHANGE FORTRESS 💀
           </Badge>
-          <CardTitle className="text-4xl font-bold text-amber-200 mb-2 font-western">
-            Professional Cowboy Trading Terminal
+          <CardTitle className="text-5xl font-black text-amber-100 mb-2 font-western uppercase tracking-wider">
+            WARLORD'S TRADING COMMAND
           </CardTitle>
-          <p className="text-amber-100 text-lg">
-            Trade 500+ pairs at the biggest saloon in the digital frontier
+          <p className="text-amber-100 text-xl font-bold">
+            500+ battlegrounds. No prisoners. Only victors survive.
           </p>
         </div>
       </CardHeader>
@@ -70,7 +70,7 @@ const SpotTradingAdvanced: React.FC = () => {
         {/* Trading Pairs Selection */}
         <div>
           <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
-            <span className="text-2xl">🎯</span> Frontier Trading Pairs
+            <span className="text-2xl">⚔️</span> COMBAT ZONES
           </h3>
           <Tabs defaultValue="USDT Markets" className="w-full">
             <TabsList className="grid grid-cols-3 w-full mb-4 bg-amber-900/50">
@@ -102,7 +102,7 @@ const SpotTradingAdvanced: React.FC = () => {
         {/* Advanced Order Types */}
         <div>
           <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
-            <span className="text-2xl">⚡</span> Advanced Cowboy Orders
+            <span className="text-2xl">🔥</span> WARRIOR TACTICS
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {advancedOrderTypes.map((order, index) => (
@@ -121,7 +121,7 @@ const SpotTradingAdvanced: React.FC = () => {
         {/* Open Orders */}
         <div>
           <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
-            <span className="text-2xl">📋</span> Open Frontier Orders
+            <span className="text-2xl">📜</span> BATTLE LEDGER
           </h3>
           <div className="overflow-x-auto bg-amber-900/20 rounded-lg p-2">
             <table className="w-full">
@@ -177,23 +177,23 @@ const SpotTradingAdvanced: React.FC = () => {
         {/* Spot Trading Benefits */}
         <div className="bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-red-600/20 border-2 border-amber-400/50 rounded-xl p-6">
           <h3 className="text-amber-200 font-bold text-xl mb-4 text-center font-western">
-            💎 Why Trade at the Cowguana Exchange? 💎
+            💀 WHY WARRIORS CHOOSE US 💀
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="text-center">
               <div className="text-amber-400 text-3xl font-bold font-western">500+</div>
               <div className="text-amber-300 font-western">Trading Pairs</div>
-              <div className="text-amber-200 text-sm mt-1">Biggest selection in the West</div>
+              <div className="text-amber-200 text-sm mt-1 font-bold">ARSENAL OF CHAMPIONS</div>
             </div>
             <div className="text-center">
               <div className="text-amber-400 text-3xl font-bold font-western">0.075%</div>
               <div className="text-amber-300 font-western">Maker Fee</div>
-              <div className="text-amber-200 text-sm mt-1">Fairest rates this side of Texas</div>
+              <div className="text-amber-200 text-sm mt-1 font-bold">BLOOD MONEY DISCOUNT</div>
             </div>
             <div className="text-center">
               <div className="text-amber-400 text-3xl font-bold font-western">$50M+</div>
               <div className="text-amber-300 font-western">Daily Volume</div>
-              <div className="text-amber-200 text-sm mt-1">Deep as the Grand Canyon</div>
+              <div className="text-amber-200 text-sm mt-1 font-bold">INFINITE WAR CHEST</div>
             </div>
           </div>
         </div>
