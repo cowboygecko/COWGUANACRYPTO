@@ -15,6 +15,7 @@ import SaloonChat from '@/components/SaloonChat';
 import MovieTrailerTimer from '@/components/MovieTrailerTimer';
 import LiveCountdownTimer from '@/components/LiveCountdownTimer';
 import NFTAnnouncement from '@/components/NFTAnnouncement';
+import SecurityFeatures from '@/components/SecurityFeatures';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -527,6 +528,11 @@ const Trading: React.FC = () => {
           </TabsContent>
         </Tabs>
         </div>
+      </section>
+
+      {/* Security Features Section */}
+      <section className="py-8 mb-8">
+        <SecurityFeatures />
       </section>
 
       {/* Colorful Chat Section */}
