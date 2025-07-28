@@ -1,22 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
+import { AlertCircle, TrendingUp, TrendingDown } from 'lucide-react';
 import axios from 'axios';
 import { formatPrice } from '@/lib/utils';
 
-interface TradeLog {
+interface Position {
   id: string;
   timestamp: string;
   mode: string;
   side: string;
   pair: string;
-  size: string;
-  entryPrice: string;
-  leverage: string;
+  size: number;
+  entryPrice: number;
+  currentPrice: number;
+  leverage: number;
+  pnl: number;
+  pnlPercent: number;
+  status: 'open' | 'closed';
 }
 
 const DemoTrading: React.FC = () => {
@@ -25,16 +31,76 @@ const DemoTrading: React.FC = () => {
   const [side, setSide] = useState('BUY');
   const [amount, setAmount] = useState('');
   const [leverage, setLeverage] = useState('1');
-  const [tradeLogs, setTradeLogs] = useState<TradeLog[]>([]);
+  const [positions, setPositions] = useState<Position[]>([]);
   const [loading, setLoading] = useState(false);
+  const [totalPnL, setTotalPnL] = useState(0);
+  const [priceUpdateInterval, setPriceUpdateInterval] = useState<NodeJS.Timeout | null>(null);
+
+  // Update PnL for all open positions
+  const updatePositionsPnL = async () => {
+    const updatedPositions = await Promise.all(
+      positions.map(async (pos) => {
+        if (pos.status === 'closed') return pos;
+        
+        const currentPrice = await fetchPrice(pos.pair, pos.mode === 'perp');
+        if (!currentPrice) return pos;
+        
+        let pnl = 0;
+        let pnlPercent = 0;
+        
+        if (pos.side === 'BUY') {
+          pnl = (currentPrice - pos.entryPrice) * pos.size;
+          pnlPercent = ((currentPrice - pos.entryPrice) / pos.entryPrice) * 100;
+        } else {
+          pnl = (pos.entryPrice - currentPrice) * pos.size;
+          pnlPercent = ((pos.entryPrice - currentPrice) / pos.entryPrice) * 100;
+        }
+        
+        // Apply leverage for perps
+        if (pos.mode === 'perp') {
+          pnl *= pos.leverage;
+          pnlPercent *= pos.leverage;
+        }
+        
+        return {
+          ...pos,
+          currentPrice,
+          pnl,
+          pnlPercent
+        };
+      })
+    );
+    
+    setPositions(updatedPositions);
+    
+    // Calculate total PnL
+    const total = updatedPositions.reduce((sum, pos) => sum + pos.pnl, 0);
+    setTotalPnL(total);
+  };
+
+  // Start updating prices every 2 seconds when component mounts
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (positions.some(p => p.status === 'open')) {
+        updatePositionsPnL();
+      }
+    }, 2000);
+    
+    setPriceUpdateInterval(interval);
+    
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [positions]);
 
   const fetchPrice = async (pair: string, isPerp: boolean = false) => {
     try {
-      const endpoint = isPerp
-        ? `https://fapi.binance.com/fapi/v1/ticker/price?symbol=${pair}`
-        : `https://api.binance.com/api/v3/ticker/price?symbol=${pair}`;
-      
-      const response = await axios.get(endpoint);
+      const response = await axios.get('/api/binance/price', {
+        params: {
+          symbol: pair,
+          type: isPerp ? 'perp' : 'spot'
+        }
+      });
       return parseFloat(response.data.price);
     } catch (error) {
       console.error('Error fetching price:', error);
@@ -64,18 +130,22 @@ const DemoTrading: React.FC = () => {
       const leverageValue = parseInt(leverage) || 1;
       let positionSize = (parsedAmount * (mode === 'spot' ? 1 : leverageValue)) / price;
       
-      const newLog: TradeLog = {
+      const newPosition: Position = {
         id: Date.now().toString(),
         timestamp: new Date().toLocaleTimeString(),
         mode: mode.toUpperCase(),
         side,
         pair,
-        size: positionSize.toFixed(6),
-        entryPrice: formatPrice(price),
-        leverage: mode === 'perp' ? `${leverageValue}x` : '1x'
+        size: positionSize,
+        entryPrice: price,
+        currentPrice: price,
+        leverage: leverageValue,
+        pnl: 0,
+        pnlPercent: 0,
+        status: 'open'
       };
 
-      setTradeLogs([newLog, ...tradeLogs]);
+      setPositions([newPosition, ...positions]);
     } catch (error) {
       console.error('Error placing demo trade:', error);
       alert('Failed to execute demo trade');
@@ -173,46 +243,138 @@ const DemoTrading: React.FC = () => {
           >
             {loading ? 'Fetching Live Price...' : 'Execute Demo Trade'}
           </Button>
-
-          <div className="mt-6">
-            <h3 className="text-amber-200 font-bold mb-2">Trade Log:</h3>
-            <ScrollArea className="h-64 w-full rounded-md border border-amber-400/30 bg-amber-900/20 p-4">
-              {tradeLogs.length === 0 ? (
-                <p className="text-amber-600 text-center">No trades executed yet</p>
-              ) : (
-                <div className="space-y-2">
-                  {tradeLogs.map((log) => (
-                    <div key={log.id} className="text-amber-100 text-sm p-2 bg-amber-800/30 rounded">
-                      [{log.timestamp}] MODE: {log.mode} | {log.side} {log.pair} | 
-                      Size: {log.size} | Entry Price: {log.entryPrice} | 
-                      Leverage: {log.leverage}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </ScrollArea>
-          </div>
         </CardContent>
       </Card>
 
+      {/* Live PnL Display */}
+      <Card className="max-w-4xl mx-auto mt-8 bg-gradient-to-br from-gray-900/40 to-black/40 border-2 border-amber-400/70 shadow-2xl">
+        <CardHeader>
+          <div className="flex justify-between items-center">
+            <CardTitle className="text-2xl text-amber-200">Live Positions & PnL</CardTitle>
+            <div className="flex items-center gap-4">
+              <Badge className={`text-lg px-4 py-2 ${totalPnL >= 0 ? 'bg-green-600' : 'bg-red-600'}`}>
+                Total PnL: ${totalPnL.toFixed(2)}
+              </Badge>
+              <Button 
+                onClick={() => setPositions(positions.map(p => ({ ...p, status: 'closed' })))}
+                variant="outline"
+                className="text-red-400 border-red-400 hover:bg-red-400/20"
+              >
+                Close All
+              </Button>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <ScrollArea className="h-96 w-full">
+            {positions.length === 0 ? (
+              <div className="text-center py-12">
+                <AlertCircle className="h-12 w-12 text-amber-600 mx-auto mb-4" />
+                <p className="text-amber-600 text-lg">No positions yet. Execute a demo trade to start!</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {positions.map((position) => (
+                  <div 
+                    key={position.id} 
+                    className={`p-4 rounded-lg border ${
+                      position.status === 'open' 
+                        ? 'bg-amber-900/30 border-amber-400/50' 
+                        : 'bg-gray-800/30 border-gray-600/50 opacity-60'
+                    }`}
+                  >
+                    <div className="flex justify-between items-start">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-3">
+                          <Badge className={position.side === 'BUY' ? 'bg-green-600' : 'bg-red-600'}>
+                            {position.side}
+                          </Badge>
+                          <span className="text-amber-100 font-bold">{position.pair}</span>
+                          <Badge variant="outline" className="text-amber-300">
+                            {position.mode} {position.leverage}x
+                          </Badge>
+                          {position.status === 'closed' && (
+                            <Badge variant="outline" className="text-gray-400">
+                              CLOSED
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="text-sm text-amber-200 space-x-4">
+                          <span>Size: {position.size.toFixed(6)}</span>
+                          <span>Entry: ${position.entryPrice.toFixed(2)}</span>
+                          {position.status === 'open' && (
+                            <span className="text-blue-300">Current: ${position.currentPrice.toFixed(2)}</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="text-right space-y-1">
+                        <div className={`text-2xl font-bold flex items-center gap-2 ${
+                          position.pnl >= 0 ? 'text-green-400' : 'text-red-400'
+                        }`}>
+                          {position.pnl >= 0 ? <TrendingUp className="h-5 w-5" /> : <TrendingDown className="h-5 w-5" />}
+                          ${Math.abs(position.pnl).toFixed(2)}
+                        </div>
+                        <div className={`text-sm ${
+                          position.pnlPercent >= 0 ? 'text-green-300' : 'text-red-300'
+                        }`}>
+                          {position.pnlPercent >= 0 ? '+' : ''}{position.pnlPercent.toFixed(2)}%
+                        </div>
+                        {position.status === 'open' && (
+                          <Button
+                            onClick={() => {
+                              setPositions(positions.map(p => 
+                                p.id === position.id ? { ...p, status: 'closed' } : p
+                              ));
+                            }}
+                            size="sm"
+                            variant="outline"
+                            className="text-amber-400 border-amber-400 hover:bg-amber-400/20"
+                          >
+                            Close
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </ScrollArea>
+        </CardContent>
+      </Card>
+
+      {/* Features Card */}
       <div className="mt-8 max-w-2xl mx-auto">
         <Card className="bg-amber-900/20 border-amber-400/50">
           <CardHeader>
-            <CardTitle className="text-xl text-amber-200">100% Accurate Live Pricing</CardTitle>
+            <CardTitle className="text-xl text-amber-200">🎯 100% Live Demo Features</CardTitle>
           </CardHeader>
           <CardContent className="text-amber-100">
-            <p className="mb-4">
-              This demo uses real-time price data directly from Binance APIs:
-            </p>
-            <ul className="list-disc list-inside space-y-2">
-              <li>Spot prices from Binance Spot API</li>
-              <li>Perpetual futures prices from Binance Futures API</li>
-              <li>Instant price updates on every trade execution</li>
-              <li>Accurate position size calculations based on live market data</li>
-            </ul>
-            <p className="mt-4 text-amber-300">
-              Try it now with different pairs and see real market prices in action!
-            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <h4 className="font-bold text-amber-300">Real-Time Data</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm">
+                  <li>Live Binance spot prices</li>
+                  <li>Live Binance futures prices</li>
+                  <li>Updates every 2 seconds</li>
+                  <li>Actual market spreads</li>
+                </ul>
+              </div>
+              <div className="space-y-2">
+                <h4 className="font-bold text-amber-300">PnL Tracking</h4>
+                <ul className="list-disc list-inside space-y-1 text-sm">
+                  <li>Live profit/loss calculation</li>
+                  <li>Leverage multiplier effects</li>
+                  <li>Per-position tracking</li>
+                  <li>Total portfolio PnL</li>
+                </ul>
+              </div>
+            </div>
+            <div className="mt-4 p-3 bg-blue-900/30 border border-blue-400/50 rounded">
+              <p className="text-blue-200 text-sm">
+                💡 <strong>Guest Mode:</strong> All positions reset when you refresh the page. Perfect for risk-free practice!
+              </p>
+            </div>
           </CardContent>
         </Card>
       </div>

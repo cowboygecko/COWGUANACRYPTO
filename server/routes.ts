@@ -450,6 +450,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Binance price proxy endpoint to avoid CORS
+  apiRouter.get("/binance/price", async (req: Request, res: Response) => {
+    try {
+      const { symbol, type } = req.query;
+      
+      if (!symbol || typeof symbol !== 'string') {
+        return res.status(400).json({ message: "Symbol is required" });
+      }
+      
+      const endpoint = type === 'perp'
+        ? `https://fapi.binance.com/fapi/v1/ticker/price?symbol=${symbol}`
+        : `https://api.binance.com/api/v3/ticker/price?symbol=${symbol}`;
+      
+      const response = await fetch(endpoint);
+      const data = await response.json();
+      
+      res.json(data);
+    } catch (error) {
+      console.error("Error fetching Binance price:", error);
+      res.status(500).json({ message: "Failed to fetch price from Binance" });
+    }
+  });
+
   // Register API routes with prefix
   app.use("/api", apiRouter);
 
