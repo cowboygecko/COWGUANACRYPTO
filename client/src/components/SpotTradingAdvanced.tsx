@@ -35,17 +35,17 @@ const SpotTradingAdvanced: React.FC = () => {
   ];
 
   return (
-    <Card className="bg-gradient-to-br from-teal-900/40 to-cyan-900/40 border-2 border-teal-400/70 shadow-2xl shadow-teal-500/30">
+    <Card className="bg-gradient-to-br from-amber-900/40 via-orange-900/40 to-red-900/40 border-3 border-amber-500/70 shadow-2xl shadow-amber-500/30">
       <CardHeader>
         <div className="text-center">
-          <Badge className="bg-teal-600 text-white px-4 py-2 text-lg font-bold mb-4">
-            🏪 ADVANCED SPOT EXCHANGE 🏪
+          <Badge className="bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 text-white px-6 py-3 text-xl font-bold mb-4 animate-pulse">
+            🏪 ADVANCED FRONTIER EXCHANGE 🏪
           </Badge>
-          <CardTitle className="text-3xl font-bold text-teal-200 mb-2">
-            Professional Spot Trading Terminal
+          <CardTitle className="text-4xl font-bold text-amber-200 mb-2 font-western">
+            Professional Cowboy Trading Terminal
           </CardTitle>
-          <p className="text-teal-100">
-            Trade 500+ spot pairs with advanced order types and analytics
+          <p className="text-amber-100 text-lg">
+            Trade 500+ pairs at the biggest saloon in the digital frontier
           </p>
         </div>
       </CardHeader>
@@ -56,10 +56,10 @@ const SpotTradingAdvanced: React.FC = () => {
           {marketStats.map((stat, index) => (
             <div
               key={index}
-              className="bg-teal-800/30 border border-teal-400/50 rounded-lg p-4 text-center"
+              className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4 text-center transform hover:scale-105 transition-all"
             >
-              <div className="text-teal-200 text-2xl font-bold">{stat.value}</div>
-              <div className="text-teal-300 text-sm mb-1">{stat.label}</div>
+              <div className="text-amber-100 text-2xl font-bold font-western">{stat.value}</div>
+              <div className="text-amber-300 text-sm mb-1">{stat.label}</div>
               <div className={`text-xs font-bold ${stat.change.startsWith('+') ? 'text-green-400' : stat.change === '0%' ? 'text-gray-400' : 'text-red-400'}`}>
                 {stat.change}
               </div>
@@ -69,11 +69,13 @@ const SpotTradingAdvanced: React.FC = () => {
 
         {/* Trading Pairs Selection */}
         <div>
-          <h3 className="text-teal-200 font-bold text-xl mb-4">Trading Pairs</h3>
+          <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
+            <span className="text-2xl">🎯</span> Frontier Trading Pairs
+          </h3>
           <Tabs defaultValue="USDT Markets" className="w-full">
-            <TabsList className="grid grid-cols-3 w-full mb-4">
+            <TabsList className="grid grid-cols-3 w-full mb-4 bg-amber-900/50">
               {tradingPairs.map((category) => (
-                <TabsTrigger key={category.category} value={category.category}>
+                <TabsTrigger key={category.category} value={category.category} className="font-western">
                   {category.category}
                 </TabsTrigger>
               ))}
@@ -86,7 +88,7 @@ const SpotTradingAdvanced: React.FC = () => {
                       key={pair}
                       variant={selectedPair === pair ? "default" : "outline"}
                       onClick={() => setSelectedPair(pair)}
-                      className="bg-teal-700/50 hover:bg-teal-600/50 border-teal-400/50"
+                      className="bg-amber-700/50 hover:bg-amber-600/50 border-amber-400/50 text-amber-100"
                     >
                       {pair}
                     </Button>
@@ -99,16 +101,18 @@ const SpotTradingAdvanced: React.FC = () => {
 
         {/* Advanced Order Types */}
         <div>
-          <h3 className="text-teal-200 font-bold text-xl mb-4">Advanced Order Types</h3>
+          <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
+            <span className="text-2xl">⚡</span> Advanced Cowboy Orders
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {advancedOrderTypes.map((order, index) => (
               <div
                 key={index}
-                className="bg-teal-800/30 border border-teal-400/50 rounded-lg p-4 hover:bg-teal-700/30 transition-all cursor-pointer"
+                className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4 hover:bg-amber-700/30 transition-all cursor-pointer transform hover:scale-105"
               >
                 <div className="text-3xl mb-2 text-center">{order.icon}</div>
-                <h4 className="text-teal-200 font-bold mb-1">{order.name}</h4>
-                <p className="text-teal-300 text-sm">{order.description}</p>
+                <h4 className="text-amber-200 font-bold mb-1 font-western">{order.name}</h4>
+                <p className="text-amber-300 text-sm">{order.description}</p>
               </div>
             ))}
           </div>
@@ -116,11 +120,13 @@ const SpotTradingAdvanced: React.FC = () => {
 
         {/* Open Orders */}
         <div>
-          <h3 className="text-teal-200 font-bold text-xl mb-4">Open Spot Orders</h3>
-          <div className="overflow-x-auto">
+          <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2 font-western">
+            <span className="text-2xl">📋</span> Open Frontier Orders
+          </h3>
+          <div className="overflow-x-auto bg-amber-900/20 rounded-lg p-2">
             <table className="w-full">
               <thead>
-                <tr className="text-teal-300 text-sm">
+                <tr className="text-amber-300 text-sm font-western">
                   <th className="text-left p-2">Pair</th>
                   <th className="text-left p-2">Side</th>
                   <th className="text-left p-2">Type</th>
@@ -133,30 +139,30 @@ const SpotTradingAdvanced: React.FC = () => {
               </thead>
               <tbody>
                 {spotOrders.map((order) => (
-                  <tr key={order.id} className="border-t border-teal-400/20">
-                    <td className="p-2 text-white">{order.pair}</td>
+                  <tr key={order.id} className="border-t border-amber-400/20">
+                    <td className="p-2 text-amber-100">{order.pair}</td>
                     <td className="p-2">
-                      <Badge className={order.side === 'BUY' ? 'bg-green-600' : 'bg-red-600'}>
+                      <Badge className={order.side === 'BUY' ? 'bg-gradient-to-r from-green-600 to-emerald-600' : 'bg-gradient-to-r from-red-600 to-orange-600'}>
                         {order.side}
                       </Badge>
                     </td>
-                    <td className="p-2 text-teal-200">{order.type}</td>
-                    <td className="p-2 text-white">${order.price}</td>
-                    <td className="p-2 text-white">{order.amount}</td>
+                    <td className="p-2 text-amber-200">{order.type}</td>
+                    <td className="p-2 text-amber-100 font-western">${order.price}</td>
+                    <td className="p-2 text-amber-100">{order.amount}</td>
                     <td className="p-2">
                       <div className="flex items-center gap-2">
-                        <Progress value={parseInt(order.filled)} className="w-16 h-2" />
-                        <span className="text-teal-300 text-sm">{order.filled}</span>
+                        <Progress value={parseInt(order.filled)} className="w-16 h-2 bg-amber-900" />
+                        <span className="text-amber-300 text-sm">{order.filled}</span>
                       </div>
                     </td>
                     <td className="p-2">
-                      <Badge variant={order.status === 'FILLED' ? 'default' : 'outline'}>
+                      <Badge variant={order.status === 'FILLED' ? 'default' : 'outline'} className="border-amber-400">
                         {order.status}
                       </Badge>
                     </td>
                     <td className="p-2">
                       {order.status === 'OPEN' && (
-                        <Button size="sm" variant="destructive" className="text-xs">
+                        <Button size="sm" variant="destructive" className="text-xs bg-red-700 hover:bg-red-600">
                           Cancel
                         </Button>
                       )}
@@ -169,25 +175,25 @@ const SpotTradingAdvanced: React.FC = () => {
         </div>
 
         {/* Spot Trading Benefits */}
-        <div className="bg-gradient-to-r from-teal-600/20 to-cyan-600/20 border border-teal-400/50 rounded-xl p-6">
-          <h3 className="text-teal-200 font-bold text-xl mb-4 text-center">
-            💎 Why Choose Our Spot Exchange?
+        <div className="bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-red-600/20 border-2 border-amber-400/50 rounded-xl p-6">
+          <h3 className="text-amber-200 font-bold text-xl mb-4 text-center font-western">
+            💎 Why Trade at the Cowguana Exchange? 💎
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="text-center">
-              <div className="text-teal-400 text-3xl font-bold">500+</div>
-              <div className="text-teal-300">Trading Pairs</div>
-              <div className="text-teal-200 text-sm mt-1">Most diverse selection</div>
+              <div className="text-amber-400 text-3xl font-bold font-western">500+</div>
+              <div className="text-amber-300 font-western">Trading Pairs</div>
+              <div className="text-amber-200 text-sm mt-1">Biggest selection in the West</div>
             </div>
             <div className="text-center">
-              <div className="text-teal-400 text-3xl font-bold">0.075%</div>
-              <div className="text-teal-300">Maker Fee</div>
-              <div className="text-teal-200 text-sm mt-1">Industry lowest fees</div>
+              <div className="text-amber-400 text-3xl font-bold font-western">0.075%</div>
+              <div className="text-amber-300 font-western">Maker Fee</div>
+              <div className="text-amber-200 text-sm mt-1">Fairest rates this side of Texas</div>
             </div>
             <div className="text-center">
-              <div className="text-teal-400 text-3xl font-bold">$50M+</div>
-              <div className="text-teal-300">Daily Volume</div>
-              <div className="text-teal-200 text-sm mt-1">Deep liquidity pools</div>
+              <div className="text-amber-400 text-3xl font-bold font-western">$50M+</div>
+              <div className="text-amber-300 font-western">Daily Volume</div>
+              <div className="text-amber-200 text-sm mt-1">Deep as the Grand Canyon</div>
             </div>
           </div>
         </div>

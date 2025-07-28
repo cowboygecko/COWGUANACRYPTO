@@ -44,17 +44,17 @@ const SpotTrading: React.FC = () => {
   ];
 
   return (
-    <Card className="bg-gradient-to-br from-blue-900/40 to-indigo-900/40 border-2 border-blue-400/70 shadow-2xl shadow-blue-500/30">
+    <Card className="bg-gradient-to-br from-amber-900/40 via-orange-900/40 to-red-900/40 border-2 border-amber-400/70 shadow-2xl shadow-amber-500/30">
       <CardHeader>
         <div className="text-center">
-          <Badge className="bg-blue-600 text-white px-4 py-2 text-lg font-bold mb-4">
-            💱 SPOT TRADING 💱
+          <Badge className="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-6 py-3 text-xl font-bold mb-4 animate-pulse">
+            🤠 WILD WEST SPOT TRADIN' 🐎
           </Badge>
-          <CardTitle className="text-3xl font-bold text-blue-200 mb-2">
-            Buy & Sell Crypto Instantly
+          <CardTitle className="text-4xl font-bold text-amber-200 mb-2 font-western">
+            Swap Yer Digital Gold Instantly
           </CardTitle>
-          <p className="text-blue-100">
-            Trade cryptocurrencies with zero leverage at market or limit prices
+          <p className="text-amber-100 text-lg">
+            Trade crypto like tradin' cattle at the frontier market - no leverage needed, partner!
           </p>
         </div>
       </CardHeader>
@@ -62,19 +62,21 @@ const SpotTrading: React.FC = () => {
       <CardContent className="space-y-6">
         {/* Trading Pairs */}
         <div>
-          <h3 className="text-blue-200 font-bold text-xl mb-4">Popular Spot Pairs</h3>
+          <h3 className="text-amber-200 font-bold text-xl mb-4 flex items-center gap-2">
+            <span className="text-2xl">🏇</span> Hot Tradin' Pairs at the Saloon
+          </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {spotPairs.map((pair, index) => (
               <div
                 key={index}
-                className="bg-blue-800/30 border border-blue-400/50 rounded-lg p-4 hover:bg-blue-700/30 transition-all cursor-pointer"
+                className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4 hover:bg-amber-700/30 transition-all cursor-pointer transform hover:scale-105"
               >
                 <div className="text-white font-bold">{pair.pair}</div>
-                <div className="text-blue-200 text-lg">{pair.price}</div>
+                <div className="text-amber-200 text-lg font-western">{pair.price}</div>
                 <div className={`text-sm font-bold ${pair.change.startsWith('+') ? 'text-green-400' : 'text-red-400'}`}>
                   {pair.change}
                 </div>
-                <div className="text-blue-300 text-xs">Vol: {pair.volume}</div>
+                <div className="text-amber-300 text-xs">Vol: {pair.volume}</div>
               </div>
             ))}
           </div>
@@ -83,12 +85,14 @@ const SpotTrading: React.FC = () => {
         {/* Main Trading Interface */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Order Book */}
-          <div className="bg-blue-800/30 border border-blue-400/50 rounded-lg p-4">
-            <h3 className="text-blue-200 font-bold text-lg mb-4">Order Book</h3>
+          <div className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4">
+            <h3 className="text-amber-200 font-bold text-lg mb-4 flex items-center gap-2">
+              <span className="text-xl">📜</span> Frontier Order Ledger
+            </h3>
             
             {/* Asks */}
             <div className="space-y-1 mb-4">
-              <div className="grid grid-cols-3 text-xs text-blue-300 mb-2">
+              <div className="grid grid-cols-3 text-xs text-amber-300 mb-2 font-western">
                 <span>Price</span>
                 <span className="text-center">Amount</span>
                 <span className="text-right">Total</span>
@@ -103,9 +107,9 @@ const SpotTrading: React.FC = () => {
             </div>
 
             {/* Current Price */}
-            <div className="border-y border-blue-400/50 py-2 mb-4">
+            <div className="border-y-2 border-amber-400/50 py-2 mb-4 bg-gradient-to-r from-amber-900/20 to-orange-900/20">
               <div className="text-center">
-                <div className="text-2xl font-bold text-white">63,245</div>
+                <div className="text-3xl font-bold text-amber-100 font-western">$63,245</div>
                 <div className="text-green-400 text-sm">+$1,452 (+2.3%)</div>
               </div>
             </div>
@@ -123,30 +127,30 @@ const SpotTrading: React.FC = () => {
           </div>
 
           {/* Trading Form */}
-          <div className="bg-blue-800/30 border border-blue-400/50 rounded-lg p-4">
+          <div className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4">
             <Tabs defaultValue="buy" className="w-full">
-              <TabsList className="grid w-full grid-cols-2 mb-4">
-                <TabsTrigger value="buy" className="data-[state=active]:bg-green-600">Buy</TabsTrigger>
-                <TabsTrigger value="sell" className="data-[state=active]:bg-red-600">Sell</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-2 mb-4 bg-amber-900/50">
+                <TabsTrigger value="buy" className="data-[state=active]:bg-green-600 font-western">🤠 Buy</TabsTrigger>
+                <TabsTrigger value="sell" className="data-[state=active]:bg-red-600 font-western">💰 Sell</TabsTrigger>
               </TabsList>
 
               <TabsContent value="buy" className="space-y-4">
                 <div>
-                  <Label className="text-blue-200">Order Type</Label>
+                  <Label className="text-amber-200 font-western">Order Type</Label>
                   <div className="grid grid-cols-2 gap-2 mt-2">
                     <Button
                       variant={orderType === 'market' ? 'default' : 'outline'}
                       onClick={() => setOrderType('market')}
-                      className="bg-blue-600 hover:bg-blue-500"
+                      className="bg-amber-700 hover:bg-amber-600 border-amber-400"
                     >
-                      Market
+                      🏃 Market
                     </Button>
                     <Button
                       variant={orderType === 'limit' ? 'default' : 'outline'}
                       onClick={() => setOrderType('limit')}
-                      className="bg-blue-600 hover:bg-blue-500"
+                      className="bg-amber-700 hover:bg-amber-600 border-amber-400"
                     >
-                      Limit
+                      🎯 Limit
                     </Button>
                   </div>
                 </div>
@@ -154,104 +158,106 @@ const SpotTrading: React.FC = () => {
                 {orderType === 'limit' && (
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <Label className="text-blue-200">Limit Price</Label>
-                      <HelpTooltip content="The maximum price you're willing to pay" />
+                      <Label className="text-amber-200 font-western">Limit Price</Label>
+                      <HelpTooltip content="The maximum price you're willing to pay, partner" />
                     </div>
                     <Input
                       type="number"
                       value={limitPrice}
                       onChange={(e) => setLimitPrice(e.target.value)}
                       placeholder="Enter price"
-                      className="bg-gray-800 border-gray-600 text-white"
+                      className="bg-amber-900/50 border-amber-600 text-white placeholder-amber-400/50"
                     />
                   </div>
                 )}
 
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Label className="text-blue-200">Amount (BTC)</Label>
-                    <HelpTooltip content="How much BTC you want to buy" />
+                    <Label className="text-amber-200 font-western">Amount (BTC)</Label>
+                    <HelpTooltip content="How much digital gold you want to rustle up" />
                   </div>
                   <Input
                     type="number"
                     value={buyAmount}
                     onChange={(e) => setBuyAmount(e.target.value)}
                     placeholder="0.00"
-                    className="bg-gray-800 border-gray-600 text-white"
+                    className="bg-amber-900/50 border-amber-600 text-white placeholder-amber-400/50"
                   />
                   <div className="flex justify-between mt-2 text-xs">
-                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.01')}>25%</Button>
-                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.05')}>50%</Button>
-                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.1')}>75%</Button>
-                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.2')}>100%</Button>
+                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.01')} className="text-amber-300 hover:text-amber-100">25%</Button>
+                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.05')} className="text-amber-300 hover:text-amber-100">50%</Button>
+                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.1')} className="text-amber-300 hover:text-amber-100">75%</Button>
+                    <Button variant="ghost" size="sm" onClick={() => setBuyAmount('0.2')} className="text-amber-300 hover:text-amber-100">100%</Button>
                   </div>
                 </div>
 
-                <div className="bg-gray-800/50 rounded p-3 space-y-2 text-sm">
+                <div className="bg-amber-900/30 border border-amber-400/30 rounded p-3 space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Total (USDT)</span>
-                    <span className="text-white font-bold">
-                      {buyAmount ? (parseFloat(buyAmount) * 63245).toFixed(2) : '0.00'}
+                    <span className="text-amber-400">Total (USDT)</span>
+                    <span className="text-amber-100 font-bold font-western">
+                      ${buyAmount ? (parseFloat(buyAmount) * 63245).toFixed(2) : '0.00'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Fee (0.1%)</span>
-                    <span className="text-white">
-                      {buyAmount ? (parseFloat(buyAmount) * 63245 * 0.001).toFixed(2) : '0.00'}
+                    <span className="text-amber-400">Saloon Fee (0.1%)</span>
+                    <span className="text-amber-100">
+                      ${buyAmount ? (parseFloat(buyAmount) * 63245 * 0.001).toFixed(2) : '0.00'}
                     </span>
                   </div>
                 </div>
 
-                <Button className="w-full bg-green-600 hover:bg-green-500 text-white font-bold">
-                  Buy BTC
+                <Button className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold text-lg font-western">
+                  🤠 Buy BTC - Yeehaw!
                 </Button>
               </TabsContent>
 
               <TabsContent value="sell" className="space-y-4">
                 {/* Similar structure for sell tab */}
                 <div>
-                  <Label className="text-blue-200">Order Type</Label>
+                  <Label className="text-amber-200 font-western">Order Type</Label>
                   <div className="grid grid-cols-2 gap-2 mt-2">
                     <Button
                       variant={orderType === 'market' ? 'default' : 'outline'}
                       onClick={() => setOrderType('market')}
-                      className="bg-blue-600 hover:bg-blue-500"
+                      className="bg-amber-700 hover:bg-amber-600 border-amber-400"
                     >
-                      Market
+                      🏃 Market
                     </Button>
                     <Button
                       variant={orderType === 'limit' ? 'default' : 'outline'}
                       onClick={() => setOrderType('limit')}
-                      className="bg-blue-600 hover:bg-blue-500"
+                      className="bg-amber-700 hover:bg-amber-600 border-amber-400"
                     >
-                      Limit
+                      🎯 Limit
                     </Button>
                   </div>
                 </div>
 
                 <div>
-                  <Label className="text-blue-200">Amount (BTC)</Label>
+                  <Label className="text-amber-200 font-western">Amount (BTC)</Label>
                   <Input
                     type="number"
                     value={sellAmount}
                     onChange={(e) => setSellAmount(e.target.value)}
                     placeholder="0.00"
-                    className="bg-gray-800 border-gray-600 text-white"
+                    className="bg-amber-900/50 border-amber-600 text-white placeholder-amber-400/50"
                   />
                 </div>
 
-                <Button className="w-full bg-red-600 hover:bg-red-500 text-white font-bold">
-                  Sell BTC
+                <Button className="w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 text-white font-bold text-lg font-western">
+                  💰 Sell BTC - Cash Out!
                 </Button>
               </TabsContent>
             </Tabs>
           </div>
 
           {/* Recent Trades */}
-          <div className="bg-blue-800/30 border border-blue-400/50 rounded-lg p-4">
-            <h3 className="text-blue-200 font-bold text-lg mb-4">Recent Trades</h3>
+          <div className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4">
+            <h3 className="text-amber-200 font-bold text-lg mb-4 flex items-center gap-2">
+              <span className="text-xl">🎰</span> Recent Frontier Trades
+            </h3>
             <div className="space-y-1">
-              <div className="grid grid-cols-3 text-xs text-blue-300 mb-2">
+              <div className="grid grid-cols-3 text-xs text-amber-300 mb-2 font-western">
                 <span>Time</span>
                 <span className="text-center">Price</span>
                 <span className="text-right">Amount</span>
@@ -270,30 +276,30 @@ const SpotTrading: React.FC = () => {
         </div>
 
         {/* Spot Trading Features */}
-        <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-400/50 rounded-xl p-6">
-          <h3 className="text-blue-200 font-bold text-xl mb-4 text-center">
-            🌟 Spot Trading Advantages
+        <div className="bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-red-600/20 border-2 border-amber-400/50 rounded-xl p-6">
+          <h3 className="text-amber-200 font-bold text-xl mb-4 text-center font-western">
+            🌵 Wild West Spot Tradin' Benefits 🌵
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
             <div>
-              <div className="text-2xl mb-2">⚡</div>
-              <div className="text-blue-200 font-bold">Instant Execution</div>
-              <div className="text-blue-300 text-sm">Market orders filled immediately</div>
+              <div className="text-3xl mb-2">⚡</div>
+              <div className="text-amber-200 font-bold font-western">Quick Draw</div>
+              <div className="text-amber-300 text-sm">Faster than a gunslinger's draw</div>
             </div>
             <div>
-              <div className="text-2xl mb-2">💰</div>
-              <div className="text-blue-200 font-bold">Low Fees</div>
-              <div className="text-blue-300 text-sm">0.1% trading fee only</div>
+              <div className="text-3xl mb-2">💰</div>
+              <div className="text-amber-200 font-bold font-western">Honest Fees</div>
+              <div className="text-amber-300 text-sm">Just 0.1% - no highway robbery!</div>
             </div>
             <div>
-              <div className="text-2xl mb-2">🛡️</div>
-              <div className="text-blue-200 font-bold">No Liquidation</div>
-              <div className="text-blue-300 text-sm">Own your assets directly</div>
+              <div className="text-3xl mb-2">🛡️</div>
+              <div className="text-amber-200 font-bold font-western">Safe as a Bank</div>
+              <div className="text-amber-300 text-sm">No leverage, no liquidation</div>
             </div>
             <div>
-              <div className="text-2xl mb-2">🔄</div>
-              <div className="text-blue-200 font-bold">24/7 Trading</div>
-              <div className="text-blue-300 text-sm">Trade anytime, anywhere</div>
+              <div className="text-3xl mb-2">🌙</div>
+              <div className="text-amber-200 font-bold font-western">Never Closes</div>
+              <div className="text-amber-300 text-sm">Trade under the stars, partner</div>
             </div>
           </div>
         </div>

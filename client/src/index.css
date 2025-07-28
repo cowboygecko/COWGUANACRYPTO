@@ -1,5 +1,7 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
 
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Bebas+Neue&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -147,6 +149,15 @@ button {
 
 .animate-horseshoe {
   animation: horseshoe-bounce 2s ease-in-out infinite;
+}
+
+/* Western Fonts */
+.font-western {
+  font-family: 'Rye', cursive;
+}
+
+.font-bebas {
+  font-family: 'Bebas Neue', cursive;
 }
 
 @keyframes fall {
