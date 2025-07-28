@@ -1,5 +1,6 @@
 import React from 'react';
 import ChessGame from '@/components/ChessGame';
+import BreadcrumbNavigation from '@/components/BreadcrumbNavigation';
 import LiveCountdownTimer from '@/components/LiveCountdownTimer';
 import NFTAnnouncement from '@/components/NFTAnnouncement';
 
@@ -15,6 +16,12 @@ const Chess: React.FC = () => {
       </div>
 
       <div className="relative z-10 p-4">
+        <BreadcrumbNavigation 
+          items={[
+            { label: "Chess Challenge", icon: <span>♟️</span> }
+          ]} 
+        />
+        
         {/* Live Countdown Timer */}
         <div className="mb-6">
           <LiveCountdownTimer />

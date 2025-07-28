@@ -3,6 +3,7 @@ import Header from './Header';
 import Sidebar from './Sidebar';
 import Footer from './Footer';
 import { useMobile } from '@/hooks/use-mobile';
+import FloatingHelpButton from '@/components/FloatingHelpButton';
 
 interface CowguanaLayoutProps {
   children: ReactNode;
@@ -31,6 +32,7 @@ const CowguanaLayout: React.FC<CowguanaLayoutProps> = ({ children }) => {
       </div>
       
       <Footer />
+      <FloatingHelpButton />
     </div>
   );
 };

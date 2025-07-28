@@ -16,6 +16,11 @@ import MovieTrailerTimer from '@/components/MovieTrailerTimer';
 import LiveCountdownTimer from '@/components/LiveCountdownTimer';
 import NFTAnnouncement from '@/components/NFTAnnouncement';
 import SecurityFeatures from '@/components/SecurityFeatures';
+import QuickStartGuide from '@/components/QuickStartGuide';
+import UserFriendlyFeatures from '@/components/UserFriendlyFeatures';
+import FloatingHelpButton from '@/components/FloatingHelpButton';
+import StatusIndicators from '@/components/StatusIndicators';
+import BreadcrumbNavigation from '@/components/BreadcrumbNavigation';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -58,6 +63,16 @@ const Trading: React.FC = () => {
       
       {/* Main Content */}
       <div className="relative z-10">
+      
+      {/* Status Indicators */}
+      <StatusIndicators />
+      
+      {/* Breadcrumb Navigation */}
+      <BreadcrumbNavigation 
+        items={[
+          { label: "Trading", icon: <span>📊</span> }
+        ]} 
+      />
       {/* Vibrant Hero Section with Live Countdown */}
       <section className="bg-gradient-to-r from-amber-500/40 via-orange-400/40 to-red-500/40 p-8 mb-8 rounded-2xl border-2 border-amber-400/60 shadow-2xl shadow-amber-500/20 backdrop-blur-sm relative overflow-hidden">
         {/* Hero Background Animation */}
@@ -87,6 +102,9 @@ const Trading: React.FC = () => {
         <LiveCountdownTimer />
         <div className="mt-6">
           <NFTAnnouncement />
+        </div>
+        <div className="mt-6">
+          <QuickStartGuide />
         </div>
       </section>
 
@@ -530,6 +548,11 @@ const Trading: React.FC = () => {
         </div>
       </section>
 
+      {/* User-Friendly Features Section */}
+      <section className="py-8 mb-8">
+        <UserFriendlyFeatures />
+      </section>
+
       {/* Security Features Section */}
       <section className="py-8 mb-8">
         <SecurityFeatures />
@@ -549,6 +572,9 @@ const Trading: React.FC = () => {
           <SaloonChat />
         </div>
       </section>
+      
+      {/* Floating Help Button */}
+      <FloatingHelpButton />
       </div>
     </div>
   );

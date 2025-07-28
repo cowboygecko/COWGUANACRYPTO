@@ -7,6 +7,7 @@ import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+import HelpTooltip from '@/components/HelpTooltip';
 
 interface ImprovedTradingPanelProps {
   selectedToken?: {
@@ -180,7 +181,10 @@ const ImprovedTradingPanel: React.FC<ImprovedTradingPanelProps> = ({ selectedTok
       {/* Order Amount */}
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label className="text-gray-300">Order Amount (USD)</Label>
+          <div className="flex items-center gap-2">
+            <Label className="text-gray-300">Order Amount (USD)</Label>
+            <HelpTooltip content="Enter the amount you want to trade. This will be multiplied by your leverage." />
+          </div>
           <Input
             type="number"
             value={amount}
@@ -206,7 +210,10 @@ const ImprovedTradingPanel: React.FC<ImprovedTradingPanelProps> = ({ selectedTok
         {/* Leverage Slider */}
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <Label className="text-gray-300">Leverage</Label>
+            <div className="flex items-center gap-2">
+              <Label className="text-gray-300">Leverage</Label>
+              <HelpTooltip content="Leverage multiplies your position size. Higher leverage = higher risk and rewards. Start with 5-10x if you're new." />
+            </div>
             <div className={`text-xl font-bold ${getLeverageColor(leverageValue)}`}>
               {getLeverageLabel(leverageValue)}
             </div>
