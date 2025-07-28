@@ -14,7 +14,7 @@ const Footer: React.FC = () => {
           
           <div className="flex space-x-6 mb-4 md:mb-0">
             <a href="https://x.com/cowboygecko" target="_blank" rel="noopener noreferrer" className="text-neutral hover:text-secondary transition-colors flex items-center gap-2" title="Follow @cowboygecko on X">
-              <i className="fab fa-twitter"></i>
+              <i className="fab fa-x-twitter"></i>
               <span className="text-sm">@cowboygecko</span>
             </a>
             <a href="https://discord.gg/zJ7caaP5" target="_blank" rel="noopener noreferrer" className="text-neutral hover:text-secondary transition-colors flex items-center gap-2" title="Join our Discord">

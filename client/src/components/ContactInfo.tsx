@@ -38,7 +38,7 @@ const ContactInfo: React.FC = () => {
           {/* X/Twitter Contact */}
           <div className="bg-blue-500/20 border border-blue-400/50 rounded-xl p-4 hover:bg-blue-500/30 transition-all duration-300">
             <div className="flex items-center gap-3 mb-3">
-              <i className="fab fa-twitter text-2xl text-blue-300"></i>
+              <i className="fab fa-x-twitter text-2xl text-blue-300"></i>
               <h3 className="text-xl font-bold text-blue-200">X (Twitter) Support</h3>
             </div>
             <p className="text-blue-100 mb-4">

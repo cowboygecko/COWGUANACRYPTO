@@ -270,5 +270,5 @@ async function setupRealPriceUpdates(wss: WebSocketServer) {
     } catch (error) {
       log(`Error updating prices: ${error}`, "websocket");
     }
-  }, 10000); // Every 10 seconds for more accurate real-time prices
+  }, 30000); // Every 30 seconds to respect API rate limits
 }
