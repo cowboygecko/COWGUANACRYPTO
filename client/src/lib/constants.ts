@@ -45,7 +45,7 @@ export const NAV_ITEMS = [
   { name: "Leaderboard", icon: "trophy", path: "/leaderboard" },
   { name: "Rewards", icon: "gift", path: "/rewards" },
   { name: "Saloon Chat", icon: "comments", path: "/chat" },
-  { name: "Enhanced Login", icon: "user-plus", path: "/wallet-enhanced" },
+  { name: "Support 🤠", icon: "headset", path: "/contact" },
   { name: "Movie 🎬", icon: "film", path: "/movie" }
 ];
 
