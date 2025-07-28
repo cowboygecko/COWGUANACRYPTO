@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cowguana Demo: Spot & Perps Trading</title>
+  <style>
+    body {
+      background: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    .panel {
+      background: #1e1e1e;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 400px;
+      border-radius: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      background: #2196f3;
+      color: white;
+      cursor: pointer;
+    }
+    .log {
+      text-align: left;
+      margin-top: 20px;
+      background: #222;
+      padding: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🤠 Cowguana Spot & Perps Demo</h1>
+
+  <div class="panel">
+    <h2>Swap Mode:</h2>
+    <select id="mode">
+      <option value="spot">Spot (no leverage)</option>
+      <option value="perp">Perpetual Futures</option>
+    </select>
+
+    <label for="pair">Pair:</label>
+    <select id="pair">
+      <option value="BTCUSDT">BTC/USDT</option>
+      <option value="ETHUSDT">ETH/USDT</option>
+    </select>
+
+    <label for="side">Side:</label>
+    <select id="side">
+      <option value="BUY">Buy</option>
+      <option value="SELL">Sell</option>
+    </select>
+
+    <label for="amount">Order Amount (USDT):</label>
+    <input type="number" id="amount" placeholder="e.g. 100" />
+
+    <label for="leverage">Leverage (Only Perps):</label>
+    <input type="number" id="leverage" placeholder="e.g. 5" value="1" min="1" />
+
+    <button onclick="placeDemo()">Execute Demo Trade</button>
+
+    <div class="log" id="tradeLog"></div>
+  </div>
+
+  <script>
+    const tradeLog = document.getElementById('tradeLog');
+
+    async function fetchPrice(pair, isPerp=false) {
+      try {
+        const endpoint = isPerp
+          ? `https://fapi.binance.com/fapi/v1/ticker/price?symbol=${pair}`
+          : `https://api.binance.com/api/v3/ticker/price?symbol=${pair}`;
+        const res = await fetch(endpoint);
+        const data = await res.json();
+        return parseFloat(data.price);
+      } catch {
+        return null;
+      }
+    }
+
+    async function placeDemo() {
+      const mode = document.getElementById('mode').value;
+      const pair = document.getElementById('pair').value;
+      const side = document.getElementById('side').value;
+      const amount = parseFloat(document.getElementById('amount').value);
+      const leverage = parseInt(document.getElementById('leverage').value) || 1;
+
+      if (!amount || amount <= 0) {
+        alert('Enter a valid amount');
+        return;
+      }
+
+      const price = await fetchPrice(pair, mode === 'perp');
+      if (!price) {
+        alert('Price fetch failed');
+        return;
+      }
+
+      let positionSize = (amount * (mode === 'spot' ? 1 : leverage)) / price;
+      positionSize = positionSize.toFixed(6);
+
+      const log = `[${new Date().toLocaleTimeString()}] MODE: ${mode.toUpperCase()} | ${side} ${pair} | Size: ${positionSize} | Entry Price: $${price.toFixed(2)} | Leverage: ${mode==='perp'?leverage+'x':'1x'}`;
+      const div = document.createElement('div');
+      div.textContent = log;
+      tradeLog.prepend(div);
+    }
+  </script>
+
+</body>
+</html>
