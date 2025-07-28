@@ -77,7 +77,7 @@ const TradingView: React.FC = () => {
                 strokeOpacity={0.5} 
                 tick={{ fill: '#F5F5DC', opacity: 0.7 }} 
                 domain={['dataMin', 'dataMax']}
-                tickFormatter={(value) => `$${value.toFixed(4)}`}
+                tickFormatter={(value) => `$${formatPrice(value)}`}
               />
               <Tooltip 
                 contentStyle={{ 
@@ -85,7 +85,7 @@ const TradingView: React.FC = () => {
                   borderColor: '#8B4513',
                   color: '#F5F5DC' 
                 }}
-                formatter={(value: number) => [`$${value.toFixed(4)}`, 'Price']}
+                formatter={(value: number) => [`$${formatPrice(value)}`, 'Price']}
               />
               <Line 
                 type="monotone" 

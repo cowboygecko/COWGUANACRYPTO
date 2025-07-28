@@ -195,13 +195,13 @@ const SpotTrading: React.FC = () => {
                   <div className="flex justify-between">
                     <span className="text-amber-400">Total (USDT)</span>
                     <span className="text-amber-100 font-bold font-western">
-                      ${buyAmount ? (parseFloat(buyAmount) * 63245).toFixed(2) : '0.00'}
+                      ${buyAmount && selectedToken ? (parseFloat(buyAmount) * selectedToken.currentPrice).toFixed(2) : '0.00'}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-amber-400">Saloon Fee (0.1%)</span>
                     <span className="text-amber-100">
-                      ${buyAmount ? (parseFloat(buyAmount) * 63245 * 0.001).toFixed(2) : '0.00'}
+                      ${buyAmount && selectedToken ? (parseFloat(buyAmount) * selectedToken.currentPrice * 0.001).toFixed(2) : '0.00'}
                     </span>
                   </div>
                 </div>

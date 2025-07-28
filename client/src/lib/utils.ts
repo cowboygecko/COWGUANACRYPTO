@@ -13,7 +13,18 @@ export function formatTokenAddress(address: string): string {
 }
 
 export function formatPrice(price: number): string {
-  return price.toFixed(4);
+  // Format prices based on their value range for better accuracy
+  if (price >= 10000) {
+    return price.toFixed(0); // BTC: $117,799
+  } else if (price >= 100) {
+    return price.toFixed(2); // ETH: $3,808.68, SOL: $186.80
+  } else if (price >= 10) {
+    return price.toFixed(2); // Mid-range coins
+  } else if (price >= 1) {
+    return price.toFixed(3); // XRP: $3.170, ADA: $0.800
+  } else {
+    return price.toFixed(4); // Small coins like DOGE: $0.2300
+  }
 }
 
 export function formatPriceChange(change: number): string {

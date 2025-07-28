@@ -160,7 +160,7 @@ function broadcastMessage(wss: WebSocketServer, message: any) {
 }
 
 async function setupRealPriceUpdates(wss: WebSocketServer) {
-  // Update with real crypto prices every 30 seconds
+  // Update with real crypto prices every 10 seconds for accuracy
   setInterval(async () => {
     try {
       // Get all current tokens
@@ -270,5 +270,5 @@ async function setupRealPriceUpdates(wss: WebSocketServer) {
     } catch (error) {
       log(`Error updating prices: ${error}`, "websocket");
     }
-  }, 30000); // Every 30 seconds - respects API rate limits while providing real-time data
+  }, 10000); // Every 10 seconds for more accurate real-time prices
 }
