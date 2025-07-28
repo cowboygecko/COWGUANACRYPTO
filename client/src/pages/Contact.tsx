@@ -1,6 +1,7 @@
 import React from 'react';
 import ContactInfo from '@/components/ContactInfo';
 import LiveCountdownTimer from '@/components/LiveCountdownTimer';
+import NFTAnnouncement from '@/components/NFTAnnouncement';
 
 const Contact: React.FC = () => {
   return (
@@ -17,6 +18,11 @@ const Contact: React.FC = () => {
         {/* Live Countdown Timer */}
         <div className="mb-6">
           <LiveCountdownTimer />
+        </div>
+
+        {/* NFT Announcement */}
+        <div className="mb-6">
+          <NFTAnnouncement />
         </div>
 
         {/* Contact Header */}

@@ -192,6 +192,18 @@ The application is configured for deployment on Replit:
   - Clean professional appearance focused entirely on Cowguana experience
   - Website now displays purely as custom crypto trading platform
 
+- **Comprehensive Contact Integration**: Added Discord and X support across the platform
+  - Footer links to Discord (https://discord.gg/zJ7caaP5) and X (@cowboygecko)
+  - Header support reference showing "@cowboygecko" contact
+  - Dedicated Contact/Support page with professional styling and response times
+  - Multiple access points: footer, navigation menu, and direct URLs (/contact, /support)
+
+- **NFT Launch Announcement**: Added prominent Cowguana NFT drop information
+  - Created NFTAnnouncement component with XRP.cafe link integration
+  - Added to all major pages: Trading, Chess, Contact with animated styling
+  - Header notification about NFTs dropping when trading timer hits zero
+  - Cyan-themed design matching the DEX aggregator branding
+
 ### January 27, 2025 - Jupiter DEX Integration & Enhanced Chat System
 - **Jupiter DEX Swap Integration**: Added professional DEX swap functionality powered by Jupiter Protocol
   - Created JupiterSwap component with live Phantom wallet integration

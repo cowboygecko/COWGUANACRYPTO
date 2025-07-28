@@ -1,6 +1,7 @@
 import React from 'react';
 import ChessGame from '@/components/ChessGame';
 import LiveCountdownTimer from '@/components/LiveCountdownTimer';
+import NFTAnnouncement from '@/components/NFTAnnouncement';
 
 const Chess: React.FC = () => {
   return (
@@ -17,6 +18,11 @@ const Chess: React.FC = () => {
         {/* Live Countdown Timer */}
         <div className="mb-6">
           <LiveCountdownTimer />
+        </div>
+
+        {/* NFT Announcement */}
+        <div className="mb-6">
+          <NFTAnnouncement />
         </div>
 
         {/* Chess Game Header */}

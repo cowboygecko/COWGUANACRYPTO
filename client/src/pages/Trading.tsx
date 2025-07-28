@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import SaloonChat from '@/components/SaloonChat';
 import MovieTrailerTimer from '@/components/MovieTrailerTimer';
 import LiveCountdownTimer from '@/components/LiveCountdownTimer';
+import NFTAnnouncement from '@/components/NFTAnnouncement';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -83,6 +84,9 @@ const Trading: React.FC = () => {
         </div>
         </div>
         <LiveCountdownTimer />
+        <div className="mt-6">
+          <NFTAnnouncement />
+        </div>
       </section>
 
       {/* Vibrant Movie & Platform Status Cards */}

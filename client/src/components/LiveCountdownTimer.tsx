@@ -35,20 +35,21 @@ const LiveCountdownTimer: React.FC = () => {
   }, []);
 
   return (
-    <Card className="bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-400 shadow-lg mb-6">
-      <CardContent className="p-4">
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          <div className="flex items-center space-x-3 mb-2 md:mb-0">
-            <div className="text-2xl">🚀</div>
-            <div>
-              <h3 className="font-bold text-amber-800 text-lg">
-                Live Platform Launch
-              </h3>
-              <p className="text-amber-700 text-sm">
-                Full trading & chess functionality
-              </p>
+    <div className="space-y-4">
+      <Card className="bg-gradient-to-r from-amber-100 to-yellow-100 border-2 border-amber-400 shadow-lg">
+        <CardContent className="p-4">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <div className="flex items-center space-x-3 mb-2 md:mb-0">
+              <div className="text-2xl">🚀</div>
+              <div>
+                <h3 className="font-bold text-amber-800 text-lg">
+                  Live Platform Launch
+                </h3>
+                <p className="text-amber-700 text-sm">
+                  Full trading & chess functionality
+                </p>
+              </div>
             </div>
-          </div>
           
           <div className="text-center">
             {isLive ? (
@@ -78,6 +79,30 @@ const LiveCountdownTimer: React.FC = () => {
         </div>
       </CardContent>
     </Card>
+
+    {/* NFT Announcement */}
+    <Card className="bg-gradient-to-r from-cyan-400/40 to-blue-400/40 border-2 border-cyan-300 shadow-lg">
+      <CardContent className="p-4">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-cyan-100 mb-2">
+            🤠 Cowguana DEX Aggregator
+          </h1>
+          <p className="text-lg text-white">
+            🚨 <strong className="text-cyan-200">Cowguana NFTs</strong> will drop on{' '}
+            <a 
+              href="https://xrp.cafe" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-cyan-300 underline hover:text-cyan-100 transition-colors"
+            >
+              XRP.cafe
+            </a>{' '}
+            as soon as the live trading timer hits zero!
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  </div>
   );
 };
 

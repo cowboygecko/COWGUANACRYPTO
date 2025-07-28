@@ -50,6 +50,7 @@ const Header: React.FC<HeaderProps> = ({ toggleSidebar }) => {
             <div className="flex items-center space-x-2">
               <p className="text-xs text-[#00ffa3] font-bold">Pro Trading Platform</p>
               <p className="text-xs text-[#ff6b35] font-semibold animate-pulse">🎬 Movie Soon!</p>
+              <p className="text-xs text-cyan-400 font-medium animate-pulse">💎 NFTs on XRP.cafe!</p>
               <p className="text-xs text-blue-400 font-medium">Support: @cowboygecko</p>
             </div>
           </div>
