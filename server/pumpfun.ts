@@ -36,14 +36,14 @@ export const TOKEN_CONFIG: Record<string, {
     coingeckoId: "solana"
   },
   "2WxCAis6bi98jkGzCH1RSXAYcwwuaRHFR3pDEkAUpump": {
-    id: "cardano",
-    name: "Desert Cactus",
-    coingeckoId: "cardano"
+    id: "ripple",
+    name: "Desert Cactus", 
+    coingeckoId: "ripple"
   },
   "2QLWSLrmtPr3JH1nyYkmzPR6xTcqz2rviRtsg4qipump": {
-    id: "ripple",
+    id: "cardano",
     name: "Outlaw's Bounty",
-    coingeckoId: "ripple"
+    coingeckoId: "cardano"
   },
   "XRP-LEDGER-TOKEN-ADDRESS-PLACEHOLDER": {
     id: "ripple",
@@ -70,22 +70,24 @@ export async function fetchRealTokenPrice(address: string): Promise<CryptoTokenD
   }
 
   try {
-    // Try CoinGecko first
-    const url = `${COINGECKO_API_URL}/coins/${tokenConfig.coingeckoId}?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false`;
+    // Use simple price endpoint for individual tokens
+    const url = `${COINGECKO_API_URL}/simple/price?ids=${tokenConfig.coingeckoId}&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true`;
     log(`Fetching real price data for ${tokenConfig.name} (${tokenConfig.coingeckoId})`, "crypto");
     
     const response = await axios.get(url);
     
-    if (response.status === 200 && response.data && response.data.market_data) {
-      const marketData = response.data.market_data;
+    if (response.status === 200 && response.data) {
+      const data = response.data[tokenConfig.coingeckoId];
       
-      return {
-        price: marketData.current_price?.usd || 0,
-        priceChange24h: marketData.price_change_percentage_24h || 0,
-        volume24h: marketData.total_volume?.usd || 0,
-        high24h: marketData.high_24h?.usd || 0,
-        low24h: marketData.low_24h?.usd || 0
-      };
+      if (data) {
+        return {
+          price: data.usd || 0,
+          priceChange24h: data.usd_24h_change || 0,
+          volume24h: data.usd_24h_vol || 0,
+          high24h: data.usd * 1.05, // Estimate high as 5% above current
+          low24h: data.usd * 0.95   // Estimate low as 5% below current
+        };
+      }
     }
     
     return null;
@@ -159,50 +161,75 @@ export async function fetchAllTokenPrices(addresses: string[]): Promise<Map<stri
   const tokenPrices = new Map<string, CryptoTokenData>();
   
   // Get unique CoinGecko IDs to fetch
-  const coingeckoIds = addresses
-    .filter(addr => TOKEN_CONFIG[addr])
-    .map(addr => TOKEN_CONFIG[addr].coingeckoId)
-    .join(',');
+  const uniqueIds = new Set<string>();
+  const idToAddresses = new Map<string, string[]>();
+  
+  for (const addr of addresses) {
+    if (TOKEN_CONFIG[addr]) {
+      const id = TOKEN_CONFIG[addr].coingeckoId;
+      uniqueIds.add(id);
+      if (!idToAddresses.has(id)) {
+        idToAddresses.set(id, []);
+      }
+      idToAddresses.get(id)!.push(addr);
+    }
+  }
+  
+  const coingeckoIds = Array.from(uniqueIds).join(',');
   
   try {
-    // Fetch all tokens in one API call
-    const url = `${COINGECKO_API_URL}/coins/markets?vs_currency=usd&ids=${coingeckoIds}&price_change_percentage=24h`;
+    // Use simple price endpoint which is more reliable
+    const url = `${COINGECKO_API_URL}/simple/price?ids=${coingeckoIds}&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true`;
     log(`Fetching batch price data for: ${coingeckoIds}`, "crypto");
     
-    const response = await axios.get(url);
+    const response = await axios.get(url, {
+      timeout: 5000,
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
     
-    if (response.status === 200 && Array.isArray(response.data)) {
-      // Map each response item to our address space
-      for (const coinData of response.data) {
-        // Find the token address for this coin
-        const tokenAddress = Object.keys(TOKEN_CONFIG).find(
-          addr => TOKEN_CONFIG[addr].coingeckoId === coinData.id
-        );
+    if (response.status === 200 && response.data) {
+      // Process each coin's data
+      for (const [coinId, data] of Object.entries(response.data) as [string, any][]) {
+        const addresses = idToAddresses.get(coinId) || [];
         
-        if (tokenAddress) {
-          tokenPrices.set(tokenAddress, {
-            price: coinData.current_price || 0,
-            priceChange24h: coinData.price_change_percentage_24h || 0,
-            volume24h: coinData.total_volume || 0,
-            high24h: coinData.high_24h || 0,
-            low24h: coinData.low_24h || 0
+        for (const address of addresses) {
+          tokenPrices.set(address, {
+            price: data.usd || 0,
+            priceChange24h: data.usd_24h_change || 0,
+            volume24h: data.usd_24h_vol || 0,
+            high24h: data.usd * 1.05, // Estimate high as 5% above current
+            low24h: data.usd * 0.95   // Estimate low as 5% below current
           });
         }
       }
     }
-  } catch (error) {
-    log(`Error fetching batch prices: ${error}`, "crypto");
+  } catch (error: any) {
+    log(`Error fetching batch prices: ${error.message}`, "crypto");
     
-    // If batch fails, try fetching tokens individually as fallback
-    for (const address of addresses) {
-      try {
-        const priceData = await fetchRealTokenPrice(address);
-        if (priceData) {
-          tokenPrices.set(address, priceData);
+    // If batch fails, try alternative approach with timeout
+    try {
+      const fallbackUrl = `${COINGECKO_API_URL}/coins/markets?vs_currency=usd&ids=${coingeckoIds}&price_change_percentage=24h`;
+      const fallbackResponse = await axios.get(fallbackUrl, { timeout: 5000 });
+      
+      if (fallbackResponse.status === 200 && Array.isArray(fallbackResponse.data)) {
+        for (const coinData of fallbackResponse.data) {
+          const addresses = idToAddresses.get(coinData.id) || [];
+          
+          for (const address of addresses) {
+            tokenPrices.set(address, {
+              price: coinData.current_price || 0,
+              priceChange24h: coinData.price_change_percentage_24h || 0,
+              volume24h: coinData.total_volume || 0,
+              high24h: coinData.high_24h || coinData.current_price * 1.05,
+              low24h: coinData.low_24h || coinData.current_price * 0.95
+            });
+          }
         }
-      } catch (err) {
-        log(`Failed to fetch individual price for ${address}`, "crypto");
       }
+    } catch (fallbackError) {
+      log(`Fallback API also failed: ${fallbackError}`, "crypto");
     }
   }
   
