@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cowguana Demo Trading</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #2d2d2d, #1a1a1a);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    .login-box, .trading-box {
+      background-color: #333;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    .price-box {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+    .disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="login-box" id="loginBox">
+    <h2>TopStepX Style Login</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </div>
+
+  <div class="trading-box disabled" id="tradingBox">
+    <h2>Paper Trading (Demo Mode)</h2>
+    <select id="symbol">
+      <option value="BTCUSDT">BTC/USDT</option>
+      <option value="ETHUSDT">ETH/USDT</option>
+    </select>
+    <select id="mode">
+      <option value="spot">Spot</option>
+      <option value="perp">Perpetual</option>
+    </select>
+    <input type="number" id="amount" placeholder="Amount to Trade">
+    <input type="number" id="leverage" placeholder="Leverage (only for Perp)">
+    <div class="price-box" id="livePrice">Price: Loading...</div>
+    <button onclick="demoTrade('buy')">Buy</button>
+    <button onclick="demoTrade('sell')">Sell</button>
+    <div id="tradeLog"></div>
+  </div>
+</div>
+
+<script>
+  let livePrices = { BTCUSDT: 0, ETHUSDT: 0 };
+  let timerExpired = false;
+
+  // Login Logic
+  function login() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if (!user || !pass) {
+      document.getElementById('loginMsg').innerText = 'Please enter username and password';
+      return;
+    }
+    localStorage.setItem('cowguanaUser', JSON.stringify({ user, pass }));
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('tradingBox').classList.remove('disabled');
+  }
+
+  // Load prices from Binance every second
+  async function fetchPrices() {
+    try {
+      const btc = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
+      const eth = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT');
+      const btcData = await btc.json();
+      const ethData = await eth.json();
+      livePrices.BTCUSDT = parseFloat(btcData.price);
+      livePrices.ETHUSDT = parseFloat(ethData.price);
+
+      const selected = document.getElementById('symbol').value;
+      document.getElementById('livePrice').innerText = `Price: $${livePrices[selected].toFixed(2)}`;
+    } catch (e) {
+      console.error('Price fetch error:', e);
+    }
+  }
+  setInterval(fetchPrices, 1000);
+
+  function demoTrade(type) {
+    const symbol = document.getElementById('symbol').value;
+    const mode = document.getElementById('mode').value;
+    const amount = parseFloat(document.getElementById('amount').value);
+    const leverage = parseFloat(document.getElementById('leverage').value);
+    const price = livePrices[symbol];
+
+    if (!price || isNaN(amount) || (mode === 'perp' && isNaN(leverage))) {
+      alert('Please input valid amount and leverage.');
+      return;
+    }
+
+    let tradeValue = mode === 'perp' ? amount * leverage : amount;
+    const log = document.getElementById('tradeLog');
+    log.innerHTML += `<p>${type.toUpperCase()} ${amount} ${symbol} @ $${price.toFixed(2)} (${mode}) [Leverage: ${mode === 'perp' ? leverage : 'N/A'}]</p>`;
+  }
+</script>
+</body>
+</html>

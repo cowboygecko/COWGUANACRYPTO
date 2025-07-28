@@ -166,6 +166,19 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
+### January 28, 2025 - Enhanced Demo Trading with Live PnL Tracking
+
+- **Demo Trading with Live PnL System**: Built comprehensive demo trading platform with real-time profit/loss tracking
+  - Created both React component (/demo-trading) and standalone HTML version (/demo-trading.html) with login system
+  - Real-time PnL updates every 2 seconds using live cryptocurrency prices from CoinGecko API
+  - Support for both spot and perpetual futures trading with leverage up to 100x
+  - Individual position management with close buttons and "Close All" functionality
+  - Total portfolio PnL display with color-coded profit/loss indicators (green for profit, red for loss)
+  - Guest mode implementation - all positions reset on page refresh for risk-free practice
+  - Professional UI with position cards showing entry price, current price, size, and live PnL calculations
+  - Mapped trading pairs (BTC, ETH, SOL, XRP, DOGE, ADA) to our western-themed token system for accurate pricing
+  - Leverage multiplier correctly applied to PnL calculations for perpetual futures positions
+
 ### January 28, 2025 - Real-Time Price Accuracy & 10-Second Updates
 
 - **Real-Time Price Accuracy System**: Implemented comprehensive real-time cryptocurrency price updates

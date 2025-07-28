@@ -95,13 +95,35 @@ const DemoTrading: React.FC = () => {
 
   const fetchPrice = async (pair: string, isPerp: boolean = false) => {
     try {
-      const response = await axios.get('/api/binance/price', {
-        params: {
-          symbol: pair,
-          type: isPerp ? 'perp' : 'spot'
-        }
+      // Map trading pairs to our token system
+      const tokenMap: Record<string, string> = {
+        'BTCUSDT': 'BTC',
+        'ETHUSDT': 'ETH',
+        'SOLUSDT': 'SOL',
+        'XRPUSDT': 'XRP',
+        'DOGEUSDT': 'DOGE',
+        'ADAUSDT': 'ADA'
+      };
+      
+      const tokenSymbol = tokenMap[pair];
+      if (!tokenSymbol) return null;
+      
+      // Get all tokens from our API
+      const response = await axios.get('/api/tokens');
+      const tokens = response.data;
+      
+      // Find the matching token
+      const token = tokens.find((t: any) => {
+        if (tokenSymbol === 'BTC') return t.symbol === 'SHERIFFBADGE';
+        if (tokenSymbol === 'ETH') return t.symbol === 'COWBOYBOOTS';
+        if (tokenSymbol === 'SOL') return t.symbol === 'GOLDENLASSO';
+        if (tokenSymbol === 'XRP') return t.symbol === 'DESERTCACTUS';
+        if (tokenSymbol === 'DOGE') return t.symbol === 'WILDSTALLION';
+        if (tokenSymbol === 'ADA') return t.symbol === 'OUTLAWSBOUNTY';
+        return false;
       });
-      return parseFloat(response.data.price);
+      
+      return token ? token.price : null;
     } catch (error) {
       console.error('Error fetching price:', error);
       return null;
