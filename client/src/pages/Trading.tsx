@@ -22,6 +22,15 @@ import FloatingHelpButton from '@/components/FloatingHelpButton';
 import StatusIndicators from '@/components/StatusIndicators';
 import BreadcrumbNavigation from '@/components/BreadcrumbNavigation';
 import SimpleTradingDemo from '@/components/SimpleTradingDemo';
+import AdvancedAnalytics from '@/components/AdvancedAnalytics';
+import ProfessionalTools from '@/components/ProfessionalTools';
+import CommunityFeatures from '@/components/CommunityFeatures';
+import NewsAndInsights from '@/components/NewsAndInsights';
+import GlobalCryptoData from '@/components/GlobalCryptoData';
+import AITradingInsights from '@/components/AITradingInsights';
+import UltimateFeatures from '@/components/UltimateFeatures';
+import MobileOptimized from '@/components/MobileOptimized';
+import InstitutionalGrade from '@/components/InstitutionalGrade';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -557,6 +566,51 @@ const Trading: React.FC = () => {
       {/* User-Friendly Features Section */}
       <section className="py-8 mb-8">
         <UserFriendlyFeatures />
+      </section>
+
+      {/* Advanced Analytics Section */}
+      <section className="py-8 mb-8">
+        <AdvancedAnalytics />
+      </section>
+
+      {/* AI Trading Insights Section */}
+      <section className="py-8 mb-8">
+        <AITradingInsights />
+      </section>
+
+      {/* Global Crypto Data Section */}
+      <section className="py-8 mb-8">
+        <GlobalCryptoData />
+      </section>
+
+      {/* Professional Tools Section */}
+      <section className="py-8 mb-8">
+        <ProfessionalTools />
+      </section>
+
+      {/* Community Features Section */}
+      <section className="py-8 mb-8">
+        <CommunityFeatures />
+      </section>
+
+      {/* News and Insights Section */}
+      <section className="py-8 mb-8">
+        <NewsAndInsights />
+      </section>
+
+      {/* Ultimate Features Section */}
+      <section className="py-8 mb-8">
+        <UltimateFeatures />
+      </section>
+
+      {/* Mobile Optimized Section */}
+      <section className="py-8 mb-8">
+        <MobileOptimized />
+      </section>
+
+      {/* Institutional Grade Section */}
+      <section className="py-8 mb-8">
+        <InstitutionalGrade />
       </section>
 
       {/* Security Features Section */}
