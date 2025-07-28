@@ -1,0 +1,103 @@
+// cowguana-demo-trading.js
+// Full Replit-compatible frontend demo trading app using TradingView prices, wallet login, and chat
+
+// == Wallet & User Login (Local Storage) ==
+function registerUser(username, password) {
+  const user = { username, password, balance: 100000, trades: [] };
+  localStorage.setItem("cowguanaUser", JSON.stringify(user));
+  alert("User registered. You can now log in.");
+}
+
+function loginUser(username, password) {
+  const user = JSON.parse(localStorage.getItem("cowguanaUser"));
+  if (user && user.username === username && user.password === password) {
+    alert("Login successful.");
+    return user;
+  } else {
+    alert("Invalid credentials.");
+    return null;
+  }
+}
+
+// == Real-time Price Feed (via Binance WebSocket) ==
+let btcPrice = 0, ethPrice = 0;
+const btcSocket = new WebSocket("wss://stream.binance.com:9443/ws/btcusdt@trade");
+btcSocket.onmessage = (e) => {
+  btcPrice = parseFloat(JSON.parse(e.data).p);
+  document.getElementById("btcPrice").innerText = `$${btcPrice.toFixed(2)}`;
+};
+
+const ethSocket = new WebSocket("wss://stream.binance.com:9443/ws/ethusdt@trade");
+ethSocket.onmessage = (e) => {
+  ethPrice = parseFloat(JSON.parse(e.data).p);
+  document.getElementById("ethPrice").innerText = `$${ethPrice.toFixed(2)}`;
+};
+
+// == Demo Trading Engine ==
+let user = null;
+function placeTrade(symbol, side, amount) {
+  if (!user) return alert("Login first");
+
+  const price = symbol === "BTC" ? btcPrice : ethPrice;
+  const cost = amount * price;
+
+  if (side === "buy" && user.balance >= cost) {
+    user.balance -= cost;
+    user.trades.push({ symbol, side, amount, entry: price });
+  } else if (side === "sell") {
+    user.balance += cost;
+    user.trades.push({ symbol, side, amount, entry: price });
+  } else {
+    return alert("Insufficient funds");
+  }
+
+  localStorage.setItem("cowguanaUser", JSON.stringify(user));
+  updateDashboard();
+}
+
+function updateDashboard() {
+  document.getElementById("balance").innerText = `$${user.balance.toFixed(2)}`;
+  const trades = user.trades.map((t, i) => `#${i + 1} ${t.side.toUpperCase()} ${t.amount} ${t.symbol} @ $${t.entry}`).join("<br>");
+  document.getElementById("trades").innerHTML = trades || "No trades yet.";
+}
+
+// == Simple Chatroom (LocalStorage based for now) ==
+function postMessage(msg) {
+  const chat = JSON.parse(localStorage.getItem("chatroom")) || [];
+  chat.push({ user: user?.username || "Guest", msg, time: new Date().toLocaleTimeString() });
+  localStorage.setItem("chatroom", JSON.stringify(chat));
+  renderChat();
+}
+
+function renderChat() {
+  const chat = JSON.parse(localStorage.getItem("chatroom")) || [];
+  const chatBox = chat.map(c => `<b>${c.user}</b>: ${c.msg} <i>[${c.time}]</i>`).join("<br>");
+  document.getElementById("chat").innerHTML = chatBox;
+}
+
+// == Mint Countdown ==
+function startCountdown(dateString) {
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const launch = new Date(dateString).getTime();
+    const diff = launch - now;
+
+    if (diff <= 0) {
+      document.getElementById("mintTimer").innerText = "NFTs are live on XRP.Cafe!";
+      clearInterval(timer);
+    } else {
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      document.getElementById("mintTimer").innerText = `${days}d ${hrs}h remaining`;
+    }
+  }, 1000);
+}
+
+// == On Load ==
+window.onload = () => {
+  const saved = localStorage.getItem("cowguanaUser");
+  if (saved) user = JSON.parse(saved);
+  updateDashboard();
+  renderChat();
+  startCountdown("2025-08-15T00:00:00Z");
+};
