@@ -31,6 +31,8 @@ import AITradingInsights from '@/components/AITradingInsights';
 import UltimateFeatures from '@/components/UltimateFeatures';
 import MobileOptimized from '@/components/MobileOptimized';
 import InstitutionalGrade from '@/components/InstitutionalGrade';
+import SpotTrading from '@/components/SpotTrading';
+import SpotTradingAdvanced from '@/components/SpotTradingAdvanced';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -556,6 +558,16 @@ const Trading: React.FC = () => {
           </TabsContent>
         </Tabs>
         </div>
+      </section>
+
+      {/* Spot Trading Section */}
+      <section className="py-8 mb-8">
+        <SpotTrading />
+      </section>
+
+      {/* Advanced Spot Trading Section */}
+      <section className="py-8 mb-8">
+        <SpotTradingAdvanced />
       </section>
 
       {/* Simple Trading Demo Section */}
