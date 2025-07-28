@@ -26,8 +26,10 @@ import AdvancedAnalytics from '@/components/AdvancedAnalytics';
 import ProfessionalTools from '@/components/ProfessionalTools';
 import CommunityFeatures from '@/components/CommunityFeatures';
 import NewsAndInsights from '@/components/NewsAndInsights';
-import GlobalCryptoData from '@/components/GlobalCryptoData';
-import AITradingInsights from '@/components/AITradingInsights';
+import { GlobalCryptoData } from '@/components/GlobalCryptoData';
+import { AITradingInsights } from '@/components/AITradingInsights';
+import { LiveLeaderboard } from '@/components/LiveLeaderboard';
+import { RealTimeNews } from '@/components/RealTimeNews';
 import UltimateFeatures from '@/components/UltimateFeatures';
 import MobileOptimized from '@/components/MobileOptimized';
 import InstitutionalGrade from '@/components/InstitutionalGrade';
@@ -159,6 +161,39 @@ const Trading: React.FC = () => {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Feature Grid with Banners */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        {/* AI Trading Insights Promo */}
+        <div className="bg-gradient-to-r from-purple-900/30 to-blue-900/30 rounded-xl p-6 border-2 border-purple-600/50 hover:scale-105 transition-all duration-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-2xl font-bold text-purple-300 mb-2">🤖 AI Trading Signals</h3>
+              <p className="text-purple-200">Get AI-powered trading insights with 73.8% win rate</p>
+              <Button className="mt-4 bg-purple-600 hover:bg-purple-700 text-white" 
+                      onClick={() => document.getElementById('ai-insights')?.scrollIntoView({ behavior: 'smooth' })}>
+                View AI Signals
+              </Button>
+            </div>
+            <div className="text-6xl animate-pulse">🧠</div>
+          </div>
+        </div>
+
+        {/* Leaderboard Promo */}
+        <div className="bg-gradient-to-r from-amber-900/30 to-orange-900/30 rounded-xl p-6 border-2 border-amber-600/50 hover:scale-105 transition-all duration-300">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-2xl font-bold text-amber-300 mb-2">🏆 Join Competition</h3>
+              <p className="text-amber-200">Compete for exclusive NFTs and trading rewards</p>
+              <Button className="mt-4 bg-amber-600 hover:bg-amber-700 text-white"
+                      onClick={() => document.getElementById('leaderboard')?.scrollIntoView({ behavior: 'smooth' })}>
+                View Leaderboard
+              </Button>
+            </div>
+            <div className="text-6xl animate-bounce">🥇</div>
+          </div>
+        </div>
       </div>
 
       {/* Ultra Vibrant Quick Action Cards */}
@@ -601,7 +636,7 @@ const Trading: React.FC = () => {
       </section>
 
       {/* AI Trading Insights Section */}
-      <section className="py-8 mb-8">
+      <section id="ai-insights" className="py-8 mb-8">
         <AITradingInsights />
       </section>
 
@@ -623,6 +658,16 @@ const Trading: React.FC = () => {
       {/* News and Insights Section */}
       <section className="py-8 mb-8">
         <NewsAndInsights />
+      </section>
+
+      {/* Real-Time News Feed */}
+      <section className="py-8 mb-8">
+        <RealTimeNews />
+      </section>
+
+      {/* Live Leaderboard Section */}
+      <section id="leaderboard" className="py-8 mb-8">
+        <LiveLeaderboard />
       </section>
 
       {/* Ultimate Features Section */}

@@ -22,6 +22,7 @@ import ChatModeration from "@/pages/ChatModeration";
 import JupiterDEX from "@/pages/JupiterDEX";
 import MultiChainWallet from "@/components/MultiChainWallet";
 import DemoTrading from "@/pages/demo-trading";
+import AdvancedTrading from "@/pages/advanced-trading";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { WalletProvider } from "@/components/WalletAdapter";
 import { useEffect } from "react";
@@ -75,6 +76,9 @@ function Router() {
       
       {/* Demo Trading with 100% accurate prices */}
       <Route path="/demo-trading" component={DemoTrading} />
+      
+      {/* Advanced Trading Terminal */}
+      <Route path="/advanced-trading" component={AdvancedTrading} />
       
       {/* Multi-chain wallet connection */}
       <Route path="/wallet-multichain" component={MultiChainWallet} />

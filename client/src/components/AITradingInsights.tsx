@@ -1,198 +1,198 @@
-import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
+import { useState, useEffect } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Brain, TrendingUp, TrendingDown, Zap, AlertTriangle, Shield, Target } from "lucide-react";
 
-const AITradingInsights: React.FC = () => {
-  const aiPredictions = [
+export function AITradingInsights() {
+  const [activeSignal, setActiveSignal] = useState(0);
+  
+  // Simulated AI signals
+  const aiSignals = [
     {
-      asset: "BTC",
-      prediction: "BULLISH",
-      confidence: 87,
-      targetPrice: "$67,500",
-      timeframe: "7 days",
-      reasoning: "Strong institutional inflows and technical breakout pattern"
+      token: "Sheriff's Badge (BTC)",
+      action: "LONG",
+      confidence: 92,
+      entry: 117700,
+      target: 125000,
+      stopLoss: 115000,
+      reasoning: "Strong bullish momentum with institutional buying. RSI showing oversold bounce from 30 level. Volume spike indicates accumulation phase.",
+      timeframe: "4H",
+      risk: "LOW",
     },
     {
-      asset: "ETH",
-      prediction: "BULLISH",
-      confidence: 82,
-      targetPrice: "$3,650",
-      timeframe: "5 days",
-      reasoning: "Layer 2 adoption surge and upcoming network upgrades"
+      token: "Golden Lasso (SOL)",
+      action: "SHORT",
+      confidence: 78,
+      entry: 185,
+      target: 170,
+      stopLoss: 190,
+      reasoning: "Bearish divergence on 4H chart. Breaking down from ascending wedge pattern. Selling pressure from large wallets detected.",
+      timeframe: "1D",
+      risk: "MEDIUM",
     },
     {
-      asset: "SOL",
-      prediction: "NEUTRAL",
-      confidence: 65,
-      targetPrice: "$195",
-      timeframe: "3 days",
-      reasoning: "Mixed signals from ecosystem growth vs market conditions"
-    }
+      token: "Desert Cactus (XRP)",
+      action: "LONG",
+      confidence: 85,
+      entry: 3.14,
+      target: 3.50,
+      stopLoss: 3.00,
+      reasoning: "Breakout from consolidation zone with high volume. Positive regulatory news driving sentiment. Support holding at $3.00 level.",
+      timeframe: "2H",
+      risk: "LOW",
+    },
   ];
 
-  const marketSignals = [
-    { name: "RSI Divergence", status: "DETECTED", strength: 78, description: "Bullish divergence on 4H chart" },
-    { name: "Volume Analysis", status: "POSITIVE", strength: 85, description: "Above average buying volume" },
-    { name: "Whale Activity", status: "ACTIVE", strength: 92, description: "Large accumulation detected" },
-    { name: "Social Sentiment", status: "BULLISH", strength: 73, description: "Positive sentiment trending" }
-  ];
+  // Rotate through signals
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSignal((prev) => (prev + 1) % aiSignals.length);
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
-  const getPredictionColor = (prediction: string) => {
-    switch (prediction) {
-      case 'BULLISH': return 'bg-green-600 text-white';
-      case 'BEARISH': return 'bg-red-600 text-white';
-      default: return 'bg-gray-600 text-white';
-    }
-  };
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'DETECTED':
-      case 'POSITIVE':
-      case 'ACTIVE':
-      case 'BULLISH': return 'text-green-400';
-      case 'NEGATIVE':
-      case 'BEARISH': return 'text-red-400';
-      default: return 'text-gray-400';
-    }
-  };
+  const signal = aiSignals[activeSignal];
 
   return (
-    <Card className="bg-gradient-to-br from-violet-900/40 to-fuchsia-900/40 border-2 border-violet-400/70 shadow-2xl shadow-violet-500/30">
-      <CardHeader>
-        <div className="text-center">
-          <Badge className="bg-violet-600 text-white px-4 py-2 text-lg font-bold mb-4">
-            🤖 AI TRADING INSIGHTS 🤖
-          </Badge>
-          <CardTitle className="text-3xl font-bold text-violet-200 mb-2">
-            Next-Generation Market Analysis
-          </CardTitle>
-          <p className="text-violet-100">
-            Powered by advanced machine learning algorithms
-          </p>
-        </div>
-      </CardHeader>
-      
-      <CardContent className="space-y-6">
-        {/* AI Predictions */}
-        <div>
-          <h3 className="text-violet-200 font-bold text-xl mb-4 flex items-center gap-2">
-            🎯 AI Price Predictions
+    <div className="space-y-6">
+      {/* AI Signal Card */}
+      <Card className="p-6 bg-gradient-to-br from-purple-900/20 to-blue-900/20 border-purple-700">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-xl font-bold text-white flex items-center">
+            <Brain className="w-6 h-6 mr-2 text-purple-400" />
+            AI Trading Signal #{activeSignal + 1}
           </h3>
-          <div className="space-y-4">
-            {aiPredictions.map((prediction, index) => (
-              <div
-                key={index}
-                className="bg-violet-800/30 border border-violet-400/50 rounded-lg p-4"
-              >
-                <div className="flex justify-between items-start mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="text-white font-bold text-lg">{prediction.asset}</div>
-                    <Badge className={getPredictionColor(prediction.prediction)}>
-                      {prediction.prediction}
-                    </Badge>
-                    <div className="text-violet-300 text-sm">{prediction.timeframe}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-violet-200 font-bold">{prediction.targetPrice}</div>
-                    <div className="text-violet-300 text-sm">{prediction.confidence}% confidence</div>
-                  </div>
-                </div>
-                <Progress value={prediction.confidence} className="mb-2 h-2" />
-                <p className="text-violet-100 text-sm">{prediction.reasoning}</p>
-              </div>
-            ))}
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-gray-400">Confidence:</span>
+            <div className="flex items-center">
+              <Progress value={signal.confidence} className="w-20 h-2" />
+              <span className="ml-2 text-white font-bold">{signal.confidence}%</span>
+            </div>
           </div>
         </div>
 
-        {/* Market Signals */}
-        <div>
-          <h3 className="text-violet-200 font-bold text-xl mb-4 flex items-center gap-2">
-            📡 Live Market Signals
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {marketSignals.map((signal, index) => (
-              <div
-                key={index}
-                className="bg-violet-800/30 border border-violet-400/50 rounded-lg p-4"
-              >
-                <div className="flex justify-between items-center mb-2">
-                  <div className="text-violet-200 font-bold">{signal.name}</div>
-                  <div className={`font-bold ${getStatusColor(signal.status)}`}>
-                    {signal.status}
-                  </div>
-                </div>
-                <div className="mb-2">
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-violet-300">Strength</span>
-                    <span className="text-violet-200">{signal.strength}%</span>
-                  </div>
-                  <Progress value={signal.strength} className="h-1" />
-                </div>
-                <p className="text-violet-100 text-sm">{signal.description}</p>
-              </div>
-            ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Signal Details */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Asset:</span>
+              <span className="text-white font-semibold">{signal.token}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Action:</span>
+              <span className={`font-bold flex items-center ${
+                signal.action === "LONG" ? "text-green-500" : "text-red-500"
+              }`}>
+                {signal.action}
+                {signal.action === "LONG" ? <TrendingUp className="w-4 h-4 ml-1" /> : <TrendingDown className="w-4 h-4 ml-1" />}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Entry Price:</span>
+              <span className="text-white">${signal.entry.toLocaleString()}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Target:</span>
+              <span className="text-green-400">${signal.target.toLocaleString()}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Stop Loss:</span>
+              <span className="text-red-400">${signal.stopLoss.toLocaleString()}</span>
+            </div>
+          </div>
+
+          {/* Risk and Timeframe */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Timeframe:</span>
+              <span className="text-white font-semibold">{signal.timeframe}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">Risk Level:</span>
+              <span className={`font-semibold flex items-center ${
+                signal.risk === "LOW" ? "text-green-500" : 
+                signal.risk === "MEDIUM" ? "text-yellow-500" : 
+                "text-red-500"
+              }`}>
+                {signal.risk === "LOW" ? <Shield className="w-4 h-4 mr-1" /> : 
+                 signal.risk === "MEDIUM" ? <AlertTriangle className="w-4 h-4 mr-1" /> : 
+                 <AlertTriangle className="w-4 h-4 mr-1" />}
+                {signal.risk}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-gray-400">R:R Ratio:</span>
+              <span className="text-white font-semibold">
+                1:{((Math.abs(signal.target - signal.entry) / Math.abs(signal.entry - signal.stopLoss)).toFixed(1))}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* AI Trading Bot Status */}
-        <div className="bg-gradient-to-r from-violet-600/20 to-fuchsia-600/20 border border-violet-400/50 rounded-xl p-6">
-          <h3 className="text-violet-200 font-bold text-xl mb-4 text-center">
-            🎪 AI Trading Bot Performance
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div>
-              <div className="text-green-400 text-2xl font-bold">+234%</div>
-              <div className="text-green-300 text-sm">Total Return</div>
-            </div>
-            <div>
-              <div className="text-violet-400 text-2xl font-bold">78%</div>
-              <div className="text-violet-300 text-sm">Win Rate</div>
-            </div>
-            <div>
-              <div className="text-blue-400 text-2xl font-bold">1.4%</div>
-              <div className="text-blue-300 text-sm">Max Drawdown</div>
-            </div>
-            <div>
-              <div className="text-orange-400 text-2xl font-bold">1,247</div>
-              <div className="text-orange-300 text-sm">Total Trades</div>
-            </div>
-          </div>
-          <div className="mt-4 text-center">
-            <Button className="bg-violet-600 hover:bg-violet-500 text-white px-6 py-2">
-              Enable AI Trading Bot
-            </Button>
-          </div>
+        {/* AI Reasoning */}
+        <div className="mt-4 p-4 bg-gray-900/50 rounded-lg">
+          <h4 className="text-sm font-semibold text-purple-400 mb-2">AI Analysis:</h4>
+          <p className="text-sm text-gray-300">{signal.reasoning}</p>
         </div>
 
-        {/* Risk Assessment */}
-        <div className="bg-violet-800/30 border border-violet-400/50 rounded-xl p-6">
-          <h3 className="text-violet-200 font-bold text-xl mb-4 text-center">
-            ⚖️ AI Risk Assessment
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="text-center">
-              <div className="text-green-400 text-2xl font-bold">LOW</div>
-              <div className="text-green-300 text-sm">Market Risk</div>
-              <div className="text-green-200 text-xs mt-1">Stable conditions detected</div>
-            </div>
-            <div className="text-center">
-              <div className="text-yellow-400 text-2xl font-bold">MEDIUM</div>
-              <div className="text-yellow-300 text-sm">Volatility Risk</div>
-              <div className="text-yellow-200 text-xs mt-1">Moderate price swings expected</div>
-            </div>
-            <div className="text-center">
-              <div className="text-green-400 text-2xl font-bold">LOW</div>
-              <div className="text-green-300 text-sm">Liquidity Risk</div>
-              <div className="text-green-200 text-xs mt-1">High liquidity across markets</div>
-            </div>
-          </div>
+        {/* Action Buttons */}
+        <div className="mt-4 flex gap-2">
+          <Button 
+            className="flex-1 bg-purple-600 hover:bg-purple-700"
+            onClick={() => {/* Implement copy trade */}}
+          >
+            <Zap className="w-4 h-4 mr-2" />
+            Copy Trade
+          </Button>
+          <Button 
+            variant="outline" 
+            className="flex-1"
+            onClick={() => setActiveSignal((prev) => (prev + 1) % aiSignals.length)}
+          >
+            Next Signal
+          </Button>
         </div>
-      </CardContent>
-    </Card>
+      </Card>
+
+      {/* AI Performance Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="p-4 bg-gray-900 border-gray-800">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm text-gray-400">Win Rate</span>
+            <Target className="w-4 h-4 text-green-500" />
+          </div>
+          <div className="text-2xl font-bold text-white">73.8%</div>
+          <div className="text-xs text-gray-500">Last 30 days</div>
+        </Card>
+
+        <Card className="p-4 bg-gray-900 border-gray-800">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm text-gray-400">Total Signals</span>
+            <Brain className="w-4 h-4 text-purple-500" />
+          </div>
+          <div className="text-2xl font-bold text-white">842</div>
+          <div className="text-xs text-gray-500">This month</div>
+        </Card>
+
+        <Card className="p-4 bg-gray-900 border-gray-800">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm text-gray-400">Avg Profit</span>
+            <TrendingUp className="w-4 h-4 text-green-500" />
+          </div>
+          <div className="text-2xl font-bold text-green-500">+18.5%</div>
+          <div className="text-xs text-gray-500">Per signal</div>
+        </Card>
+
+        <Card className="p-4 bg-gray-900 border-gray-800">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-sm text-gray-400">Active Bots</span>
+            <Zap className="w-4 h-4 text-yellow-500" />
+          </div>
+          <div className="text-2xl font-bold text-white">24</div>
+          <div className="text-xs text-gray-500">Running now</div>
+        </Card>
+      </div>
+    </div>
   );
-};
-
-export default AITradingInsights;
+}
