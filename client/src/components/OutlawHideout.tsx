@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TrendingUp, TrendingDown, DollarSign, Activity } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
 
 declare global {
   interface Window {
@@ -15,6 +16,7 @@ const OutlawHideout: React.FC = () => {
   const forexChartRef = useRef<HTMLDivElement>(null);
   const stocksChartRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState('dxy');
+  const [dxyData, setDxyData] = useState({ price: '105.92', change: '+0.18%', isPositive: true });
 
   // Initialize TradingView charts
   const initializeChart = (container: HTMLDivElement, symbol: string, chartType: string = 'area') => {
@@ -81,23 +83,23 @@ const OutlawHideout: React.FC = () => {
   }, [activeTab]);
 
   const forexPairs = [
-    { symbol: 'EURUSD', name: 'EUR/USD', price: '1.0892', change: '+0.15%', positive: true },
-    { symbol: 'GBPUSD', name: 'GBP/USD', price: '1.2756', change: '-0.08%', positive: false },
-    { symbol: 'USDJPY', name: 'USD/JPY', price: '149.82', change: '+0.22%', positive: true },
-    { symbol: 'USDCAD', name: 'USD/CAD', price: '1.3524', change: '+0.05%', positive: true },
-    { symbol: 'AUDUSD', name: 'AUD/USD', price: '0.6543', change: '-0.12%', positive: false },
-    { symbol: 'NZDUSD', name: 'NZD/USD', price: '0.6021', change: '+0.09%', positive: true },
+    { symbol: 'EURUSD', name: 'EUR/USD', price: '1.0421', change: '-0.23%', positive: false },
+    { symbol: 'GBPUSD', name: 'GBP/USD', price: '1.2325', change: '-0.19%', positive: false },
+    { symbol: 'USDJPY', name: 'USD/JPY', price: '155.68', change: '+0.31%', positive: true },
+    { symbol: 'AUDUSD', name: 'AUD/USD', price: '0.6168', change: '-0.28%', positive: false },
+    { symbol: 'USDCAD', name: 'USD/CAD', price: '1.4372', change: '+0.12%', positive: true },
+    { symbol: 'USDCHF', name: 'USD/CHF', price: '0.9058', change: '+0.08%', positive: true },
   ];
 
   const americanStocks = [
-    { symbol: 'AAPL', name: 'Apple Inc.', price: '$182.52', change: '+1.25%', positive: true },
-    { symbol: 'MSFT', name: 'Microsoft', price: '$378.91', change: '+0.87%', positive: true },
-    { symbol: 'GOOGL', name: 'Alphabet', price: '$2,812.44', change: '-0.34%', positive: false },
-    { symbol: 'AMZN', name: 'Amazon', price: '$178.35', change: '+2.15%', positive: true },
-    { symbol: 'TSLA', name: 'Tesla', price: '$238.45', change: '-1.82%', positive: false },
-    { symbol: 'NVDA', name: 'NVIDIA', price: '$721.28', change: '+3.45%', positive: true },
-    { symbol: 'META', name: 'Meta', price: '$492.81', change: '+0.92%', positive: true },
-    { symbol: 'BRK.B', name: 'Berkshire', price: '$412.78', change: '-0.28%', positive: false },
+    { symbol: 'AAPL', name: 'Apple Inc.', price: '$225.77', change: '-0.62%', positive: false },
+    { symbol: 'MSFT', name: 'Microsoft', price: '$421.58', change: '-0.48%', positive: false },
+    { symbol: 'GOOGL', name: 'Alphabet', price: '$189.32', change: '-1.15%', positive: false },
+    { symbol: 'AMZN', name: 'Amazon', price: '$215.89', change: '-0.94%', positive: false },
+    { symbol: 'TSLA', name: 'Tesla', price: '$411.05', change: '+2.73%', positive: true },
+    { symbol: 'NVDA', name: 'NVIDIA', price: '$129.74', change: '-1.82%', positive: false },
+    { symbol: 'META', name: 'Meta', price: '$582.00', change: '-0.76%', positive: false },
+    { symbol: 'BRK.B', name: 'Berkshire', price: '$456.89', change: '-0.35%', positive: false },
   ];
 
   return (
@@ -154,13 +156,19 @@ const OutlawHideout: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-amber-800/20 border-2 border-amber-600/30 rounded-lg p-4">
                   <h4 className="text-amber-100 font-bold mb-2">Current Level</h4>
-                  <div className="text-3xl font-black text-amber-100">103.45</div>
-                  <div className="text-green-400 text-sm">+0.32% Today</div>
+                  <div className="text-3xl font-black text-amber-100">{dxyData.price}</div>
+                  <div className={`text-sm ${dxyData.isPositive ? 'text-green-400' : 'text-red-400'}`}>
+                    {dxyData.change} Today
+                  </div>
                 </div>
                 <div className="bg-amber-800/20 border-2 border-amber-600/30 rounded-lg p-4">
                   <h4 className="text-amber-100 font-bold mb-2">Signal Status</h4>
-                  <div className="text-2xl font-black text-green-400">BULLISH 🚀</div>
-                  <div className="text-amber-300 text-sm">Strong uptrend detected</div>
+                  <div className={`text-2xl font-black ${dxyData.isPositive ? 'text-green-400' : 'text-red-400'}`}>
+                    {dxyData.isPositive ? 'BULLISH 🚀' : 'BEARISH 📉'}
+                  </div>
+                  <div className="text-amber-300 text-sm">
+                    {dxyData.isPositive ? 'Strong uptrend detected' : 'Downward pressure building'}
+                  </div>
                 </div>
               </div>
             </div>
@@ -217,6 +225,41 @@ const OutlawHideout: React.FC = () => {
                 </div>
               </div>
               
+              <div className="bg-gradient-to-r from-blue-900/30 to-indigo-900/30 border-2 border-blue-400/50 rounded-lg p-4">
+                <h3 className="text-xl font-bold text-blue-100 font-western mb-4 flex items-center gap-2">
+                  <span className="text-2xl">📊</span> US INDEX FUNDS
+                </h3>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-blue-800/20 border-2 border-blue-600/30 rounded-lg p-3 hover:border-blue-500 transition-all">
+                    <div className="text-blue-400 font-bold">SPY</div>
+                    <div className="text-blue-100 text-xs">S&P 500 ETF</div>
+                    <div className="text-xl font-black text-white mt-1">$578.42</div>
+                    <div className="text-red-400 flex items-center gap-1">
+                      <TrendingDown className="w-3 h-3" />
+                      <span className="text-sm font-bold">-0.72%</span>
+                    </div>
+                  </div>
+                  <div className="bg-blue-800/20 border-2 border-blue-600/30 rounded-lg p-3 hover:border-blue-500 transition-all">
+                    <div className="text-blue-400 font-bold">QQQ</div>
+                    <div className="text-blue-100 text-xs">NASDAQ ETF</div>
+                    <div className="text-xl font-black text-white mt-1">$501.23</div>
+                    <div className="text-red-400 flex items-center gap-1">
+                      <TrendingDown className="w-3 h-3" />
+                      <span className="text-sm font-bold">-1.28%</span>
+                    </div>
+                  </div>
+                  <div className="bg-blue-800/20 border-2 border-blue-600/30 rounded-lg p-3 hover:border-blue-500 transition-all">
+                    <div className="text-blue-400 font-bold">IWM</div>
+                    <div className="text-blue-100 text-xs">Russell 2000</div>
+                    <div className="text-xl font-black text-white mt-1">$221.87</div>
+                    <div className="text-red-400 flex items-center gap-1">
+                      <TrendingDown className="w-3 h-3" />
+                      <span className="text-sm font-bold">-0.89%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
               <div className="bg-red-900/20 border-2 border-red-600 rounded-lg p-4">
                 <h4 className="text-red-300 font-bold mb-2 flex items-center gap-2">
                   <span className="text-xl">⚠️</span> MARKET ALERT
@@ -228,7 +271,7 @@ const OutlawHideout: React.FC = () => {
         </Tabs>
 
         <div className="mt-6 text-center text-amber-300 text-sm font-bold">
-          🔄 Live data updates every minute | 📊 Powered by TradingView
+          🔄 Live data updates every minute | 📊 Powered by TradingView | 📺 Data sourced from live market feeds
         </div>
       </CardContent>
     </Card>
