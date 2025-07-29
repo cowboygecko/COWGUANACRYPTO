@@ -34,10 +34,10 @@ const TradingViewChart: React.FC<TradingViewChartProps> = ({ selectedToken, isLo
       'ADA/USDT': 'BINANCE:ADAUSDT',
       'Sheriff\'s Badge': 'BINANCE:BTCUSDT', // Bitcoin mapping
       'Cowboy Boots': 'BINANCE:ETHUSDT',    // Ethereum mapping
-      'Golden Lasso': 'BINANCE:XRPUSDT',    // XRP mapping
+      'Golden Lasso': 'BINANCE:SOLUSDT',    // Solana mapping - FIXED
       'Wild Stallion': 'BINANCE:DOGEUSDT',  // Dogecoin mapping
-      'Desert Cactus': 'BINANCE:ADAUSDT',   // Cardano mapping
-      'Outlaw\'s Bounty': 'BINANCE:SOLUSDT' // Solana mapping
+      'Desert Cactus': 'BINANCE:XRPUSDT',   // XRP mapping - FIXED
+      'Outlaw\'s Bounty': 'BINANCE:ADAUSDT' // Cardano mapping
     };
     
     return symbolMap[tokenName] || 'BINANCE:BTCUSDT';
@@ -159,7 +159,7 @@ const TradingViewChart: React.FC<TradingViewChartProps> = ({ selectedToken, isLo
               <h2 className="font-western text-secondary">{selectedToken?.name || 'BTC/USDT'}</h2>
               {selectedToken && (
                 <div className="text-xs text-neutral">
-                  ${selectedToken.currentPrice.toFixed(4)} 
+                  ${selectedToken.currentPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 
                   <span className={selectedToken.priceChange24h >= 0 ? 'text-green-400' : 'text-red-400'}>
                     {selectedToken.priceChange24h >= 0 ? ' +' : ' '}{selectedToken.priceChange24h.toFixed(2)}%
                   </span>
