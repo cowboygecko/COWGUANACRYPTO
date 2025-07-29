@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,41 +7,133 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import HelpTooltip from '@/components/HelpTooltip';
+import { useQuery } from '@tanstack/react-query';
+import { formatPrice } from '@shared/utils';
+import type { Token } from '@shared/schema';
 
 const SpotTrading: React.FC = () => {
   const [orderType, setOrderType] = useState('market');
   const [buyAmount, setBuyAmount] = useState('');
   const [sellAmount, setSellAmount] = useState('');
   const [limitPrice, setLimitPrice] = useState('');
+  const [selectedPair, setSelectedPair] = useState('BTC/USDT');
 
-  const spotPairs = [
-    { pair: "BTC/USDT", price: "$63,245", change: "+2.3%", volume: "$2.1B" },
-    { pair: "ETH/USDT", price: "$3,412", change: "+3.7%", volume: "$987M" },
-    { pair: "SOL/USDT", price: "$187.45", change: "+15.3%", volume: "$543M" },
-    { pair: "XRP/USDT", price: "$3.17", change: "-1.2%", volume: "$321M" }
-  ];
+  // Fetch real token prices
+  const { data: tokens } = useQuery<Token[]>({ 
+    queryKey: ['/api/tokens'],
+    refetchInterval: 10000 // Refetch every 10 seconds for real-time updates
+  });
 
-  const orderBook = {
-    asks: [
-      { price: "63,255", amount: "0.234", total: "14,802" },
-      { price: "63,260", amount: "0.512", total: "32,389" },
-      { price: "63,265", amount: "0.187", total: "11,831" },
-      { price: "63,270", amount: "0.891", total: "56,374" }
-    ],
-    bids: [
-      { price: "63,240", amount: "0.412", total: "26,055" },
-      { price: "63,235", amount: "0.634", total: "40,090" },
-      { price: "63,230", amount: "0.923", total: "58,361" },
-      { price: "63,225", amount: "0.156", total: "9,863" }
-    ]
+  // Map western tokens to real trading pairs with current prices
+  const getSpotPairs = () => {
+    if (!tokens) return [];
+    
+    // Find specific tokens by their western names
+    const btcToken = tokens.find(t => t.name === "Sheriff's Badge"); // BTC
+    const ethToken = tokens.find(t => t.name === "Cowboy Boots"); // ETH
+    const solToken = tokens.find(t => t.name === "Golden Lasso"); // SOL
+    const xrpToken = tokens.find(t => t.name === "Desert Cactus"); // XRP
+    
+    return [
+      { 
+        pair: "BTC/USDT", 
+        price: btcToken ? formatPrice(btcToken.currentPrice) : "$0",
+        change: btcToken ? `${btcToken.priceChange24h >= 0 ? '+' : ''}${btcToken.priceChange24h.toFixed(2)}%` : "+0%",
+        volume: btcToken ? `$${(btcToken.volume24h / 1000000).toFixed(1)}M` : "$0M",
+        rawPrice: btcToken?.currentPrice || 0
+      },
+      { 
+        pair: "ETH/USDT", 
+        price: ethToken ? formatPrice(ethToken.currentPrice) : "$0",
+        change: ethToken ? `${ethToken.priceChange24h >= 0 ? '+' : ''}${ethToken.priceChange24h.toFixed(2)}%` : "+0%",
+        volume: ethToken ? `$${(ethToken.volume24h / 1000000).toFixed(1)}M` : "$0M",
+        rawPrice: ethToken?.currentPrice || 0
+      },
+      { 
+        pair: "SOL/USDT", 
+        price: solToken ? formatPrice(solToken.currentPrice) : "$0",
+        change: solToken ? `${solToken.priceChange24h >= 0 ? '+' : ''}${solToken.priceChange24h.toFixed(2)}%` : "+0%",
+        volume: solToken ? `$${(solToken.volume24h / 1000000).toFixed(1)}M` : "$0M",
+        rawPrice: solToken?.currentPrice || 0
+      },
+      { 
+        pair: "XRP/USDT", 
+        price: xrpToken ? formatPrice(xrpToken.currentPrice) : "$0",
+        change: xrpToken ? `${xrpToken.priceChange24h >= 0 ? '+' : ''}${xrpToken.priceChange24h.toFixed(2)}%` : "+0%",
+        volume: xrpToken ? `$${(xrpToken.volume24h / 1000000).toFixed(1)}M` : "$0M",
+        rawPrice: xrpToken?.currentPrice || 0
+      }
+    ];
   };
 
-  const recentTrades = [
-    { time: "12:34:56", price: "63,245", amount: "0.123", side: "buy" },
-    { time: "12:34:54", price: "63,242", amount: "0.456", side: "sell" },
-    { time: "12:34:52", price: "63,248", amount: "0.789", side: "buy" },
-    { time: "12:34:50", price: "63,241", amount: "0.234", side: "sell" }
-  ];
+  const spotPairs = getSpotPairs();
+
+  // Get current selected pair's price
+  const currentPair = spotPairs.find(p => p.pair === selectedPair);
+  const currentPrice = currentPair?.rawPrice || 0;
+
+  // Generate realistic order book based on current price
+  const generateOrderBook = () => {
+    if (!currentPrice) return { asks: [], bids: [] };
+    
+    const asks = [];
+    const bids = [];
+    
+    // Generate asks (sell orders) above current price
+    for (let i = 1; i <= 4; i++) {
+      const price = currentPrice + (i * 0.001 * currentPrice); // 0.1% increments
+      const amount = (Math.random() * 0.8 + 0.1).toFixed(3);
+      const total = (price * parseFloat(amount)).toFixed(0);
+      asks.push({
+        price: price.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+        amount,
+        total: total.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      });
+    }
+    
+    // Generate bids (buy orders) below current price
+    for (let i = 1; i <= 4; i++) {
+      const price = currentPrice - (i * 0.001 * currentPrice); // 0.1% decrements
+      const amount = (Math.random() * 0.8 + 0.1).toFixed(3);
+      const total = (price * parseFloat(amount)).toFixed(0);
+      bids.push({
+        price: price.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+        amount,
+        total: total.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+      });
+    }
+    
+    return { asks, bids };
+  };
+
+  const orderBook = generateOrderBook();
+
+  // Generate recent trades based on current price
+  const generateRecentTrades = () => {
+    if (!currentPrice) return [];
+    
+    const trades = [];
+    const now = new Date();
+    
+    for (let i = 0; i < 4; i++) {
+      const time = new Date(now.getTime() - i * 2000); // 2 seconds apart
+      const variance = (Math.random() - 0.5) * 0.002 * currentPrice; // 0.2% variance
+      const price = currentPrice + variance;
+      const amount = (Math.random() * 0.8 + 0.1).toFixed(3);
+      const side = Math.random() > 0.5 ? "buy" : "sell";
+      
+      trades.push({
+        time: time.toLocaleTimeString('en-US', { hour12: false }),
+        price: price.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+        amount,
+        side
+      });
+    }
+    
+    return trades;
+  };
+  
+  const recentTrades = generateRecentTrades();
 
   return (
     <Card className="bg-gradient-to-br from-amber-900/40 via-orange-900/40 to-red-900/40 border-2 border-amber-400/70 shadow-2xl shadow-amber-500/30">
@@ -69,7 +161,10 @@ const SpotTrading: React.FC = () => {
             {spotPairs.map((pair, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4 hover:bg-amber-700/30 transition-all cursor-pointer transform hover:scale-105"
+                onClick={() => setSelectedPair(pair.pair)}
+                className={`bg-gradient-to-br from-amber-800/30 to-orange-800/30 border-2 border-amber-400/50 rounded-lg p-4 hover:bg-amber-700/30 transition-all cursor-pointer transform hover:scale-105 ${
+                  selectedPair === pair.pair ? 'ring-2 ring-amber-400 bg-amber-700/40' : ''
+                }`}
               >
                 <div className="text-white font-bold">{pair.pair}</div>
                 <div className="text-amber-200 text-lg font-western">{pair.price}</div>
@@ -109,8 +204,12 @@ const SpotTrading: React.FC = () => {
             {/* Current Price */}
             <div className="border-y-2 border-amber-400/50 py-2 mb-4 bg-gradient-to-r from-amber-900/20 to-orange-900/20">
               <div className="text-center">
-                <div className="text-3xl font-bold text-amber-100 font-western">$63,245</div>
-                <div className="text-green-400 text-sm">+$1,452 (+2.3%)</div>
+                <div className="text-3xl font-bold text-amber-100 font-western">
+                  {currentPair?.price || '$0'}
+                </div>
+                <div className={`text-sm ${currentPair?.change.startsWith('+') ? 'text-green-400' : 'text-red-400'}`}>
+                  {currentPair?.change || '+0%'}
+                </div>
               </div>
             </div>
 
@@ -195,13 +294,13 @@ const SpotTrading: React.FC = () => {
                   <div className="flex justify-between">
                     <span className="text-amber-400">Total (USDT)</span>
                     <span className="text-amber-100 font-bold font-western">
-                      ${buyAmount && selectedToken ? (parseFloat(buyAmount) * selectedToken.currentPrice).toFixed(2) : '0.00'}
+                      ${buyAmount && currentPrice ? (parseFloat(buyAmount) * currentPrice).toFixed(2) : '0.00'}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-amber-400">Saloon Fee (0.1%)</span>
                     <span className="text-amber-100">
-                      ${buyAmount && selectedToken ? (parseFloat(buyAmount) * selectedToken.currentPrice * 0.001).toFixed(2) : '0.00'}
+                      ${buyAmount && currentPrice ? (parseFloat(buyAmount) * currentPrice * 0.001).toFixed(2) : '0.00'}
                     </span>
                   </div>
                 </div>
