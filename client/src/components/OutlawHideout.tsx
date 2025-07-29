@@ -12,7 +12,6 @@ declare global {
 }
 
 const OutlawHideout: React.FC = () => {
-  const dxyChartRef = useRef<HTMLDivElement>(null);
   const forexChartRef = useRef<HTMLDivElement>(null);
   const stocksChartRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState('dxy');
@@ -65,9 +64,7 @@ const OutlawHideout: React.FC = () => {
     script.src = 'https://s3.tradingview.com/tv.js';
     script.async = true;
     script.onload = () => {
-      if (activeTab === 'dxy' && dxyChartRef.current) {
-        initializeChart(dxyChartRef.current, 'TVC:DXY', 'area');
-      } else if (activeTab === 'forex' && forexChartRef.current) {
+      if (activeTab === 'forex' && forexChartRef.current) {
         initializeChart(forexChartRef.current, 'FX:EURUSD', 'candlestick');
       } else if (activeTab === 'stocks' && stocksChartRef.current) {
         initializeChart(stocksChartRef.current, 'NASDAQ:AAPL', 'candlestick');
@@ -149,8 +146,16 @@ const OutlawHideout: React.FC = () => {
                 <h3 className="text-2xl font-bold text-amber-100 font-western mb-2 flex items-center gap-2">
                   <span className="text-3xl">💵</span> US DOLLAR INDEX (DXY)
                 </h3>
-                <p className="text-amber-300 mb-4">Live signal tracking the strength of the US Dollar against major currencies</p>
-                <div ref={dxyChartRef} className="h-[400px] bg-black/50 rounded-lg border border-amber-600/30" />
+                <p className="text-amber-300 mb-4">🔴 LIVE - Real-time streaming with no delays. Track the mighty dollar's strength instantly!</p>
+                <div className="h-[400px] bg-black/50 rounded-lg border border-amber-600/30 overflow-hidden">
+                  <iframe 
+                    src="https://www.investing.com/currency/us-dollar-index-streaming-chart"
+                    className="w-full h-full rounded-lg"
+                    frameBorder="0"
+                    title="Live DXY Chart - Real-time US Dollar Index"
+                    style={{ border: 'none' }}
+                  />
+                </div>
               </div>
               
               <div className="grid grid-cols-2 gap-4">
@@ -271,7 +276,7 @@ const OutlawHideout: React.FC = () => {
         </Tabs>
 
         <div className="mt-6 text-center text-amber-300 text-sm font-bold">
-          🔄 Live data updates every minute | 📊 Powered by TradingView | 📺 Data sourced from live market feeds
+          🔴 LIVE - Real-time streaming data | 📊 DXY: Investing.com | 📺 Charts: TradingView | No delays, accurate pricing
         </div>
       </CardContent>
     </Card>
