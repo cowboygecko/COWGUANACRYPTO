@@ -33,16 +33,33 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, closeSidebar }) => {
         <ul className="space-y-2">
           {NAV_ITEMS.map((item) => (
             <li key={item.name}>
-              <Link 
-                href={item.path} 
-                onClick={closeSidebar}
-                className={cn(
-                  location === item.path ? 'nav-item-active' : 'nav-item'
-                )}
-              >
-                <i className={`fas fa-${item.icon} w-6`}></i>
-                <span>{item.name}</span>
-              </Link>
+              {item.path.startsWith('/#') ? (
+                <button
+                  onClick={() => {
+                    const elementId = item.path.substring(2); // Remove '/#'
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                      element.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    closeSidebar();
+                  }}
+                  className="nav-item w-full text-left"
+                >
+                  <i className={`fas fa-${item.icon} w-6`}></i>
+                  <span>{item.name}</span>
+                </button>
+              ) : (
+                <Link 
+                  href={item.path} 
+                  onClick={closeSidebar}
+                  className={cn(
+                    location === item.path ? 'nav-item-active' : 'nav-item'
+                  )}
+                >
+                  <i className={`fas fa-${item.icon} w-6`}></i>
+                  <span>{item.name}</span>
+                </Link>
+              )}
             </li>
           ))}
         </ul>

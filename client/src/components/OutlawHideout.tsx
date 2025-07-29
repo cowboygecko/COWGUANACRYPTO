@@ -100,7 +100,7 @@ const OutlawHideout: React.FC = () => {
   ];
 
   return (
-    <Card className="bg-gradient-to-br from-gray-900 via-amber-900/20 to-red-900/20 border-3 border-amber-500 shadow-2xl shadow-amber-500/50">
+    <Card id="outlaw-hideout" className="bg-gradient-to-br from-gray-900 via-amber-900/20 to-red-900/20 border-3 border-amber-500 shadow-2xl shadow-amber-500/50">
       <CardHeader className="pb-4">
         <div className="text-center">
           <Badge className="bg-gradient-to-r from-red-800 to-amber-700 text-white px-8 py-4 text-2xl font-bold mb-4 shadow-2xl border-2 border-amber-500">
