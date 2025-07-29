@@ -4,28 +4,61 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
+import { useQuery } from '@tanstack/react-query';
+import { formatPrice } from '@shared/utils';
+import type { Token } from '@shared/schema';
 
 const SpotTradingAdvanced: React.FC = () => {
   const [selectedPair, setSelectedPair] = useState('BTC/USDT');
 
+  // Fetch real token prices
+  const { data: tokens } = useQuery<Token[]>({ 
+    queryKey: ['/api/tokens'],
+    refetchInterval: 10000 // Refetch every 10 seconds for real-time updates
+  });
+
+  // Get specific token data
+  const btcToken = tokens?.find(t => t.name === "Sheriff's Badge");
+  const ethToken = tokens?.find(t => t.name === "Cowboy Boots");
+  const solToken = tokens?.find(t => t.name === "Golden Lasso");
+  const xrpToken = tokens?.find(t => t.name === "Desert Cactus");
+  const adaToken = tokens?.find(t => t.name === "Outlaw's Bounty");
+  const dogeToken = tokens?.find(t => t.name === "Wild Stallion");
+  
   const marketStats = [
-    { label: "24h Volume", value: "$2.1B", change: "+12.5%" },
-    { label: "Market Cap", value: "$1.2T", change: "+3.2%" },
+    { label: "24h Volume", value: btcToken ? `$${(btcToken.volume24h / 1000000000).toFixed(1)}B` : "$0B", change: btcToken ? `${btcToken.priceChange24h >= 0 ? '+' : ''}${btcToken.priceChange24h.toFixed(1)}%` : "+0%" },
+    { label: "Market Cap", value: btcToken ? `$${(btcToken.currentPrice * 19500000 / 1000000000000).toFixed(1)}T` : "$0T", change: "+3.2%" },
     { label: "Circulating Supply", value: "19.5M BTC", change: "0%" },
     { label: "All Time High", value: "$69,000", change: "-8.3%" }
   ];
 
   const spotOrders = [
-    { id: 1, pair: "BTC/USDT", side: "BUY", type: "LIMIT", price: "62,500", amount: "0.5", filled: "20%", status: "OPEN" },
-    { id: 2, pair: "ETH/USDT", side: "SELL", type: "MARKET", price: "3,412", amount: "2.0", filled: "100%", status: "FILLED" },
-    { id: 3, pair: "SOL/USDT", side: "BUY", type: "LIMIT", price: "185", amount: "10", filled: "0%", status: "OPEN" }
+    { id: 1, pair: "BTC/USDT", side: "BUY", type: "LIMIT", price: btcToken ? btcToken.currentPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "0", amount: "0.5", filled: "20%", status: "OPEN" },
+    { id: 2, pair: "ETH/USDT", side: "SELL", type: "MARKET", price: ethToken ? ethToken.currentPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "0", amount: "2.0", filled: "100%", status: "FILLED" },
+    { id: 3, pair: "SOL/USDT", side: "BUY", type: "LIMIT", price: solToken ? solToken.currentPrice.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "0", amount: "10", filled: "0%", status: "OPEN" },
+    { id: 4, pair: "XRP/USDT", side: "SELL", type: "LIMIT", price: xrpToken ? xrpToken.currentPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "0", amount: "100", filled: "50%", status: "OPEN" },
+    { id: 5, pair: "ADA/USDT", side: "BUY", type: "MARKET", price: adaToken ? adaToken.currentPrice.toFixed(3).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "0", amount: "50", filled: "100%", status: "FILLED" }
   ];
 
   const tradingPairs = [
-    { category: "USDT Markets", pairs: ["BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT", "ADA/USDT", "AVAX/USDT"] },
-    { category: "BTC Markets", pairs: ["ETH/BTC", "SOL/BTC", "XRP/BTC", "ADA/BTC", "LINK/BTC", "DOT/BTC"] },
-    { category: "ETH Markets", pairs: ["SOL/ETH", "XRP/ETH", "LINK/ETH", "UNI/ETH", "AAVE/ETH", "SNX/ETH"] }
+    { category: "USDT Markets", pairs: ["BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT", "ADA/USDT", "DOGE/USDT"] },
+    { category: "BTC Markets", pairs: ["ETH/BTC", "SOL/BTC", "XRP/BTC", "ADA/BTC", "DOGE/BTC"] },
+    { category: "ETH Markets", pairs: ["SOL/ETH", "XRP/ETH", "ADA/ETH", "DOGE/ETH"] }
   ];
+
+  // Get current pair price
+  const getCurrentPairPrice = () => {
+    const [base] = selectedPair.split('/');
+    switch(base) {
+      case 'BTC': return btcToken ? formatPrice(btcToken.currentPrice) : '$0';
+      case 'ETH': return ethToken ? formatPrice(ethToken.currentPrice) : '$0';
+      case 'SOL': return solToken ? formatPrice(solToken.currentPrice) : '$0';
+      case 'XRP': return xrpToken ? formatPrice(xrpToken.currentPrice) : '$0';
+      case 'ADA': return adaToken ? formatPrice(adaToken.currentPrice) : '$0';
+      case 'DOGE': return dogeToken ? formatPrice(dogeToken.currentPrice) : '$0';
+      default: return '$0';
+    }
+  };
 
   const advancedOrderTypes = [
     { name: "Stop-Limit", description: "Trigger a limit order at a specific price", icon: "🎯" },
@@ -65,6 +98,13 @@ const SpotTradingAdvanced: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Current Selected Pair Price */}
+        <div className="bg-gradient-to-r from-amber-600/20 via-orange-600/20 to-red-600/20 border-2 border-amber-400/50 rounded-xl p-4 text-center">
+          <div className="text-amber-300 text-lg font-bold mb-2">CURRENT BATTLEGROUND</div>
+          <div className="text-3xl font-black text-amber-100 font-western">{selectedPair}</div>
+          <div className="text-4xl font-black text-amber-100 mt-2">{getCurrentPairPrice()}</div>
         </div>
 
         {/* Trading Pairs Selection */}

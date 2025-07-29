@@ -93,7 +93,7 @@ const Trading: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-amber-400/10 via-orange-300/10 to-red-400/10 animate-pulse"></div>
         <div className="relative z-10">
         <div className="text-center mb-6">
-          <h1 className="text-6xl font-bold bg-gradient-to-r from-amber-300 via-orange-300 to-red-300 bg-clip-text text-transparent mb-4 animate-pulse drop-shadow-2xl">
+          <h1 className="text-6xl font-bold bg-gradient-to-r from-amber-300 via-orange-300 to-red-300 bg-clip-text text-transparent mb-4 animate-pulse drop-shadow-2xl tracking-wider">
             🤠 Welcome to Cowguana
           </h1>
           <p className="text-xl text-amber-200 mb-4">The Wild West of Crypto Trading & Entertainment</p>
