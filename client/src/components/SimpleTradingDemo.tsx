@@ -6,6 +6,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import HelpTooltip from '@/components/HelpTooltip';
+import { useQuery } from '@tanstack/react-query';
+import { formatPrice } from '@shared/utils';
+import type { Token } from '@shared/schema';
 
 const SimpleTradingDemo: React.FC = () => {
   const [asset, setAsset] = useState('BTC');
@@ -14,11 +17,23 @@ const SimpleTradingDemo: React.FC = () => {
   const [leverage, setLeverage] = useState(1);
   const [tradeLog, setTradeLog] = useState<string[]>([]);
 
+  // Fetch real token prices
+  const { data: tokens } = useQuery<Token[]>({ 
+    queryKey: ['/api/tokens'],
+    refetchInterval: 10000 // Refetch every 10 seconds for real-time updates
+  });
+
+  // Get specific token data
+  const btcToken = tokens?.find(t => t.name === "Sheriff's Badge");
+  const ethToken = tokens?.find(t => t.name === "Cowboy Boots");
+  const solToken = tokens?.find(t => t.name === "Golden Lasso");
+  const xrpToken = tokens?.find(t => t.name === "Desert Cactus");
+
   const prices = {
-    BTC: 63000,
-    ETH: 3400,
-    SOL: 187,
-    XRP: 3.17
+    BTC: btcToken?.currentPrice || 118000,
+    ETH: ethToken?.currentPrice || 3780,
+    SOL: solToken?.currentPrice || 183,
+    XRP: xrpToken?.currentPrice || 3.13
   };
 
   const handleTrade = () => {
@@ -26,7 +41,7 @@ const SimpleTradingDemo: React.FC = () => {
     const size = (amount * leverage) / entryPrice;
     const timestamp = new Date().toLocaleTimeString();
     
-    const logEntry = `[${timestamp}] ${direction === 'BUY' ? '🟢 LONG' : '🔴 SHORT'} ${asset}/USDT - $${amount} at $${entryPrice} (${leverage}x leverage), size: ${size.toFixed(4)} ${asset}`;
+    const logEntry = `[${timestamp}] ${direction === 'BUY' ? '🟢 LONG' : '🔴 SHORT'} ${asset}/USDT - $${amount} at $${entryPrice.toLocaleString()} (${leverage}x leverage), size: ${size.toFixed(4)} ${asset}`;
     
     setTradeLog(prev => [logEntry, ...prev.slice(0, 9)]); // Keep last 10 trades
   };
@@ -127,22 +142,55 @@ const SimpleTradingDemo: React.FC = () => {
 
           {/* Current Prices */}
           <div className="space-y-4">
-            <h3 className="text-white font-bold text-lg">Current Prices</h3>
-            {Object.entries(prices).map(([symbol, price]) => (
-              <div
-                key={symbol}
-                className={`p-3 rounded-lg border transition-all ${
-                  asset === symbol 
-                    ? 'bg-amber-600/20 border-amber-400/60' 
-                    : 'bg-gray-800/50 border-gray-600/50'
-                }`}
-              >
-                <div className="flex justify-between items-center">
-                  <span className="text-white font-medium">{symbol}/USDT</span>
-                  <span className="text-green-400 font-bold">${price.toLocaleString()}</span>
+            <h3 className="text-amber-100 font-bold text-xl font-western flex items-center gap-2">
+              <span className="text-2xl">💰</span> LIVE BOUNTY BOARD
+            </h3>
+            <div className="bg-gradient-to-br from-amber-900/30 to-orange-900/30 border-2 border-amber-400/50 rounded-lg p-4">
+              {Object.entries(prices).map(([symbol, price]) => (
+                <div
+                  key={symbol}
+                  className={`p-4 rounded-lg border-2 transition-all transform hover:scale-105 mb-3 ${
+                    asset === symbol 
+                      ? 'bg-gradient-to-r from-amber-600/40 to-orange-600/40 border-amber-400 shadow-lg shadow-amber-500/30' 
+                      : 'bg-amber-800/20 border-amber-600/30 hover:border-amber-500/50'
+                  }`}
+                >
+                  <div className="flex justify-between items-center">
+                    <span className="text-amber-100 font-bold font-western text-lg">{symbol}/USDT</span>
+                    <div className="text-right">
+                      <span className="text-amber-100 font-black text-2xl">${formatPrice(price)}</span>
+                      {tokens && (
+                        <div className="text-xs text-amber-300">
+                          {symbol === 'BTC' && btcToken?.priceChange24h && (
+                            <span className={btcToken.priceChange24h >= 0 ? 'text-green-400' : 'text-red-400'}>
+                              {btcToken.priceChange24h >= 0 ? '+' : ''}{btcToken.priceChange24h.toFixed(2)}%
+                            </span>
+                          )}
+                          {symbol === 'ETH' && ethToken?.priceChange24h && (
+                            <span className={ethToken.priceChange24h >= 0 ? 'text-green-400' : 'text-red-400'}>
+                              {ethToken.priceChange24h >= 0 ? '+' : ''}{ethToken.priceChange24h.toFixed(2)}%
+                            </span>
+                          )}
+                          {symbol === 'SOL' && solToken?.priceChange24h && (
+                            <span className={solToken.priceChange24h >= 0 ? 'text-green-400' : 'text-red-400'}>
+                              {solToken.priceChange24h >= 0 ? '+' : ''}{solToken.priceChange24h.toFixed(2)}%
+                            </span>
+                          )}
+                          {symbol === 'XRP' && xrpToken?.priceChange24h && (
+                            <span className={xrpToken.priceChange24h >= 0 ? 'text-green-400' : 'text-red-400'}>
+                              {xrpToken.priceChange24h >= 0 ? '+' : ''}{xrpToken.priceChange24h.toFixed(2)}%
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
+              ))}
+              <div className="text-center mt-4 text-amber-300 text-sm font-bold">
+                🔄 Prices update every 10 seconds
               </div>
-            ))}
+            </div>
           </div>
         </div>
 
