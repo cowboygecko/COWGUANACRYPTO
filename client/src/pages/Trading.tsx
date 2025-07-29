@@ -35,6 +35,7 @@ import MobileOptimized from '@/components/MobileOptimized';
 import InstitutionalGrade from '@/components/InstitutionalGrade';
 import SpotTrading from '@/components/SpotTrading';
 import SpotTradingAdvanced from '@/components/SpotTradingAdvanced';
+import OutlawHideout from '@/components/OutlawHideout';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -272,6 +273,21 @@ const Trading: React.FC = () => {
               <Button className="mt-4 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-white w-full py-3 text-lg font-bold shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-yellow-300/50"
                      onClick={() => window.location.href = '/chess'}>
                 ⚔️ Play Chess
+              </Button>
+            </CardContent>
+            </div>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-red-400/50 to-amber-400/50 border-3 border-red-300/80 hover:scale-110 transition-all duration-500 cursor-pointer group shadow-2xl shadow-red-500/40 hover:shadow-red-400/60 backdrop-blur-sm overflow-hidden relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-red-300/10 to-amber-300/10 animate-pulse group-hover:animate-none"></div>
+            <div className="relative z-10">
+            <CardContent className="p-8 text-center">
+              <div className="text-5xl mb-4 group-hover:animate-spin">💵</div>
+              <h3 className="text-red-100 font-bold text-xl mb-3 drop-shadow-lg">Dollar Fortress</h3>
+              <p className="text-red-200 text-base mb-4">Track DXY, forex & US stocks</p>
+              <Button className="mt-4 bg-gradient-to-r from-red-500 to-amber-500 hover:from-red-400 hover:to-amber-400 text-white w-full py-3 text-lg font-bold shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-red-300/50"
+                     onClick={() => document.getElementById('outlaw-hideout')?.scrollIntoView({ behavior: 'smooth' })}>
+                🦅 View Markets
               </Button>
             </CardContent>
             </div>
@@ -618,6 +634,11 @@ const Trading: React.FC = () => {
       {/* Advanced Spot Trading Section */}
       <section className="py-8 mb-8">
         <SpotTradingAdvanced />
+      </section>
+
+      {/* Outlaw Hideout - America Section */}
+      <section className="py-8 mb-8" id="outlaw-hideout">
+        <OutlawHideout />
       </section>
 
       {/* Simple Trading Demo Section */}

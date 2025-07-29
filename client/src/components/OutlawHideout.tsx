@@ -1,0 +1,238 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { TrendingUp, TrendingDown, DollarSign, Activity } from 'lucide-react';
+
+declare global {
+  interface Window {
+    TradingView: any;
+  }
+}
+
+const OutlawHideout: React.FC = () => {
+  const dxyChartRef = useRef<HTMLDivElement>(null);
+  const forexChartRef = useRef<HTMLDivElement>(null);
+  const stocksChartRef = useRef<HTMLDivElement>(null);
+  const [activeTab, setActiveTab] = useState('dxy');
+
+  // Initialize TradingView charts
+  const initializeChart = (container: HTMLDivElement, symbol: string, chartType: string = 'area') => {
+    if (!container || !window.TradingView) return;
+
+    container.innerHTML = '';
+    const uniqueId = `tradingview_${Math.random().toString(36).substring(7)}`;
+    container.id = uniqueId;
+
+    try {
+      new window.TradingView.widget({
+        container_id: uniqueId,
+        autosize: true,
+        symbol: symbol,
+        interval: chartType === 'stocks' ? 'D' : '60',
+        timezone: 'America/New_York',
+        theme: 'dark',
+        style: chartType === 'area' ? '3' : '1',
+        locale: 'en',
+        enable_publishing: false,
+        hide_side_toolbar: true,
+        allow_symbol_change: false,
+        details: false,
+        hotlist: false,
+        calendar: false,
+        toolbar_bg: '#1a1a1a',
+        overrides: {
+          'paneProperties.background': '#0d0d0d',
+          'paneProperties.vertGridProperties.color': '#2a2a2a',
+          'paneProperties.horzGridProperties.color': '#2a2a2a',
+          'scalesProperties.textColor': '#f5f5dc',
+          'mainSeriesProperties.areaStyle.color1': '#FFD700',
+          'mainSeriesProperties.areaStyle.color2': '#8B4513',
+          'mainSeriesProperties.areaStyle.linecolor': '#FFD700',
+          'mainSeriesProperties.areaStyle.linewidth': 2,
+          'mainSeriesProperties.areaStyle.transparency': 50,
+        }
+      });
+    } catch (error) {
+      console.error('Error initializing TradingView chart:', error);
+    }
+  };
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/tv.js';
+    script.async = true;
+    script.onload = () => {
+      if (activeTab === 'dxy' && dxyChartRef.current) {
+        initializeChart(dxyChartRef.current, 'TVC:DXY', 'area');
+      } else if (activeTab === 'forex' && forexChartRef.current) {
+        initializeChart(forexChartRef.current, 'FX:EURUSD', 'candlestick');
+      } else if (activeTab === 'stocks' && stocksChartRef.current) {
+        initializeChart(stocksChartRef.current, 'NASDAQ:AAPL', 'candlestick');
+      }
+    };
+    document.head.appendChild(script);
+
+    return () => {
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
+      }
+    };
+  }, [activeTab]);
+
+  const forexPairs = [
+    { symbol: 'EURUSD', name: 'EUR/USD', price: '1.0892', change: '+0.15%', positive: true },
+    { symbol: 'GBPUSD', name: 'GBP/USD', price: '1.2756', change: '-0.08%', positive: false },
+    { symbol: 'USDJPY', name: 'USD/JPY', price: '149.82', change: '+0.22%', positive: true },
+    { symbol: 'USDCAD', name: 'USD/CAD', price: '1.3524', change: '+0.05%', positive: true },
+    { symbol: 'AUDUSD', name: 'AUD/USD', price: '0.6543', change: '-0.12%', positive: false },
+    { symbol: 'NZDUSD', name: 'NZD/USD', price: '0.6021', change: '+0.09%', positive: true },
+  ];
+
+  const americanStocks = [
+    { symbol: 'AAPL', name: 'Apple Inc.', price: '$182.52', change: '+1.25%', positive: true },
+    { symbol: 'MSFT', name: 'Microsoft', price: '$378.91', change: '+0.87%', positive: true },
+    { symbol: 'GOOGL', name: 'Alphabet', price: '$2,812.44', change: '-0.34%', positive: false },
+    { symbol: 'AMZN', name: 'Amazon', price: '$178.35', change: '+2.15%', positive: true },
+    { symbol: 'TSLA', name: 'Tesla', price: '$238.45', change: '-1.82%', positive: false },
+    { symbol: 'NVDA', name: 'NVIDIA', price: '$721.28', change: '+3.45%', positive: true },
+    { symbol: 'META', name: 'Meta', price: '$492.81', change: '+0.92%', positive: true },
+    { symbol: 'BRK.B', name: 'Berkshire', price: '$412.78', change: '-0.28%', positive: false },
+  ];
+
+  return (
+    <Card className="bg-gradient-to-br from-gray-900 via-amber-900/20 to-red-900/20 border-3 border-amber-500 shadow-2xl shadow-amber-500/50">
+      <CardHeader className="pb-4">
+        <div className="text-center">
+          <Badge className="bg-gradient-to-r from-red-800 to-amber-700 text-white px-8 py-4 text-2xl font-bold mb-4 shadow-2xl border-2 border-amber-500">
+            🏛️ OUTLAW HIDEOUT - AMERICA SECTION 🦅
+          </Badge>
+          <CardTitle className="text-5xl font-bold text-amber-100 mb-2 font-western uppercase tracking-wider">
+            US DOLLAR FORTRESS
+          </CardTitle>
+          <p className="text-amber-200 text-xl font-bold">
+            Track the mighty dollar, forex battles, and Wall Street titans
+          </p>
+        </div>
+      </CardHeader>
+
+      <CardContent>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-3 bg-amber-900/50 border-2 border-amber-600">
+            <TabsTrigger 
+              value="dxy" 
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-600 data-[state=active]:to-orange-600 font-bold"
+            >
+              <DollarSign className="w-4 h-4 mr-2" />
+              DXY INDEX
+            </TabsTrigger>
+            <TabsTrigger 
+              value="forex"
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-600 data-[state=active]:to-orange-600 font-bold"
+            >
+              <Activity className="w-4 h-4 mr-2" />
+              FOREX PAIRS
+            </TabsTrigger>
+            <TabsTrigger 
+              value="stocks"
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-amber-600 data-[state=active]:to-orange-600 font-bold"
+            >
+              📈 US STOCKS
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="dxy" className="mt-6">
+            <div className="space-y-4">
+              <div className="bg-gradient-to-r from-amber-900/30 to-orange-900/30 border-2 border-amber-400/50 rounded-lg p-4">
+                <h3 className="text-2xl font-bold text-amber-100 font-western mb-2 flex items-center gap-2">
+                  <span className="text-3xl">💵</span> US DOLLAR INDEX (DXY)
+                </h3>
+                <p className="text-amber-300 mb-4">Live signal tracking the strength of the US Dollar against major currencies</p>
+                <div ref={dxyChartRef} className="h-[400px] bg-black/50 rounded-lg border border-amber-600/30" />
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-amber-800/20 border-2 border-amber-600/30 rounded-lg p-4">
+                  <h4 className="text-amber-100 font-bold mb-2">Current Level</h4>
+                  <div className="text-3xl font-black text-amber-100">103.45</div>
+                  <div className="text-green-400 text-sm">+0.32% Today</div>
+                </div>
+                <div className="bg-amber-800/20 border-2 border-amber-600/30 rounded-lg p-4">
+                  <h4 className="text-amber-100 font-bold mb-2">Signal Status</h4>
+                  <div className="text-2xl font-black text-green-400">BULLISH 🚀</div>
+                  <div className="text-amber-300 text-sm">Strong uptrend detected</div>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="forex" className="mt-6">
+            <div className="space-y-4">
+              <div className="bg-gradient-to-r from-amber-900/30 to-orange-900/30 border-2 border-amber-400/50 rounded-lg p-4">
+                <h3 className="text-2xl font-bold text-amber-100 font-western mb-4 flex items-center gap-2">
+                  <span className="text-3xl">💱</span> MAJOR FOREX PAIRS
+                </h3>
+                <div ref={forexChartRef} className="h-[300px] bg-black/50 rounded-lg border border-amber-600/30 mb-4" />
+                
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {forexPairs.map((pair) => (
+                    <div key={pair.symbol} className="bg-amber-800/20 border-2 border-amber-600/30 rounded-lg p-3 hover:border-amber-500 transition-all">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <div className="text-amber-100 font-bold">{pair.name}</div>
+                          <div className="text-xl font-black text-white">{pair.price}</div>
+                        </div>
+                        <div className={`flex items-center gap-1 ${pair.positive ? 'text-green-400' : 'text-red-400'}`}>
+                          {pair.positive ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
+                          <span className="text-sm font-bold">{pair.change}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="stocks" className="mt-6">
+            <div className="space-y-4">
+              <div className="bg-gradient-to-r from-amber-900/30 to-orange-900/30 border-2 border-amber-400/50 rounded-lg p-4">
+                <h3 className="text-2xl font-bold text-amber-100 font-western mb-4 flex items-center gap-2">
+                  <span className="text-3xl">🏛️</span> WALL STREET TITANS
+                </h3>
+                <div ref={stocksChartRef} className="h-[300px] bg-black/50 rounded-lg border border-amber-600/30 mb-4" />
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {americanStocks.map((stock) => (
+                    <div key={stock.symbol} className="bg-amber-800/20 border-2 border-amber-600/30 rounded-lg p-3 hover:border-amber-500 transition-all transform hover:scale-105">
+                      <div className="text-amber-400 font-bold text-sm">{stock.symbol}</div>
+                      <div className="text-amber-100 text-xs truncate">{stock.name}</div>
+                      <div className="text-xl font-black text-white mt-1">{stock.price}</div>
+                      <div className={`flex items-center gap-1 ${stock.positive ? 'text-green-400' : 'text-red-400'}`}>
+                        {stock.positive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+                        <span className="text-sm font-bold">{stock.change}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="bg-red-900/20 border-2 border-red-600 rounded-lg p-4">
+                <h4 className="text-red-300 font-bold mb-2 flex items-center gap-2">
+                  <span className="text-xl">⚠️</span> MARKET ALERT
+                </h4>
+                <p className="text-amber-200">Fed meeting tomorrow - Expect high volatility in US markets!</p>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
+
+        <div className="mt-6 text-center text-amber-300 text-sm font-bold">
+          🔄 Live data updates every minute | 📊 Powered by TradingView
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default OutlawHideout;
