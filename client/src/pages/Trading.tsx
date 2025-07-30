@@ -36,6 +36,7 @@ import InstitutionalGrade from '@/components/InstitutionalGrade';
 import SpotTrading from '@/components/SpotTrading';
 import SpotTradingAdvanced from '@/components/SpotTradingAdvanced';
 import OutlawHideout from '@/components/OutlawHideout';
+import AITradingTips from '@/components/AITradingTips';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
