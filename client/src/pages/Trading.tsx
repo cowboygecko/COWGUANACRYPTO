@@ -37,6 +37,7 @@ import SpotTrading from '@/components/SpotTrading';
 import SpotTradingAdvanced from '@/components/SpotTradingAdvanced';
 import OutlawHideout from '@/components/OutlawHideout';
 import AITradingTips from '@/components/AITradingTips';
+import CowguanaDaily from '@/components/CowguanaDaily';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -685,6 +686,16 @@ const Trading: React.FC = () => {
       {/* Real-Time News Feed */}
       <section className="py-8 mb-8">
         <RealTimeNews />
+      </section>
+
+      {/* AI Trading Tips Section */}
+      <section id="ai-tips" className="py-8 mb-8">
+        <AITradingTips />
+      </section>
+
+      {/* Cowguana Daily News Section */}
+      <section id="cowguana-daily" className="py-8 mb-8">
+        <CowguanaDaily />
       </section>
 
       {/* Live Leaderboard Section */}

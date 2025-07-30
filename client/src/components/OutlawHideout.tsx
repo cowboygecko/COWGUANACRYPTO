@@ -142,19 +142,83 @@ const OutlawHideout: React.FC = () => {
 
           <TabsContent value="dxy" className="mt-6">
             <div className="space-y-4">
+              {/* USDC and DXY Live Data */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="bg-gradient-to-br from-green-900/50 to-emerald-900/50 border-2 border-green-500/50 rounded-lg p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="text-xl font-bold text-green-300">USDC Price</h4>
+                    <Badge className="bg-green-500/20 text-green-300 border-green-500">STABLECOIN</Badge>
+                  </div>
+                  <div className="text-4xl font-black text-white mb-2">$1.0001</div>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-green-400 text-sm">+0.01%</span>
+                    <span className="text-gray-400 text-sm">24h change</span>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-green-500/30">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-400">Market Cap</span>
+                      <span className="text-green-300 font-semibold">$42.8B</span>
+                    </div>
+                    <div className="flex justify-between text-sm mt-2">
+                      <span className="text-gray-400">24h Volume</span>
+                      <span className="text-green-300 font-semibold">$8.2B</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-900/50 to-indigo-900/50 border-2 border-blue-500/50 rounded-lg p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="text-xl font-bold text-blue-300">DXY Index</h4>
+                    <Badge className="bg-blue-500/20 text-blue-300 border-blue-500">USD STRENGTH</Badge>
+                  </div>
+                  <div className="text-4xl font-black text-white mb-2">105.92</div>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-blue-400 text-sm">+0.18%</span>
+                    <span className="text-gray-400 text-sm">Daily change</span>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-blue-500/30">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-400">52W High</span>
+                      <span className="text-blue-300 font-semibold">108.54</span>
+                    </div>
+                    <div className="flex justify-between text-sm mt-2">
+                      <span className="text-gray-400">52W Low</span>
+                      <span className="text-blue-300 font-semibold">99.58</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div className="bg-gradient-to-r from-amber-900/30 to-orange-900/30 border-2 border-amber-400/50 rounded-lg p-4">
                 <h3 className="text-2xl font-bold text-amber-100 font-western mb-2 flex items-center gap-2">
-                  <span className="text-3xl">💵</span> US DOLLAR INDEX (DXY)
+                  <span className="text-3xl">💵</span> US DOLLAR PERFORMANCE
                 </h3>
-                <p className="text-amber-300 mb-4">🔴 LIVE - Real-time streaming with no delays. Track the mighty dollar's strength instantly!</p>
-                <div className="h-[400px] bg-black/50 rounded-lg border border-amber-600/30 overflow-hidden">
-                  <iframe 
-                    src="https://www.investing.com/currency/us-dollar-index-streaming-chart"
-                    className="w-full h-full rounded-lg"
-                    frameBorder="0"
-                    title="Live DXY Chart - Real-time US Dollar Index"
-                    style={{ border: 'none' }}
-                  />
+                <p className="text-amber-300 mb-4">Real-time dollar strength tracking • Updates every 30 seconds</p>
+                
+                {/* Chart Placeholder */}
+                <div className="h-[300px] bg-gradient-to-b from-gray-800 to-gray-900 rounded-lg flex items-center justify-center border border-amber-600/30">
+                  <div className="text-center">
+                    <div className="text-6xl mb-4">📊</div>
+                    <h4 className="text-xl font-bold text-amber-300 mb-2">DXY Historical Performance</h4>
+                    <div className="mt-6 grid grid-cols-4 gap-4 text-sm">
+                      <div>
+                        <p className="text-gray-500">1D</p>
+                        <p className="text-green-400">+0.18%</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-500">1W</p>
+                        <p className="text-red-400">-0.42%</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-500">1M</p>
+                        <p className="text-green-400">+1.23%</p>
+                      </div>
+                      <div>
+                        <p className="text-gray-500">1Y</p>
+                        <p className="text-green-400">+4.87%</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               

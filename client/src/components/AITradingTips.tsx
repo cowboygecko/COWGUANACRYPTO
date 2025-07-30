@@ -234,11 +234,11 @@ const AITradingTips: React.FC = () => {
                 </div>
               </div>
               
-              <h3 className="text-amber-200 font-bold text-xl mb-3 leading-tight">
+              <h3 className="text-amber-200 font-bold text-lg mb-3 leading-tight line-clamp-2">
                 {tip.title}
               </h3>
               
-              <p className="text-gray-300 text-base leading-relaxed mb-4">
+              <p className="text-gray-300 text-sm leading-relaxed mb-4 line-clamp-3">
                 {tip.content}
               </p>
               
