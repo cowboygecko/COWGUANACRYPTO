@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -22,6 +22,7 @@ declare global {
 const TradingViewChart: React.FC<TradingViewChartProps> = ({ selectedToken, isLoading }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetRef = useRef<any>(null);
+  const [lastUpdateTime, setLastUpdateTime] = useState(new Date());
 
   // Map token names to TradingView symbols
   const getSymbolForToken = (tokenName: string) => {
@@ -71,6 +72,13 @@ const TradingViewChart: React.FC<TradingViewChartProps> = ({ selectedToken, isLo
       initializeChart();
     }
   }, [selectedToken]);
+
+  // Update timestamp when price changes
+  useEffect(() => {
+    if (selectedToken) {
+      setLastUpdateTime(new Date());
+    }
+  }, [selectedToken?.currentPrice]);
 
   const initializeChart = () => {
     if (!containerRef.current || !window.TradingView) return;
@@ -183,11 +191,41 @@ const TradingViewChart: React.FC<TradingViewChartProps> = ({ selectedToken, isLo
         {isLoading ? (
           <Skeleton className="w-full h-[500px] rounded" />
         ) : (
-          <div 
-            ref={containerRef}
-            id={`tv_chart_container_${selectedToken?.id || 'default'}`}
-            style={{ height: '500px', width: '100%' }}
-          />
+          <>
+            <div 
+              ref={containerRef}
+              id={`tv_chart_container_${selectedToken?.id || 'default'}`}
+              style={{ height: '500px', width: '100%' }}
+            />
+            {/* Real-time price overlay */}
+            {selectedToken && (
+              <div className="absolute top-4 left-4 bg-gray-900/95 backdrop-blur-sm rounded-lg p-4 border-2 border-amber-500/50 shadow-xl">
+                <div className="text-xs text-amber-400 font-semibold mb-1 flex items-center gap-2">
+                  LIVE COWGUANA PRICE 
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <div className="text-3xl font-bold text-white">
+                    ${selectedToken.currentPrice < 1 
+                      ? selectedToken.currentPrice.toFixed(4) 
+                      : selectedToken.currentPrice < 10 
+                      ? selectedToken.currentPrice.toFixed(3)
+                      : selectedToken.currentPrice < 100
+                      ? selectedToken.currentPrice.toFixed(2)
+                      : selectedToken.currentPrice.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                  </div>
+                  <div className={`text-sm font-semibold ${selectedToken.priceChange24h >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                    {selectedToken.priceChange24h >= 0 ? '▲' : '▼'} {Math.abs(selectedToken.priceChange24h).toFixed(2)}%
+                  </div>
+                </div>
+                <div className="text-xs text-gray-400 mt-1">
+                  <div>{selectedToken.name}</div>
+                  <div>Updates every 10 seconds</div>
+                  <div className="text-xs opacity-70">Last: {lastUpdateTime.toLocaleTimeString()}</div>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

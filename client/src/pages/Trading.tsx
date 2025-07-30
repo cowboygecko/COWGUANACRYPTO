@@ -43,21 +43,25 @@ import { useMobile } from '@/hooks/use-mobile';
 
 const Trading: React.FC = () => {
   const isMobile = useMobile();
-  const [selectedToken, setSelectedToken] = useState({
-    id: 1,
-    name: 'SOL/USDT',
+  const [selectedTokenId, setSelectedTokenId] = useState(3); // Default to Golden Lasso (SOL)
+
+  // Fetch tokens for the trading pairs list
+  const { data: tokens = [] } = useQuery({
+    queryKey: ['/api/tokens'],
+    refetchInterval: 10000, // Refetch every 10 seconds for real-time updates
+  });
+
+  // Get the selected token from the tokens array
+  const selectedToken = (tokens as any[]).find((t: any) => t.id === selectedTokenId) || {
+    id: 3,
+    name: 'Golden Lasso',
     currentPrice: 198.92,
     priceChange24h: 6.61,
     markPrice: 198.95,
     fundingRate: 0.0100,
     openInterest: 2400000,
     volume24h: 15600000
-  });
-
-  // Fetch tokens for the trading pairs list
-  const { data: tokens = [] } = useQuery({
-    queryKey: ['/api/tokens'],
-  });
+  };
 
   const tradingPairs = [
     { pair: 'BTC/USDT', price: 117114.00, change: -1.23, volume: '$45.2M', fundingRate: 0.0075 },
@@ -360,16 +364,18 @@ const Trading: React.FC = () => {
                   {tradingPairs.map((pair, index) => (
                     <div 
                       key={index}
-                      onClick={() => setSelectedToken({
-                        id: index + 1,
-                        name: pair.pair,
-                        currentPrice: pair.price,
-                        priceChange24h: pair.change,
-                        markPrice: pair.price * 1.0001,
-                        fundingRate: pair.fundingRate,
-                        openInterest: 2400000,
-                        volume24h: parseFloat(pair.volume.replace('$', '').replace('M', '')) * 1000000
-                      })}
+                      onClick={() => {
+                        // Map trading pair to token ID
+                        const tokenMapping: { [key: string]: number } = {
+                          'BTC/USDT': 1, // Sheriff's Badge
+                          'ETH/USDT': 2, // Cowboy Boots
+                          'SOL/USDT': 3, // Golden Lasso
+                          'XRP/USDT': 4, // Desert Cactus
+                          'DOGE/USDT': 5, // Wild Stallion
+                          'ADA/USDT': 6  // Outlaw's Bounty
+                        };
+                        setSelectedTokenId(tokenMapping[pair.pair] || 1);
+                      }}
                       className={`flex items-center justify-between p-4 border-b border-slate-500/40 hover:bg-gradient-to-r hover:from-blue-400/20 hover:to-purple-400/20 hover:scale-105 cursor-pointer transition-all duration-300 rounded-lg mx-2 mb-1 ${
                         selectedToken.name === pair.pair ? 'bg-gradient-to-r from-amber-400/30 to-orange-400/30 border-2 border-amber-300/60 shadow-lg shadow-amber-500/30' : 'hover:shadow-lg hover:shadow-blue-500/20'
                       }`}
@@ -432,8 +438,7 @@ const Trading: React.FC = () => {
               </CardContent>
             </Card>
             
-            {/* Live Crypto Price Feed */}
-            <CryptoPriceFeed />
+            {/* Live Crypto Price Feed - Removed due to CORS issues, prices now shown in chart overlay */}
             
             {/* WEEX Trading Interface */}
             <WeexStyleInterface selectedToken={selectedToken} />
