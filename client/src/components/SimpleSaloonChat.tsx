@@ -23,8 +23,10 @@ const SimpleSaloonChat: React.FC = () => {
   const [username] = useState(savedUser);
   const [isConnected, setIsConnected] = useState(false);
   const [onlineUsers, setOnlineUsers] = useState(42);
+  const [typingUsers, setTypingUsers] = useState<string[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const wsRef = useRef<WebSocket | null>(null);
+  const typingTimeoutRef = useRef<NodeJS.Timeout>();
   const { toast } = useToast();
 
   const scrollToBottom = () => {
@@ -102,8 +104,41 @@ const SimpleSaloonChat: React.FC = () => {
       wsRef.current.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);
-          if (data.type === 'enhanced_chat_message' || data.type === 'chat_message') {
-            addMessage(data.username, data.message, 'user');
+          
+          switch (data.type) {
+            case 'enhanced_chat_message':
+            case 'chat_message':
+              addMessage(data.username || data.payload?.username, data.message || data.payload?.message, 'user');
+              break;
+              
+            case 'user_joined':
+              setOnlineUsers(prev => prev + 1);
+              addMessage('System', `${data.username || 'A cowboy'} just rode into the saloon! 🤠`, 'system');
+              break;
+              
+            case 'user_left':
+              setOnlineUsers(prev => Math.max(1, prev - 1));
+              addMessage('System', `${data.username || 'A cowboy'} left the saloon`, 'system');
+              break;
+              
+            case 'online_count':
+              setOnlineUsers(data.count || 42);
+              break;
+              
+            case 'typing':
+              if (data.username && data.username !== username) {
+                setTypingUsers(prev => {
+                  if (!prev.includes(data.username)) {
+                    return [...prev, data.username];
+                  }
+                  return prev;
+                });
+                // Remove typing indicator after 3 seconds
+                setTimeout(() => {
+                  setTypingUsers(prev => prev.filter(u => u !== data.username));
+                }, 3000);
+              }
+              break;
           }
         } catch (error) {
           console.error('Error parsing WebSocket message:', error);
@@ -174,6 +209,34 @@ const SimpleSaloonChat: React.FC = () => {
       title: "Chat Cleared",
       description: "All messages have been removed by admin.",
     });
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInputMessage(e.target.value);
+    
+    // Send typing indicator
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      // Clear previous timeout
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+      
+      // Send typing indicator
+      wsRef.current.send(JSON.stringify({
+        type: 'typing',
+        username: username
+      }));
+      
+      // Set timeout to stop typing indicator
+      typingTimeoutRef.current = setTimeout(() => {
+        if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+          wsRef.current.send(JSON.stringify({
+            type: 'stop_typing',
+            username: username
+          }));
+        }
+      }, 2000);
+    }
   };
 
   const sendMessage = () => {
@@ -277,7 +340,7 @@ const SimpleSaloonChat: React.FC = () => {
             <div className="flex items-center gap-3">
               <MessageCircle className="h-6 w-6 animate-pulse" />
               <span className="text-2xl animate-bounce">🤠</span> Saloon Chat
-              {isAdmin && <Shield className="h-5 w-5 text-red-300 animate-pulse" title="Admin" />}
+              {isAdmin && <Shield className="h-5 w-5 text-red-300 animate-pulse" />}
             </div>
             <div className="flex items-center gap-3 text-base">
               {isAdmin && (
@@ -336,11 +399,21 @@ const SimpleSaloonChat: React.FC = () => {
             <div ref={messagesEndRef} />
           </div>
 
+          {/* Typing Indicators */}
+          {typingUsers.length > 0 && (
+            <div className="mb-2 text-sm text-amber-400 italic animate-pulse">
+              {typingUsers.length === 1 
+                ? `${typingUsers[0]} is typing...`
+                : `${typingUsers.join(', ')} are typing...`
+              }
+            </div>
+          )}
+
           {/* Input Area */}
           <div className="flex gap-3">
             <Input
               value={inputMessage}
-              onChange={(e) => setInputMessage(e.target.value)}
+              onChange={handleInputChange}
               onKeyPress={handleKeyPress}
               placeholder="Type your message, partner..."
               className="flex-1 bg-black/60 border-2 border-amber-400/70 text-amber-200 placeholder:text-amber-500 rounded-xl px-4 py-3 text-base shadow-lg focus:border-amber-300 focus:shadow-amber-500/20 transition-all duration-300"

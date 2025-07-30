@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cowguana Saloon Chat Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a0f0a 0%, #2d1810 50%, #1a0f0a 100%);
+      color: #fbbf24;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .chat-container {
+      background: rgba(0, 0, 0, 0.8);
+      border: 3px solid #f59e0b;
+      border-radius: 15px;
+      padding: 25px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 20px 50px rgba(245, 158, 11, 0.3);
+    }
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .status {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 0.9em;
+      color: #60a5fa;
+    }
+    
+    .status.connected {
+      color: #34d399;
+    }
+    
+    .messages {
+      height: 400px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .message {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 8px;
+      border-left: 3px solid #f59e0b;
+    }
+    
+    .message.system {
+      border-left-color: #60a5fa;
+      color: #60a5fa;
+      font-style: italic;
+    }
+    
+    .message .username {
+      font-weight: bold;
+      color: #fbbf24;
+      margin-right: 8px;
+    }
+    
+    .message .time {
+      font-size: 0.8em;
+      color: #9ca3af;
+      float: right;
+    }
+    
+    .typing-indicator {
+      font-style: italic;
+      color: #f59e0b;
+      padding: 5px 12px;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    input {
+      flex: 1;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      color: #fbbf24;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+    }
+    
+    input::placeholder {
+      color: #92400e;
+    }
+    
+    button {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(245, 158, 11, 0.5);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    .online-count {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #34d399;
+    }
+    
+    .info {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85em;
+      color: #9ca3af;
+    }
+    
+    .info a {
+      color: #f59e0b;
+      text-decoration: none;
+    }
+    
+    .info a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <h1>🤠 Cowguana Saloon Chat</h1>
+    <div class="status" id="status">Connecting to saloon...</div>
+    <div class="online-count" id="online-count"></div>
+    
+    <div class="messages" id="messages">
+      <div class="message system">
+        <span class="username">System</span>
+        Welcome to the Cowguana Saloon! Type your name and message below to join the conversation.
+      </div>
+    </div>
+    
+    <div id="typing-indicator" class="typing-indicator" style="display: none;"></div>
+    
+    <form id="form" class="input-area">
+      <input 
+        id="username" 
+        type="text" 
+        placeholder="Your cowboy name..." 
+        required 
+        maxlength="20"
+      />
+      <input 
+        id="input" 
+        type="text" 
+        placeholder="Type your message..." 
+        required 
+        autocomplete="off"
+        disabled
+      />
+      <button type="submit" id="send-btn" disabled>Send</button>
+    </form>
+    
+    <div class="info">
+      This is a demo of the enhanced Saloon Chat. Visit the full 
+      <a href="/trading">Cowguana Trading Platform</a> for the complete experience!
+    </div>
+  </div>
+
+  <script>
+    // Simple WebSocket connection for demo
+    let ws;
+    let username = '';
+    let isTyping = false;
+    let typingTimeout;
+    let reconnectTimeout;
+    let onlineUsers = 1;
+    
+    const messagesDiv = document.getElementById('messages');
+    const statusDiv = document.getElementById('status');
+    const onlineCountDiv = document.getElementById('online-count');
+    const typingDiv = document.getElementById('typing-indicator');
+    const usernameInput = document.getElementById('username');
+    const messageInput = document.getElementById('input');
+    const sendBtn = document.getElementById('send-btn');
+    const form = document.getElementById('form');
+    
+    function connect() {
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
+      
+      ws.onopen = () => {
+        console.log('Connected to WebSocket');
+        statusDiv.textContent = 'Connected to the saloon! 🌟';
+        statusDiv.classList.add('connected');
+        
+        // Request online users count
+        if (username) {
+          ws.send(JSON.stringify({ type: 'get_online_users' }));
+        }
+      };
+      
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          
+          switch(data.type) {
+            case 'enhanced_chat_message':
+              addMessage(data.username, data.message, data.timestamp);
+              break;
+              
+            case 'typing':
+              showTypingIndicator(data.username);
+              break;
+              
+            case 'stop_typing':
+              hideTypingIndicator(data.username);
+              break;
+              
+            case 'online_count':
+              updateOnlineCount(data.count);
+              break;
+              
+            case 'token_update':
+              // Ignore token updates in demo
+              break;
+          }
+        } catch (e) {
+          console.error('Error parsing message:', e);
+        }
+      };
+      
+      ws.onclose = () => {
+        statusDiv.textContent = 'Disconnected from saloon. Reconnecting...';
+        statusDiv.classList.remove('connected');
+        reconnectTimeout = setTimeout(connect, 3000);
+      };
+      
+      ws.onerror = (error) => {
+        console.error('WebSocket error:', error);
+      };
+    }
+    
+    function addMessage(user, message, timestamp) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message';
+      
+      const time = timestamp ? new Date(timestamp).toLocaleTimeString() : new Date().toLocaleTimeString();
+      
+      messageDiv.innerHTML = `
+        <span class="username">${escapeHtml(user)}:</span>
+        <span>${escapeHtml(message)}</span>
+        <span class="time">${time}</span>
+      `;
+      
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+    
+    function showTypingIndicator(user) {
+      typingDiv.textContent = `${user} is typing...`;
+      typingDiv.style.display = 'block';
+    }
+    
+    function hideTypingIndicator(user) {
+      typingDiv.style.display = 'none';
+    }
+    
+    function updateOnlineCount(count) {
+      onlineUsers = count;
+      onlineCountDiv.textContent = `🟢 ${count} cowboys online`;
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    // Handle username input
+    usernameInput.addEventListener('input', (e) => {
+      username = e.target.value.trim();
+      messageInput.disabled = !username;
+      sendBtn.disabled = !username;
+      
+      if (username && ws && ws.readyState === WebSocket.OPEN) {
+        addMessage('System', `You joined as ${username}`, new Date().toISOString());
+        ws.send(JSON.stringify({ type: 'get_online_users' }));
+      }
+    });
+    
+    // Handle typing indicator
+    messageInput.addEventListener('input', (e) => {
+      if (!username || !ws || ws.readyState !== WebSocket.OPEN) return;
+      
+      if (e.target.value && !isTyping) {
+        isTyping = true;
+        ws.send(JSON.stringify({ type: 'typing', username }));
+      }
+      
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => {
+        if (isTyping) {
+          isTyping = false;
+          ws.send(JSON.stringify({ type: 'stop_typing', username }));
+        }
+      }, 2000);
+    });
+    
+    // Handle form submission
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (!username || !messageInput.value.trim()) return;
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        alert('Not connected to chat server!');
+        return;
+      }
+      
+      const message = messageInput.value.trim();
+      
+      // Send message
+      ws.send(JSON.stringify({
+        type: 'enhanced_chat_message',
+        payload: {
+          username,
+          message
+        }
+      }));
+      
+      // Add own message immediately
+      addMessage(username, message, new Date().toISOString());
+      
+      // Clear input and stop typing
+      messageInput.value = '';
+      if (isTyping) {
+        isTyping = false;
+        ws.send(JSON.stringify({ type: 'stop_typing', username }));
+      }
+    });
+    
+    // Start connection
+    connect();
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+      if (reconnectTimeout) clearTimeout(reconnectTimeout);
+      if (typingTimeout) clearTimeout(typingTimeout);
+      if (ws) ws.close();
+    });
+  </script>
+</body>
+</html>

@@ -166,6 +166,23 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
+### January 30, 2025 - Enhanced Saloon Chat with Real-Time Features
+- **Improved Saloon Chat System**: Enhanced the chat with Flask/SocketIO-inspired real-time features
+  - Added typing indicators that show when other users are typing
+  - Real-time online user count display with automatic updates
+  - User join/leave notifications in the chat
+  - Automatic reconnection on disconnect (3-second retry)
+  - Enhanced WebSocket message handling with multiple event types
+  - Smooth typing indicator with 2-second timeout
+  - Improved message broadcasting for better real-time experience
+
+### January 30, 2025 - DXY Index Price Correction
+- **Fixed DXY Index Display**: Updated to show accurate current price
+  - Changed DXY price from 105.92 to 108.45 (accurate as of January 2025)
+  - Updated 52-week high to 109.53 and low to 99.22
+  - Corrected historical performance percentages for realistic values
+  - Daily change updated to +0.24% reflecting current market conditions
+
 ### January 30, 2025 - AI Trading Tips & Cowguana Daily News Implementation
 
 - **AI Trading Tips Component**: Created comprehensive infinite-scroll AI trading insights system

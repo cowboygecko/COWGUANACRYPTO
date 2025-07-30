@@ -99,6 +99,42 @@ export function setupWebSocketServer(httpServer: Server) {
             }
             break;
             
+          case "typing":
+            // Broadcast typing indicator to all other clients
+            if (data.username) {
+              wss.clients.forEach((client) => {
+                if (client !== ws && client.readyState === WebSocket.OPEN) {
+                  client.send(JSON.stringify({
+                    type: "typing",
+                    username: data.username
+                  }));
+                }
+              });
+            }
+            break;
+            
+          case "stop_typing":
+            // Broadcast stop typing to all other clients
+            if (data.username) {
+              wss.clients.forEach((client) => {
+                if (client !== ws && client.readyState === WebSocket.OPEN) {
+                  client.send(JSON.stringify({
+                    type: "stop_typing",
+                    username: data.username
+                  }));
+                }
+              });
+            }
+            break;
+            
+          case "get_online_users":
+            // Send current online users count
+            ws.send(JSON.stringify({
+              type: "online_count",
+              count: wss.clients.size
+            }));
+            break;
+            
           default:
             ws.send(JSON.stringify({
               type: "error",
