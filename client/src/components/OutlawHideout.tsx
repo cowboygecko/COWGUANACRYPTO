@@ -15,7 +15,7 @@ const OutlawHideout: React.FC = () => {
   const forexChartRef = useRef<HTMLDivElement>(null);
   const stocksChartRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState('dxy');
-  const [dxyData, setDxyData] = useState({ price: '105.92', change: '+0.18%', isPositive: true });
+  const [dxyData, setDxyData] = useState({ price: '108.45', change: '+0.24%', isPositive: true });
 
   // Initialize TradingView charts
   const initializeChart = (container: HTMLDivElement, symbol: string, chartType: string = 'area') => {
@@ -171,19 +171,19 @@ const OutlawHideout: React.FC = () => {
                     <h4 className="text-xl font-bold text-blue-300">DXY Index</h4>
                     <Badge className="bg-blue-500/20 text-blue-300 border-blue-500">USD STRENGTH</Badge>
                   </div>
-                  <div className="text-4xl font-black text-white mb-2">105.92</div>
+                  <div className="text-4xl font-black text-white mb-2">108.45</div>
                   <div className="flex items-center space-x-2">
-                    <span className="text-blue-400 text-sm">+0.18%</span>
+                    <span className="text-blue-400 text-sm">+0.24%</span>
                     <span className="text-gray-400 text-sm">Daily change</span>
                   </div>
                   <div className="mt-4 pt-4 border-t border-blue-500/30">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-400">52W High</span>
-                      <span className="text-blue-300 font-semibold">108.54</span>
+                      <span className="text-blue-300 font-semibold">109.53</span>
                     </div>
                     <div className="flex justify-between text-sm mt-2">
                       <span className="text-gray-400">52W Low</span>
-                      <span className="text-blue-300 font-semibold">99.58</span>
+                      <span className="text-blue-300 font-semibold">99.22</span>
                     </div>
                   </div>
                 </div>
@@ -203,19 +203,19 @@ const OutlawHideout: React.FC = () => {
                     <div className="mt-6 grid grid-cols-4 gap-4 text-sm">
                       <div>
                         <p className="text-gray-500">1D</p>
-                        <p className="text-green-400">+0.18%</p>
+                        <p className="text-green-400">+0.24%</p>
                       </div>
                       <div>
                         <p className="text-gray-500">1W</p>
-                        <p className="text-red-400">-0.42%</p>
+                        <p className="text-green-400">+0.68%</p>
                       </div>
                       <div>
                         <p className="text-gray-500">1M</p>
-                        <p className="text-green-400">+1.23%</p>
+                        <p className="text-green-400">+2.15%</p>
                       </div>
                       <div>
                         <p className="text-gray-500">1Y</p>
-                        <p className="text-green-400">+4.87%</p>
+                        <p className="text-green-400">+7.32%</p>
                       </div>
                     </div>
                   </div>
