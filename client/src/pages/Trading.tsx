@@ -38,6 +38,7 @@ import SpotTradingAdvanced from '@/components/SpotTradingAdvanced';
 import OutlawHideout from '@/components/OutlawHideout';
 import AITradingTips from '@/components/AITradingTips';
 import CowguanaDaily from '@/components/CowguanaDaily';
+import AIMarketIndices from '@/components/AIMarketIndices';
 import { useQuery } from '@tanstack/react-query';
 import { useMobile } from '@/hooks/use-mobile';
 
@@ -646,6 +647,11 @@ const Trading: React.FC = () => {
       {/* Outlaw Hideout - America Section */}
       <section className="py-8 mb-8" id="outlaw-hideout">
         <OutlawHideout />
+      </section>
+
+      {/* AI Market Indices Section */}
+      <section id="ai-market-indices" className="py-8 mb-8">
+        <AIMarketIndices />
       </section>
 
       {/* Simple Trading Demo Section */}

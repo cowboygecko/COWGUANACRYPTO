@@ -183,7 +183,7 @@ const OutlawHideout: React.FC = () => {
                     </div>
                     <div className="flex justify-between text-sm mt-2">
                       <span className="text-gray-400">52W Low</span>
-                      <span className="text-blue-300 font-semibold">99.22</span>
+                      <span className="text-blue-300 font-semibold">100.82</span>
                     </div>
                   </div>
                 </div>

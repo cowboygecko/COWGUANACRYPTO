@@ -166,6 +166,16 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
+### January 31, 2025 - AI Market Indices & DXY Fix
+- **AI Market Intelligence Hub**: Added comprehensive AI analysis for major US market indices
+  - Real-time tracking of S&P 500, NASDAQ, and Dow Jones with live price updates
+  - AI-powered signal analysis with bullish/bearish/neutral indicators
+  - Confidence scoring and multi-factor analysis (technical, fundamental, sentiment)
+  - Market breadth indicators, AI forecasts, and volatility index (VIX) tracking
+  - Professional-grade recommendations with risk level assessments
+  - Automatic updates every 5 seconds for real-time market monitoring
+- **DXY 52-Week Low Fix**: Corrected DXY 52-week low from 99.22 to 100.82 for accurate data
+
 ### January 31, 2025 - Cowguana Game Announcement Added
 - **Game Coming Soon Page**: Added comprehensive announcement for upcoming Cowguana City game
   - Created standalone HTML countdown page at /game-coming-soon.html
