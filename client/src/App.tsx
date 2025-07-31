@@ -23,6 +23,7 @@ import JupiterDEX from "@/pages/JupiterDEX";
 import MultiChainWallet from "@/components/MultiChainWallet";
 import DemoTrading from "@/pages/demo-trading";
 import AdvancedTrading from "@/pages/advanced-trading";
+import GameAnnouncement from "@/pages/GameAnnouncement";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { WalletProvider } from "@/components/WalletAdapter";
 import { useEffect } from "react";
@@ -79,6 +80,10 @@ function Router() {
       
       {/* Advanced Trading Terminal */}
       <Route path="/advanced-trading" component={AdvancedTrading} />
+      
+      {/* Cowguana Game Announcement */}
+      <Route path="/game" component={GameAnnouncement} />
+      <Route path="/cowguana-game" component={GameAnnouncement} />
       
       {/* Multi-chain wallet connection */}
       <Route path="/wallet-multichain" component={MultiChainWallet} />

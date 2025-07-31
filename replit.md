@@ -166,6 +166,17 @@ The application is configured for deployment on Replit:
 
 ## Recent Changes
 
+### January 31, 2025 - Cowguana Game Announcement Added
+- **Game Coming Soon Page**: Added comprehensive announcement for upcoming Cowguana City game
+  - Created standalone HTML countdown page at /game-coming-soon.html
+  - Built React component with live countdown timer to September 1st, 2025 launch
+  - Features overview: Open World Reptile GTA game with NFT live trading integration
+  - Cross-platform support announced: PC, Mobile, and Web browsers
+  - Added game navigation to sidebar menu as "Game 🐊"
+  - Purple/blue gradient theme with animated elements
+  - Social media integration directing to @Cowguana Twitter for alpha drops
+  - Multiple route access: /game, /cowguana-game, and static HTML version
+
 ### January 30, 2025 - Enhanced Saloon Chat with Real-Time Features
 - **Improved Saloon Chat System**: Enhanced the chat with Flask/SocketIO-inspired real-time features
   - Added typing indicators that show when other users are typing

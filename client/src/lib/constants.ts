@@ -45,6 +45,7 @@ export const NAV_ITEMS = [
   { name: "Demo Trading", icon: "coins", path: "/demo-trading" },
   { name: "NFT Mint", icon: "wallet", path: "/mint" },
   { name: "Chess Challenge", icon: "chess", path: "/chess" },
+  { name: "Game 🐊", icon: "gamepad", path: "/game" },
   { name: "Leaderboard", icon: "trophy", path: "/leaderboard" },
   { name: "Rewards", icon: "gift", path: "/rewards" },
   { name: "Saloon Chat", icon: "comments", path: "/chat" },
