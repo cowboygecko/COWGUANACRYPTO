@@ -201,7 +201,7 @@ const TradingViewChart: React.FC<TradingViewChartProps> = ({ selectedToken, isLo
             {selectedToken && (
               <div className="absolute top-4 left-4 bg-gray-900/95 backdrop-blur-sm rounded-lg p-4 border-2 border-amber-500/50 shadow-xl">
                 <div className="text-xs text-amber-400 font-semibold mb-1 flex items-center gap-2">
-                  LIVE COWGUANA PRICE 
+                  LIVE {selectedToken.name.toUpperCase()} PRICE 
                   <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
                 </div>
                 <div className="flex items-baseline gap-2">
